@@ -13,7 +13,7 @@ does not grant a licence or any other right to anyone. Rights arise only from
 a written agreement with Neurolabs.
 
 Third-party components included in the Materials remain under their own
-licences.
+licences, and nothing in this notice limits those licences.
 
 This is an interim notice. If this notice and your agreement with Neurolabs
 conflict, your agreement applies. For questions, contact your Neurolabs
