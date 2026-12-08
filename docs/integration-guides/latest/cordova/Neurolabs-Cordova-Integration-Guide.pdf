@@ -10,7 +10,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
 endobj
 4 0 obj
-<< /Length 5459 >>
+<< /Length 5002 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
@@ -22,8 +22,8 @@ BT /F2 24.00 Tf 1 0 0 1 56.69 771.89 Tm (Neurolabs Cordova SDK Integration Guide
 0.000000 0.000000 0.000000 rg
 BT /F2 14.00 Tf 1 0 0 1 56.69 743.89 Tm (Technical Integration Specification) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 719.89 Tm (Document ID: NLB-CORDOVA-INTEGRATION-GUIDE) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 705.89 Tm (Version: v1.7.36) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 691.89 Tm (Date: 2026-11-26) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 705.89 Tm (Version: v1.7.37) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 691.89 Tm (Date: 2026-12-08) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 677.89 Tm (Status: Partner integration reference) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 663.89 Tm (Owner: Neurolabs) Tj ET
 BT /F2 13.00 Tf 1 0 0 1 56.69 639.89 Tm (1. Scope) Tj ET
@@ -33,53 +33,118 @@ BT 1 0 0 1 56.69 575.89 Tm /F1 10.50 Tf (The Cordova plugin is a thin bridge ove
 BT 1 0 0 1 56.69 561.89 Tm /F1 10.50 Tf (come from the underlying `neurolabs-android-sdk` and `neurolabs-ios-sdk` releases that) Tj ET
 BT 1 0 0 1 56.69 547.89 Tm /F1 10.50 Tf (the plugin pulls via `scripts/prepare-sdk.js` at install time. No public JS API has) Tj ET
 BT 1 0 0 1 56.69 533.89 Tm /F1 10.50 Tf (been broken since v1.1.9.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 513.89 Tm (v1.7.36) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 513.89 Tm (v1.7.37) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 495.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 495.89 Tm /F1 10.50 Tf (Plugin pins the native SDKs' 1.7.36 on both platforms. Nothing is removed from the) Tj ET
-BT 1 0 0 1 70.69 481.89 Tm /F1 10.50 Tf (plugin's API and nothing is required of a host. The plugin's own new options in this) Tj ET
-BT 1 0 0 1 70.69 467.89 Tm /F1 10.50 Tf (release are `hardwareShutterEnabled` and `leftHandedLayout` \(see "Volume-key shutter) Tj ET
-BT 1 0 0 1 70.69 453.89 Tm /F1 10.50 Tf (and left-handed layout"\).) Tj ET
+BT 1 0 0 1 70.69 495.89 Tm /F1 10.50 Tf (Plugin pins the native SDKs' 1.7.37 on both platforms. Nothing is removed from the) Tj ET
+BT 1 0 0 1 70.69 481.89 Tm /F1 10.50 Tf (plugin's API. The plugin's own new options in this release are `captureMode: 'dot'`,) Tj ET
+BT 1 0 0 1 70.69 467.89 Tm /F1 10.50 Tf (`photosUsedInVisit` and `captureBrands` \(see "Dot capture"\); they are optional and) Tj ET
+BT 1 0 0 1 70.69 453.89 Tm /F1 10.50 Tf (Experimental.) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 435.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 435.89 Tm /F1 10.50 Tf (The native dot camera \(`captureMode: 'dot'`\) is on both native SDKs now, but the) Tj ET
-BT 1 0 0 1 70.69 421.89 Tm /F1 10.50 Tf (plugin does not offer it: `openCamera` still rejects `captureMode: 'dot'` with) Tj ET
-BT 1 0 0 1 70.69 407.89 Tm /F1 10.50 Tf (`INVALID_ARGUMENT`, and `'guided'`, `'continuous'` and `'puzzle'` are unchanged.) Tj ET
-BT 1 0 0 1 70.69 393.89 Tm /F1 10.50 Tf (Native 1.7.35 ran a `dot` session as guided on Android; that fallback is gone with) Tj ET
-BT 1 0 0 1 70.69 379.89 Tm /F1 10.50 Tf (the Android dot camera, and the plugin never forwarded `dot` in any case.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 361.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 361.89 Tm /F1 10.50 Tf (On-device recognition no longer embeds price, promo or poster crops, and row, strip,) Tj ET
-BT 1 0 0 1 70.69 347.89 Tm /F1 10.50 Tf (shelf and gap boxes are no longer sent to the recogniser. Those detections therefore) Tj ET
-BT 1 0 0 1 70.69 333.89 Tm /F1 10.50 Tf (have no entry in `captureResult.recognitionMatches`, and the row, strip, shelf and) Tj ET
-BT 1 0 0 1 70.69 319.89 Tm /F1 10.50 Tf (gap boxes also leave the recognition payload the SDK uploads. Products are) Tj ET
-BT 1 0 0 1 70.69 305.89 Tm /F1 10.50 Tf (unchanged. If your app reads `recognitionMatches` for those classes, check that it) Tj ET
-BT 1 0 0 1 70.69 291.89 Tm /F1 10.50 Tf (copes with their absence.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 273.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 273.89 Tm /F1 10.50 Tf (On Android, crops now round each box edge outward to whole pixels, as on iOS: a) Tj ET
-BT 1 0 0 1 70.69 259.89 Tm /F1 10.50 Tf (product box whose rounded-out side reaches 8 px is now embedded, and a price, promo) Tj ET
-BT 1 0 0 1 70.69 245.89 Tm /F1 10.50 Tf (or poster box of that size is now kept in the result. Android also now suppresses) Tj ET
-BT 1 0 0 1 70.69 231.89 Tm /F1 10.50 Tf (overlapping boxes across classes, as iOS does, so you may see fewer boxes where two) Tj ET
-BT 1 0 0 1 70.69 217.89 Tm /F1 10.50 Tf (classes fired on one product.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 199.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 199.89 Tm /F1 10.50 Tf (A photo that lands after the session has ended, or after Done gave up on it, is) Tj ET
-BT 1 0 0 1 70.69 185.89 Tm /F1 10.50 Tf (dropped, and Done waits up to 3 seconds for a photo still being taken. A recorded AR) Tj ET
-BT 1 0 0 1 70.69 171.89 Tm /F1 10.50 Tf (session \(`arSessionRecording`\) can take up to 4 seconds longer to finish, while it) Tj ET
-BT 1 0 0 1 70.69 157.89 Tm /F1 10.50 Tf (waits for the last photo's recognition. On Android, a session that ends on its own) Tj ET
-BT 1 0 0 1 70.69 143.89 Tm /F1 10.50 Tf (\(`autoCloseAfterCapture` with no Done button\) now shows the "Processing your) Tj ET
-BT 1 0 0 1 70.69 129.89 Tm /F1 10.50 Tf (captures" screen until the result is delivered, and the close button does nothing) Tj ET
-BT 1 0 0 1 70.69 115.89 Tm /F1 10.50 Tf (meanwhile. A cancel tapped while the last photo of such a session is still saving) Tj ET
-BT 1 0 0 1 70.69 101.89 Tm /F1 10.50 Tf (now wins: the session is cancelled and no completed result follows. A continuous) Tj ET
-BT 1 0 0 1 70.69 87.89 Tm /F1 10.50 Tf (walk's automatic photos no longer play the white flash.) Tj ET
+BT 1 0 0 1 70.69 435.89 Tm /F1 10.50 Tf (The dot camera is the default for a walk that names no `captureMode` \(see "Dot is) Tj ET
+BT 1 0 0 1 70.69 421.89 Tm /F1 10.50 Tf (the default for a walk"\). A host that already runs AR walks with `cameraMode: 'ar'`) Tj ET
+BT 1 0 0 1 70.69 407.89 Tm /F1 10.50 Tf (and no `captureMode` now gets the dot camera. To keep a camera you use today, name) Tj ET
+BT 1 0 0 1 70.69 393.89 Tm /F1 10.50 Tf (it: `captureMode: 'guided'`, `'continuous'` or `'puzzle'`. To keep the standard) Tj ET
+BT 1 0 0 1 70.69 379.89 Tm /F1 10.50 Tf (camera, pass `cameraMode: 'default'`. A choice you make is never overridden.) Tj ET
+BT 1 0 0 1 70.69 365.89 Tm /F1 10.50 Tf (`init\(\)` now makes one extra `GET /v1/recognition-config` in the background, also) Tj ET
+BT 1 0 0 1 70.69 351.89 Tm /F1 10.50 Tf (with `recognition: false`, and the plugin keeps the last answer per credential on) Tj ET
+BT 1 0 0 1 70.69 337.89 Tm /F1 10.50 Tf (the device.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 319.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 319.89 Tm /F1 10.50 Tf (The visit KPIs payload that `visitKpis` carries now has `formula_set` `kpi-p1.2`) Tj ET
+BT 1 0 0 1 70.69 305.89 Tm /F1 10.50 Tf (\(1.7.36 sent `kpi-p1.1`\), and the planogram fill rows gain optional `detail` keys.) Tj ET
+BT 1 0 0 1 70.69 291.89 Tm /F1 10.50 Tf (On a dot or puzzle session, planogram fill and its actions are scored along the) Tj ET
+BT 1 0 0 1 70.69 277.89 Tm /F1 10.50 Tf (stitched shelf. A payload over 32,768 bytes is trimmed, with `truncated: true`,) Tj ET
+BT 1 0 0 1 70.69 263.89 Tm /F1 10.50 Tf (instead of dropped: first those `detail` keys, then the per-item rows. A host that) Tj ET
+BT 1 0 0 1 70.69 249.89 Tm /F1 10.50 Tf (reads the per-item rows may find fewer of them when `truncated` is true; the flag) Tj ET
+BT 1 0 0 1 70.69 235.89 Tm /F1 10.50 Tf (alone does not say so, but the 400-row `kpis` cap and the 500-row `sku_rows` cap do) Tj ET
+BT 1 0 0 1 70.69 221.89 Tm /F1 10.50 Tf (remove rows, whatever the byte size. If the payload is still over the cap after) Tj ET
+BT 1 0 0 1 70.69 207.89 Tm /F1 10.50 Tf (every step, the event still carries it with no row removed by the size fit beyond) Tj ET
+BT 1 0 0 1 70.69 193.89 Tm /F1 10.50 Tf (those `detail` keys, with `truncated: true` and `willSubmit: false`, and the visit) Tj ET
+BT 1 0 0 1 70.69 179.89 Tm /F1 10.50 Tf (submits without `device_kpis`. See "Visit KPIs and store context".) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 161.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 161.89 Tm /F1 10.50 Tf (The dot camera's line before the first photo now says "Tilt the phone up" or "Tilt) Tj ET
+BT 1 0 0 1 70.69 147.89 Tm /F1 10.50 Tf (the phone down" when the phone points at the floor or the ceiling. It only warns;) Tj ET
+BT 1 0 0 1 70.69 133.89 Tm /F1 10.50 Tf (the shutter stays on.) Tj ET
 endstream
 endobj
 5 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
 endobj
 6 0 obj
-<< /Length 6270 >>
+<< /Length 6437 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
 BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 2) Tj ET
+0.000000 0.000000 0.000000 rg
+BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (On Android, the system back button in the camera now does what the close button) Tj ET
+BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (does: a session opened as dot asks "Discard N photos?" first while it holds photos,) Tj ET
+BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (and every other session closes at once. You still get `cameraClosed` with) Tj ET
+BT 1 0 0 1 70.69 729.89 Tm /F1 10.50 Tf (`cancelled: true`. The Android library is also smaller, with less native code in) Tj ET
+BT 1 0 0 1 70.69 715.89 Tm /F1 10.50 Tf (your APK; recognition is unchanged.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 697.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 697.89 Tm /F1 10.50 Tf (On Android, the SDK's temporary internal switch for the dot camera \(the JVM property) Tj ET
+BT 1 0 0 1 70.69 683.89 Tm /F1 10.50 Tf (`NLDotCamera`\) is removed: a dot request on the AR camera always opens the dot) Tj ET
+BT 1 0 0 1 70.69 669.89 Tm /F1 10.50 Tf (camera. The plugin never set or read it, so there is nothing to change; to get the) Tj ET
+BT 1 0 0 1 70.69 655.89 Tm /F1 10.50 Tf (Guided camera, ask for `captureMode: 'guided'`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 637.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 637.89 Tm /F1 10.50 Tf (On Android, after the SDK's own detector failed to load, `isDetectorReady` now reads) Tj ET
+BT 1 0 0 1 70.69 623.89 Tm /F1 10.50 Tf (false \(it read true in 1.7.36\). `init\(\)` then runs the detector warm-up again in the) Tj ET
+BT 1 0 0 1 70.69 609.89 Tm /F1 10.50 Tf (background, so `loadingProgress` events arrive again, and `openCamera` first runs) Tj ET
+BT 1 0 0 1 70.69 595.89 Tm /F1 10.50 Tf (one more load attempt before the camera opens \(it still opens if the attempt fails\).) Tj ET
+BT 1 0 0 1 70.69 581.89 Tm /F1 10.50 Tf (Nothing changes on iOS, and the plugin's error codes are unchanged.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 563.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 563.89 Tm /F1 10.50 Tf (iOS `getProductDetails` and the AR live labels now read every page of a lookup by) Tj ET
+BT 1 0 0 1 70.69 549.89 Tm /F1 10.50 Tf (id, so rows past the first page of a large lookup are no longer dropped. Android) Tj ET
+BT 1 0 0 1 70.69 535.89 Tm /F1 10.50 Tf (gets the same fix from the native SDK. Nothing to do.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 517.89 Tm (v1.7.36) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 499.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 499.89 Tm /F1 10.50 Tf (Plugin pins the native SDKs' 1.7.36 on both platforms. Nothing is removed from the) Tj ET
+BT 1 0 0 1 70.69 485.89 Tm /F1 10.50 Tf (plugin's API and nothing is required of a host. The plugin's own new options in this) Tj ET
+BT 1 0 0 1 70.69 471.89 Tm /F1 10.50 Tf (release are `hardwareShutterEnabled` and `leftHandedLayout` \(see "Volume-key shutter) Tj ET
+BT 1 0 0 1 70.69 457.89 Tm /F1 10.50 Tf (and left-handed layout"\).) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 439.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 439.89 Tm /F1 10.50 Tf (The native dot camera \(`captureMode: 'dot'`\) is on both native SDKs now, but the) Tj ET
+BT 1 0 0 1 70.69 425.89 Tm /F1 10.50 Tf (plugin does not offer it: `openCamera` still rejects `captureMode: 'dot'` with) Tj ET
+BT 1 0 0 1 70.69 411.89 Tm /F1 10.50 Tf (`INVALID_ARGUMENT`, and `'guided'`, `'continuous'` and `'puzzle'` are unchanged.) Tj ET
+BT 1 0 0 1 70.69 397.89 Tm /F1 10.50 Tf (Native 1.7.35 ran a `dot` session as guided on Android; that fallback is gone with) Tj ET
+BT 1 0 0 1 70.69 383.89 Tm /F1 10.50 Tf (the Android dot camera, and the plugin never forwarded `dot` in any case.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 365.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 365.89 Tm /F1 10.50 Tf (On-device recognition no longer embeds price, promo or poster crops, and row, strip,) Tj ET
+BT 1 0 0 1 70.69 351.89 Tm /F1 10.50 Tf (shelf and gap boxes are no longer sent to the recogniser. Those detections therefore) Tj ET
+BT 1 0 0 1 70.69 337.89 Tm /F1 10.50 Tf (have no entry in `captureResult.recognitionMatches`, and the row, strip, shelf and) Tj ET
+BT 1 0 0 1 70.69 323.89 Tm /F1 10.50 Tf (gap boxes also leave the recognition payload the SDK uploads. Products are) Tj ET
+BT 1 0 0 1 70.69 309.89 Tm /F1 10.50 Tf (unchanged. If your app reads `recognitionMatches` for those classes, check that it) Tj ET
+BT 1 0 0 1 70.69 295.89 Tm /F1 10.50 Tf (copes with their absence.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 277.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 277.89 Tm /F1 10.50 Tf (On Android, crops now round each box edge outward to whole pixels, as on iOS: a) Tj ET
+BT 1 0 0 1 70.69 263.89 Tm /F1 10.50 Tf (product box whose rounded-out side reaches 8 px is now embedded, and a price, promo) Tj ET
+BT 1 0 0 1 70.69 249.89 Tm /F1 10.50 Tf (or poster box of that size is now kept in the result. Android also now suppresses) Tj ET
+BT 1 0 0 1 70.69 235.89 Tm /F1 10.50 Tf (overlapping boxes across classes, as iOS does, so you may see fewer boxes where two) Tj ET
+BT 1 0 0 1 70.69 221.89 Tm /F1 10.50 Tf (classes fired on one product.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 203.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 203.89 Tm /F1 10.50 Tf (A photo that lands after the session has ended, or after Done gave up on it, is) Tj ET
+BT 1 0 0 1 70.69 189.89 Tm /F1 10.50 Tf (dropped, and Done waits up to 3 seconds for a photo still being taken. A recorded AR) Tj ET
+BT 1 0 0 1 70.69 175.89 Tm /F1 10.50 Tf (session \(`arSessionRecording`\) can take up to 4 seconds longer to finish, while it) Tj ET
+BT 1 0 0 1 70.69 161.89 Tm /F1 10.50 Tf (waits for the last photo's recognition. On Android, a session that ends on its own) Tj ET
+BT 1 0 0 1 70.69 147.89 Tm /F1 10.50 Tf (\(`autoCloseAfterCapture` with no Done button\) now shows the "Processing your) Tj ET
+BT 1 0 0 1 70.69 133.89 Tm /F1 10.50 Tf (captures" screen until the result is delivered, and the close button does nothing) Tj ET
+BT 1 0 0 1 70.69 119.89 Tm /F1 10.50 Tf (meanwhile. A cancel tapped while the last photo of such a session is still saving) Tj ET
+BT 1 0 0 1 70.69 105.89 Tm /F1 10.50 Tf (now wins: the session is cancelled and no completed result follows. A continuous) Tj ET
+BT 1 0 0 1 70.69 91.89 Tm /F1 10.50 Tf (walk's automatic photos no longer play the white flash.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 6270 >>
+stream
+0.929412 0.333333 0.000000 RG
+56.69 43.94 m 538.58 43.94 l S
+BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 3) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Fixed natively: an AR session that is open while the organisation's recognition) Tj ET
@@ -140,16 +205,16 @@ BT 1 0 0 1 70.69 103.89 Tm /F1 10.50 Tf (Plugin pins the native SDKs' 1.7.33 on 
 BT 1 0 0 1 70.69 89.89 Tm /F1 10.50 Tf (plugin's API, nothing is added to it, and nothing is required of a host.) Tj ET
 endstream
 endobj
-7 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+9 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
 endobj
-8 0 obj
+10 0 obj
 << /Length 5880 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 3) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 4) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (On Android, a photo upload that the server answers with 413, 422 or another 4xx the) Tj ET
@@ -210,16 +275,16 @@ BT 1 0 0 1 70.69 123.89 Tm /F1 10.50 Tf (Plugin pins the native SDKs' 1.7.30 on 
 BT 1 0 0 1 70.69 109.89 Tm /F1 10.50 Tf (plugin's API, and nothing is required of a host.) Tj ET
 endstream
 endobj
-9 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+11 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
 endobj
-10 0 obj
+12 0 obj
 << /Length 6073 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 4) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 5) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Look of the SDK's own screens: from native 1.7.30 every Android host gets the ZIA) Tj ET
@@ -279,16 +344,16 @@ BT 1 0 0 1 70.69 121.89 Tm /F1 10.50 Tf (photo stays queued and is retried after
 BT 1 0 0 1 70.69 107.89 Tm /F1 10.50 Tf (as waiting, not failed.) Tj ET
 endstream
 endobj
-11 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+13 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
 endobj
-12 0 obj
+14 0 obj
 << /Length 5946 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 5) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 6) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Native: the SDK's own backend calls \(configuration, store context, detector download) Tj ET
@@ -347,16 +412,16 @@ BT 1 0 0 1 70.69 135.89 Tm /F1 10.50 Tf (`UPLOAD_CREDENTIALS_CHANGED` \(`retryab
 BT 1 0 0 1 70.69 121.89 Tm /F1 10.50 Tf (credential, as in 1.7.25.) Tj ET
 endstream
 endobj
-13 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 12 0 R >>
+15 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R >>
 endobj
-14 0 obj
+16 0 obj
 << /Length 5993 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 6) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 7) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Native 1.7.26 also adds a catalogue-mirror gate for recognition snapshots, an) Tj ET
@@ -418,16 +483,16 @@ BT 1 0 0 1 70.69 113.89 Tm /F1 10.50 Tf (products live again: live boxes, the "~
 BT 1 0 0 1 70.69 99.89 Tm /F1 10.50 Tf (Photos were never affected.) Tj ET
 endstream
 endobj
-15 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R >>
+17 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 16 0 R >>
 endobj
-16 0 obj
+18 0 obj
 << /Length 6331 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 7) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 8) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Native: long AR walks stay inside the track budget. Out-of-view facings are archived) Tj ET
@@ -492,16 +557,16 @@ BT 1 0 0 1 70.69 101.89 Tm /F1 10.50 Tf (`captureQueued`. Buffered while the cam
 BT 1 0 0 1 70.69 87.89 Tm /F1 10.50 Tf (`cameraClosed`, like `captureDeleted`.) Tj ET
 endstream
 endobj
-17 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 16 0 R >>
+19 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 18 0 R >>
 endobj
-18 0 obj
+20 0 obj
 << /Length 5862 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 8) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 9) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`openCamera\({ arSessionRecording }\)` records the session's AR frames to an `.nlrec`) Tj ET
@@ -562,16 +627,16 @@ BT 1 0 0 1 70.69 131.89 Tm /F1 10.50 Tf (compile time, which clashed with anothe
 BT 1 0 0 1 70.69 117.89 Tm /F1 10.50 Tf (item 23\).) Tj ET
 endstream
 endobj
-19 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 18 0 R >>
+21 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 20 0 R >>
 endobj
-20 0 obj
-<< /Length 6298 >>
+22 0 obj
+<< /Length 6299 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 9) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 10) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Android: the plugin stops early, with one clear message, when cordova-android is) Tj ET
@@ -634,16 +699,16 @@ BT 1 0 0 1 70.69 103.89 Tm /F1 10.50 Tf (loses its photos, and on Android an acc
 BT 1 0 0 1 70.69 89.89 Tm /F1 10.50 Tf (session folder was pruned.) Tj ET
 endstream
 endobj
-21 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 20 0 R >>
+23 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
 endobj
-22 0 obj
+24 0 obj
 << /Length 6078 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 10) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 11) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (v1.7.18) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 753.89 Tm (-) Tj ET
@@ -704,16 +769,16 @@ BT 1 0 0 1 70.69 127.89 Tm /F1 10.50 Tf (share of shelf and SKUs from on-device 
 BT 1 0 0 1 70.69 113.89 Tm /F1 10.50 Tf (recognition is unavailable on the device.) Tj ET
 endstream
 endobj
-23 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
+25 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 24 0 R >>
 endobj
-24 0 obj
+26 0 obj
 << /Length 6337 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 11) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 12) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (A continuous or puzzle AR session \(`multiBayAR` preset, or `cameraMode: 'ar'` with) Tj ET
@@ -778,16 +843,16 @@ BT 1 0 0 1 70.69 101.89 Tm /F1 10.50 Tf (iOS: the downloaded detector and embedd
 BT 1 0 0 1 70.69 87.89 Tm /F1 10.50 Tf (never compiled on a phone with native 1.7.13 / 1.7.14\).) Tj ET
 endstream
 endobj
-25 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 24 0 R >>
+27 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 26 0 R >>
 endobj
-26 0 obj
+28 0 obj
 << /Length 5808 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 12) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 13) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Facings and recognition shares count SKU boxes only, at or above the 0.5 match) Tj ET
@@ -853,16 +918,16 @@ BT 1 0 0 1 70.69 109.89 Tm /F1 10.50 Tf (iOS: two crashes fixed \(extreme remote
 BT 1 0 0 1 70.69 95.89 Tm /F1 10.50 Tf (kinds\).) Tj ET
 endstream
 endobj
-27 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 26 0 R >>
+29 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 28 0 R >>
 endobj
-28 0 obj
+30 0 obj
 << /Length 5508 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 13) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 14) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (v1.7.10) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 753.89 Tm (-) Tj ET
@@ -921,16 +986,16 @@ BT 1 0 0 1 70.69 141.89 Tm /F1 10.50 Tf (Demo SDK setup builds fixed; iOS Sentry
 BT 1 0 0 1 70.69 127.89 Tm /F1 10.50 Tf (dependency pinning correction; sequence-counter argument plumbed through correctly.) Tj ET
 endstream
 endobj
-29 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 28 0 R >>
+31 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 30 0 R >>
 endobj
-30 0 obj
+32 0 obj
 << /Length 4910 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 14) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 15) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (v1.2.3) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 753.89 Tm (-) Tj ET
@@ -987,16 +1052,16 @@ BT 1 0 0 1 70.69 161.89 Tm /F1 10.50 Tf (17 on its own; override the Kotlin vers
 BT 1 0 0 1 70.69 147.89 Tm /F1 10.50 Tf (name="android">`-scoped preference, and only to 2.2 or later.) Tj ET
 endstream
 endobj
-31 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 30 0 R >>
+33 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 32 0 R >>
 endobj
-32 0 obj
+34 0 obj
 << /Length 5655 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 15) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 16) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (iOS: deployment target iOS 17.0+, Xcode 16.4+ recommended \(release toolchain) Tj ET
@@ -1050,16 +1115,16 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 130.89 Tm (    <preference name="android-compileSdk
 BT /F3 8.20 Tf 1 0 0 1 66.69 119.89 Tm (</platform>) Tj ET
 endstream
 endobj
-33 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 32 0 R >>
+35 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 34 0 R >>
 endobj
-34 0 obj
+36 0 obj
 << /Length 4404 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 16) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 17) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (Android \(Windows or macOS\)) Tj ET
 0.929412 0.333333 0.000000 RG
@@ -1107,16 +1172,16 @@ BT 1 0 0 1 56.69 222.89 Tm /F1 10.50 Tf (Add both platforms before installing th
 BT 1 0 0 1 56.69 208.89 Tm /F1 10.50 Tf (plugin add`.) Tj ET
 endstream
 endobj
-35 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 34 0 R >>
+37 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 36 0 R >>
 endobj
-36 0 obj
+38 0 obj
 << /Length 6524 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 17) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 18) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 13.00 Tf 1 0 0 1 56.69 771.89 Tm (4. SDK Initialization + Warmup) Tj ET
 0.929412 0.333333 0.000000 RG
@@ -1175,16 +1240,16 @@ BT 1 0 0 1 70.69 106.89 Tm /F1 10.50 Tf ("ready"` \("Ready \(detector downloadin
 BT 1 0 0 1 70.69 92.89 Tm /F1 10.50 Tf (`waitUntilReady\(\)` resolves on `"ready"`; never wait for `"model_ready"` alone.) Tj ET
 endstream
 endobj
-37 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 36 0 R >>
+39 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 38 0 R >>
 endobj
-38 0 obj
+40 0 obj
 << /Length 5381 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 18) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 19) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F2 10.50 Tf (Status. ) Tj /F1 10.50 Tf (`Neurolabs.getDetectorModelStatus\(\)` resolves `{ state, ready, reason? }`) Tj ET
@@ -1234,16 +1299,16 @@ BT 1 0 0 1 56.69 164.89 Tm /F1 10.50 Tf (absent for a capture the SDK camera did
 BT 1 0 0 1 56.69 144.89 Tm /F1 10.50 Tf (Two `init` opt-ins add more, both off by default:) Tj ET
 endstream
 endobj
-39 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 38 0 R >>
+41 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 40 0 R >>
 endobj
-40 0 obj
+42 0 obj
 << /Length 5538 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 19) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 20) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`captureGeolocation: true` adds the device's location \(`geolocation: { lat, lon,) Tj ET
@@ -1300,16 +1365,16 @@ BT 1 0 0 1 56.69 133.89 Tm /F1 10.50 Tf (`not_claimed_by_*`\), and a call within
 BT 1 0 0 1 56.69 119.89 Tm /F1 10.50 Tf (retry button or timer cannot reset every backoff.) Tj ET
 endstream
 endobj
-41 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 40 0 R >>
+43 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 42 0 R >>
 endobj
-42 0 obj
+44 0 obj
 << /Length 6068 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 20) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 21) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (To re-send those refusals too, call `flushQueue\({ force: true }\)`: it gives every) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (failed photo a fresh cycle first, on iOS and Android. Use it for an explicit user) Tj ET
@@ -1362,16 +1427,16 @@ BT 1 0 0 1 56.69 121.89 Tm /F1 10.50 Tf (completionHandler: completionHandler\) 
 BT 1 0 0 1 56.69 107.89 Tm /F1 10.50 Tf (completionHandler once for them completionHandler\(\) } } ```) Tj ET
 endstream
 endobj
-43 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 42 0 R >>
+45 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 44 0 R >>
 endobj
-44 0 obj
+46 0 obj
 << /Length 6135 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 21) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 22) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (An Objective-C `AppDelegate` handles its own sessions and passes any other identifier) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (to the plugin's method with `[super application:application) Tj ET
@@ -1427,16 +1492,16 @@ BT 1 0 0 1 70.69 119.89 Tm /F1 10.50 Tf (ago, at the next flush or launch. Photo
 BT 1 0 0 1 70.69 105.89 Tm /F1 10.50 Tf (never expire.) Tj ET
 endstream
 endobj
-45 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 44 0 R >>
+47 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 46 0 R >>
 endobj
-46 0 obj
+48 0 obj
 << /Length 2272 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 22) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 23) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Both are process-wide on the native side, so every `init` sets them; omitting one) Tj ET
@@ -1462,16 +1527,16 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 555.89 Tm (es) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 544.89 Tm (}\);) Tj ET
 endstream
 endobj
-47 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 46 0 R >>
+49 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 48 0 R >>
 endobj
-48 0 obj
+50 0 obj
 << /Length 4646 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 23) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 24) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 13.00 Tf 1 0 0 1 56.69 771.89 Tm (6. Open Custom Camera) Tj ET
 0.929412 0.333333 0.000000 RG
@@ -1533,16 +1598,16 @@ BT 1 0 0 1 70.69 137.89 Tm /F1 10.50 Tf (It applies to the default \(non-AR\) ca
 BT 1 0 0 1 70.69 123.89 Tm /F1 10.50 Tf (AR camera. There is no per-shot preview, whatever `showCapturePreview` says.) Tj ET
 endstream
 endobj
-49 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 48 0 R >>
+51 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 50 0 R >>
 endobj
-50 0 obj
+52 0 obj
 << /Length 5564 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 24) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 25) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Done, or the count that ends the session today \(`maxCaptures`, the auto-close) Tj ET
@@ -1594,16 +1659,16 @@ BT /F1 10.50 Tf 1 0 0 1 56.69 134.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 134.89 Tm /F1 10.50 Tf (Android draws the strip on the AR camera too.) Tj ET
 endstream
 endobj
-51 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 50 0 R >>
+53 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 52 0 R >>
 endobj
-52 0 obj
+54 0 obj
 << /Length 5021 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 25) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 26) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (iOS does not draw it while its AR guidance screen is up: continuous or puzzle) Tj ET
@@ -1631,7 +1696,7 @@ BT 1 0 0 1 56.69 463.89 Tm /F1 10.50 Tf (1. the value you pass to `openCamera`; 
 BT 1 0 0 1 56.69 449.89 Tm /F1 10.50 Tf (\(`sdkCapture.maxImageDimension` / `sdkCapture.imageCompressionQuality` in `GET) Tj ET
 BT 1 0 0 1 56.69 435.89 Tm /F1 10.50 Tf (/v1/recognition-config`, set by Neurolabs per organisation\); 3. the SDK default: a) Tj ET
 BT 1 0 0 1 56.69 421.89 Tm /F2 10.50 Tf (4032 px long edge at JPEG quality 0.9 ) Tj /F1 10.50 Tf (\(native SDK 1.7.16\).) Tj ET
-BT 1 0 0 1 56.69 401.89 Tm /F1 10.50 Tf (The plugin pins native 1.7.36 \(the default dates from 1.7.16\), so on both platforms an) Tj ET
+BT 1 0 0 1 56.69 401.89 Tm /F1 10.50 Tf (The plugin pins native 1.7.37 \(the default dates from 1.7.16\), so on both platforms an) Tj ET
 BT 1 0 0 1 56.69 387.89 Tm /F1 10.50 Tf (omitted value means 4032 px at 0.9 unless your organisation overrides it. Invalid) Tj ET
 BT 1 0 0 1 56.69 373.89 Tm /F1 10.50 Tf (values \(`<= 0`, or a quality outside `0..1`\) reject with `INVALID_ARGUMENT` on both) Tj ET
 BT 1 0 0 1 56.69 359.89 Tm /F1 10.50 Tf (platforms.) Tj ET
@@ -1648,16 +1713,16 @@ BT 1 0 0 1 56.69 207.89 Tm /F1 10.50 Tf (organisation overrides them.) Tj ET
 BT 1 0 0 1 56.69 187.89 Tm /F1 10.50 Tf (Manual-finish example:) Tj ET
 endstream
 endobj
-53 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 52 0 R >>
+55 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 54 0 R >>
 endobj
-54 0 obj
+56 0 obj
 << /Length 5156 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 26) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 27) Tj ET
 0.000000 0.000000 0.000000 rg
 0.929412 0.333333 0.000000 RG
 56.69 664.89 481.89 117.00 re S
@@ -1714,16 +1779,16 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 149.89 Tm (  multiBayAR: { captureMode: 'continuous
 BT /F3 8.20 Tf 1 0 0 1 66.69 138.89 Tm (}\);) Tj ET
 endstream
 endobj
-55 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 54 0 R >>
+57 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 56 0 R >>
 endobj
-56 0 obj
-<< /Length 5783 >>
+58 0 obj
+<< /Length 5924 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 27) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 28) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (Which native SDK honours it: Android from native 1.7.16; iOS from native 1.7.17. With) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (the native 1.7.16 iOS SDK the bridge type \(`NLNativeMultiBayConfig`\) still clamps the) Tj ET
@@ -1740,7 +1805,7 @@ BT 1 0 0 1 56.69 616.89 Tm /F1 10.50 Tf (When a multi-bay session completes, the
 BT 1 0 0 1 56.69 602.89 Tm /F1 10.50 Tf (`multiBay` summary \(forwarded from the native SDK, the same shape on both platforms\).) Tj ET
 BT 1 0 0 1 56.69 588.89 Tm /F1 10.50 Tf (The per-photo `captureQueued` / upload events are unchanged:) Tj ET
 0.929412 0.333333 0.000000 RG
-56.69 329.89 481.89 249.00 re S
+56.69 318.89 481.89 260.00 re S
 BT /F3 8.20 Tf 1 0 0 1 66.69 556.89 Tm (Neurolabs.addListener\('cameraClosed', \({ sessionId, cancelled, captureCount, message, multiBa) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 545.89 Tm (y }\) => {) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 534.89 Tm (  if \(!multiBay\) return; // single-bay session) Tj ET
@@ -1757,38 +1822,39 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 424.89 Tm (abel \(optional\)) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 413.89 Tm (    aggregatorCountsByLabel, // native 1.7.24: the aggregator's counts beside it \(optional\)) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 402.89 Tm (    layout,               // native 1.7.29: 'puzzle' for a puzzle session; absent for a walk ) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 391.89 Tm (\(optional\)) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 380.89 Tm (    tiles                 // native 1.7.29: [{ captureId, rect, trusted }] with layout \(optio) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 380.89 Tm (    tiles,                // native 1.7.29: [{ captureId, rect, trusted }] with layout \(optio) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 369.89 Tm (nal\)) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 358.89 Tm (  } = multiBay;) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 347.89 Tm (  console.log\('multi-bay summary', baysCount, dedupTrusted, countsByLabel\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 336.89 Tm (}\);) Tj ET
-BT 1 0 0 1 56.69 317.89 Tm /F1 10.50 Tf (`dedupTrusted: false` means the on-device de-duplication could not be fully trusted) Tj ET
-BT 1 0 0 1 56.69 303.89 Tm /F1 10.50 Tf (\(the cross-bay alignment chain broke, the dedup timed out, or `onDeviceDedup` was) Tj ET
-BT 1 0 0 1 56.69 289.89 Tm /F1 10.50 Tf (disabled\) - counts are then per-bay sums \(an upper bound\). Treat `countsByLabel` as an) Tj ET
-BT 1 0 0 1 56.69 275.89 Tm /F1 10.50 Tf (over-count in that case: the backend serves the raw per-image results unchanged \(no) Tj ET
-BT 1 0 0 1 56.69 261.89 Tm /F1 10.50 Tf (server-side re-deduplication exists today - the uploaded alignment homographies make) Tj ET
-BT 1 0 0 1 56.69 247.89 Tm /F1 10.50 Tf (one possible later, but on-device dedup is currently the only cross-bay dedup\).) Tj ET
-BT 1 0 0 1 56.69 227.89 Tm /F1 10.50 Tf (`countsByLabel` is keyed by detector class \(`sku_single`, `sku_multipack`, price tag,) Tj ET
-BT 1 0 0 1 56.69 213.89 Tm /F1 10.50 Tf (promo, poster\), not by product or SKU.) Tj ET
-BT 1 0 0 1 56.69 193.89 Tm /F1 10.50 Tf (From native SDK 1.7.18 the summary adds:) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 173.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 173.89 Tm /F1 10.50 Tf (`segments`: the walk's dedup segments. A pair of adjacent bays the SDK could not) Tj ET
-BT 1 0 0 1 70.69 159.89 Tm /F1 10.50 Tf (link starts a new segment, and the dedup runs inside each segment, so one broken) Tj ET
-BT 1 0 0 1 70.69 145.89 Tm /F1 10.50 Tf (link no longer leaves the rest of the walk unmerged. Each is `{ fromBay, toBay,) Tj ET
-BT 1 0 0 1 70.69 131.89 Tm /F1 10.50 Tf (trusted, countsByLabel }` \(bays 0-based, inclusive\). `dedupTrusted` is still true) Tj ET
-BT 1 0 0 1 70.69 117.89 Tm /F1 10.50 Tf (only for one trusted segment.) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 358.89 Tm (    retakeMarkedCaptureIds // native 1.7.36: a dot result's retake-marked photos \(optional\)) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 347.89 Tm (  } = multiBay;) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 336.89 Tm (  console.log\('multi-bay summary', baysCount, dedupTrusted, countsByLabel\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 325.89 Tm (}\);) Tj ET
+BT 1 0 0 1 56.69 306.89 Tm /F1 10.50 Tf (`dedupTrusted: false` means the on-device de-duplication could not be fully trusted) Tj ET
+BT 1 0 0 1 56.69 292.89 Tm /F1 10.50 Tf (\(the cross-bay alignment chain broke, the dedup timed out, or `onDeviceDedup` was) Tj ET
+BT 1 0 0 1 56.69 278.89 Tm /F1 10.50 Tf (disabled\) - counts are then per-bay sums \(an upper bound\). Treat `countsByLabel` as an) Tj ET
+BT 1 0 0 1 56.69 264.89 Tm /F1 10.50 Tf (over-count in that case: the backend serves the raw per-image results unchanged \(no) Tj ET
+BT 1 0 0 1 56.69 250.89 Tm /F1 10.50 Tf (server-side re-deduplication exists today - the uploaded alignment homographies make) Tj ET
+BT 1 0 0 1 56.69 236.89 Tm /F1 10.50 Tf (one possible later, but on-device dedup is currently the only cross-bay dedup\).) Tj ET
+BT 1 0 0 1 56.69 216.89 Tm /F1 10.50 Tf (`countsByLabel` is keyed by detector class \(`sku_single`, `sku_multipack`, price tag,) Tj ET
+BT 1 0 0 1 56.69 202.89 Tm /F1 10.50 Tf (promo, poster\), not by product or SKU.) Tj ET
+BT 1 0 0 1 56.69 182.89 Tm /F1 10.50 Tf (From native SDK 1.7.18 the summary adds:) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 162.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 162.89 Tm /F1 10.50 Tf (`segments`: the walk's dedup segments. A pair of adjacent bays the SDK could not) Tj ET
+BT 1 0 0 1 70.69 148.89 Tm /F1 10.50 Tf (link starts a new segment, and the dedup runs inside each segment, so one broken) Tj ET
+BT 1 0 0 1 70.69 134.89 Tm /F1 10.50 Tf (link no longer leaves the rest of the walk unmerged. Each is `{ fromBay, toBay,) Tj ET
+BT 1 0 0 1 70.69 120.89 Tm /F1 10.50 Tf (trusted, countsByLabel }` \(bays 0-based, inclusive\). `dedupTrusted` is still true) Tj ET
+BT 1 0 0 1 70.69 106.89 Tm /F1 10.50 Tf (only for one trusted segment.) Tj ET
 endstream
 endobj
-57 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 56 0 R >>
+59 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 58 0 R >>
 endobj
-58 0 obj
-<< /Length 5995 >>
+60 0 obj
+<< /Length 5842 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 28) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 29) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`realogram`: the walk's stitched realogram \(capture contract v1\), its merged) Tj ET
@@ -1817,40 +1883,39 @@ BT 1 0 0 1 70.69 453.89 Tm /F1 10.50 Tf (continuous captures on its own as the r
 BT 1 0 0 1 70.69 439.89 Tm /F1 10.50 Tf (battery and thermal cost; puzzle \(native SDK 1.7.29, see "Puzzle capture" below\)) Tj ET
 BT 1 0 0 1 70.69 425.89 Tm /F1 10.50 Tf (lets the rep photograph any part of the fixture in any order. Without a pose \(a) Tj ET
 BT 1 0 0 1 70.69 411.89 Tm /F1 10.50 Tf (non-AR camera, or Android without Google Play Services for AR\) the camera keeps the) Tj ET
-BT 1 0 0 1 70.69 397.89 Tm /F1 10.50 Tf (shutter and behaves as guided. The native SDKs also have an experimental `dot` mode) Tj ET
-BT 1 0 0 1 70.69 383.89 Tm /F1 10.50 Tf (\(native 1.7.35 on iOS, 1.7.36 on Android\), which the plugin does not accept yet:) Tj ET
-BT 1 0 0 1 70.69 369.89 Tm /F1 10.50 Tf (`captureMode: 'dot'` is rejected with `INVALID_ARGUMENT`.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 351.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 351.89 Tm /F1 10.50 Tf (`arProductMarkers: 'boxes' | 'dots'` \(case-insensitive, default `'boxes'`; both) Tj ET
-BT 1 0 0 1 70.69 337.89 Tm /F1 10.50 Tf (platforms from native SDK 1.7.29\): how the AR camera marks the products it found,) Tj ET
-BT 1 0 0 1 70.69 323.89 Tm /F1 10.50 Tf (the world-locked boxes or one small dot per product. An unknown value is ignored,) Tj ET
-BT 1 0 0 1 70.69 309.89 Tm /F1 10.50 Tf (never rejected. Plain and under the `multiBayAR` preset \(a value you set wins over) Tj ET
-BT 1 0 0 1 70.69 295.89 Tm /F1 10.50 Tf (the preset's\).) Tj ET
-BT 1 0 0 1 56.69 277.89 Tm /F1 10.50 Tf (AR detection boxes are always world-locked: they lie on the shelf plane and stay put) Tj ET
-BT 1 0 0 1 56.69 263.89 Tm /F1 10.50 Tf (as the rep walks. There is no renderer option. `arBoxRenderer` was removed with the) Tj ET
-BT 1 0 0 1 56.69 249.89 Tm /F1 10.50 Tf (native legacy renderer, and a leftover `arBoxRenderer` key from older code is ignored) Tj ET
-BT 1 0 0 1 56.69 235.89 Tm /F1 10.50 Tf (on both platforms, not rejected.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 215.89 Tm (Puzzle capture \(native SDK 1.7.29\)) Tj ET
-BT 1 0 0 1 56.69 197.89 Tm /F1 10.50 Tf (`captureMode: 'puzzle'` is for coolers and displays that a left-to-right walk does not) Tj ET
-BT 1 0 0 1 56.69 183.89 Tm /F1 10.50 Tf (fit. The rep frames any part of the fixture and presses the shutter, in any order:) Tj ET
-BT 1 0 0 1 56.69 169.89 Tm /F1 10.50 Tf (top, bottom, back to the left. Each photo is a tile on the fitted shelf plane, the) Tj ET
-BT 1 0 0 1 56.69 155.89 Tm /F1 10.50 Tf (camera points at what is still uncovered and says when the fixture looks complete, and) Tj ET
-BT 1 0 0 1 56.69 141.89 Tm /F1 10.50 Tf (the finish counts each facing once across overlapping tiles. It needs the AR camera) Tj ET
-BT 1 0 0 1 56.69 127.89 Tm /F1 10.50 Tf (\(`cameraMode: 'ar'` or the `multiBayAR` preset\); without a pose the camera behaves as) Tj ET
-BT 1 0 0 1 56.69 113.89 Tm /F1 10.50 Tf (guided. A puzzle plans up to 30 tiles, like a continuous sweep \(`multiBay.maxBays`) Tj ET
-BT 1 0 0 1 56.69 99.89 Tm /F1 10.50 Tf (`2..30`\).) Tj ET
+BT 1 0 0 1 70.69 397.89 Tm /F1 10.50 Tf (shutter and behaves as guided. `'dot'` \(native SDK 1.7.36, Experimental\) is the dot) Tj ET
+BT 1 0 0 1 70.69 383.89 Tm /F1 10.50 Tf (camera, see "Dot capture" below.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 365.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 365.89 Tm /F1 10.50 Tf (`arProductMarkers: 'boxes' | 'dots'` \(case-insensitive, default `'boxes'`; both) Tj ET
+BT 1 0 0 1 70.69 351.89 Tm /F1 10.50 Tf (platforms from native SDK 1.7.29\): how the AR camera marks the products it found,) Tj ET
+BT 1 0 0 1 70.69 337.89 Tm /F1 10.50 Tf (the world-locked boxes or one small dot per product. An unknown value is ignored,) Tj ET
+BT 1 0 0 1 70.69 323.89 Tm /F1 10.50 Tf (never rejected. Plain and under the `multiBayAR` preset \(a value you set wins over) Tj ET
+BT 1 0 0 1 70.69 309.89 Tm /F1 10.50 Tf (the preset's\).) Tj ET
+BT 1 0 0 1 56.69 291.89 Tm /F1 10.50 Tf (AR detection boxes are always world-locked: they lie on the shelf plane and stay put) Tj ET
+BT 1 0 0 1 56.69 277.89 Tm /F1 10.50 Tf (as the rep walks. There is no renderer option. `arBoxRenderer` was removed with the) Tj ET
+BT 1 0 0 1 56.69 263.89 Tm /F1 10.50 Tf (native legacy renderer, and a leftover `arBoxRenderer` key from older code is ignored) Tj ET
+BT 1 0 0 1 56.69 249.89 Tm /F1 10.50 Tf (on both platforms, not rejected.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 229.89 Tm (Puzzle capture \(native SDK 1.7.29\)) Tj ET
+BT 1 0 0 1 56.69 211.89 Tm /F1 10.50 Tf (`captureMode: 'puzzle'` is for coolers and displays that a left-to-right walk does not) Tj ET
+BT 1 0 0 1 56.69 197.89 Tm /F1 10.50 Tf (fit. The rep frames any part of the fixture and presses the shutter, in any order:) Tj ET
+BT 1 0 0 1 56.69 183.89 Tm /F1 10.50 Tf (top, bottom, back to the left. Each photo is a tile on the fitted shelf plane, the) Tj ET
+BT 1 0 0 1 56.69 169.89 Tm /F1 10.50 Tf (camera points at what is still uncovered and says when the fixture looks complete, and) Tj ET
+BT 1 0 0 1 56.69 155.89 Tm /F1 10.50 Tf (the finish counts each facing once across overlapping tiles. It needs the AR camera) Tj ET
+BT 1 0 0 1 56.69 141.89 Tm /F1 10.50 Tf (\(`cameraMode: 'ar'` or the `multiBayAR` preset\); without a pose the camera behaves as) Tj ET
+BT 1 0 0 1 56.69 127.89 Tm /F1 10.50 Tf (guided. A puzzle plans up to 30 tiles, like a continuous sweep \(`multiBay.maxBays`) Tj ET
+BT 1 0 0 1 56.69 113.89 Tm /F1 10.50 Tf (`2..30`\).) Tj ET
 endstream
 endobj
-59 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 58 0 R >>
+61 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 60 0 R >>
 endobj
-60 0 obj
-<< /Length 6193 >>
+62 0 obj
+<< /Length 5738 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 29) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 30) Tj ET
 0.000000 0.000000 0.000000 rg
 0.929412 0.333333 0.000000 RG
 56.69 653.89 481.89 128.00 re S
@@ -1878,178 +1943,247 @@ BT 1 0 0 1 70.69 525.89 Tm /F1 10.50 Tf (plane.) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 507.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 507.89 Tm /F1 10.50 Tf (Same JSON on both platforms. A whole number prints as `1` on iOS and `1.0` on) Tj ET
 BT 1 0 0 1 70.69 493.89 Tm /F1 10.50 Tf (Android in the raw message; parsed, they are the same value.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 475.89 Tm (Product markers and theme \(native SDK 1.7.29\)) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 457.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 457.89 Tm /F1 10.50 Tf (`arProductMarkers: 'dots'` replaces the AR boxes with one small dot per product \(a) Tj ET
-BT 1 0 0 1 70.69 443.89 Tm /F1 10.50 Tf (settling product a faint dot, a settled one a larger dot\). `arBoxStyle` has no) Tj ET
-BT 1 0 0 1 70.69 429.89 Tm /F1 10.50 Tf (effect while dots are on. Applied on both platforms.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 411.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 411.89 Tm /F1 10.50 Tf (`init\({ theme: 'neutral' }\)` keeps the SDK's own screens \(entry chooser, review, AR) Tj ET
-BT 1 0 0 1 70.69 397.89 Tm /F1 10.50 Tf (chrome\) in the look they had before the ZIA Lens design system. The default,) Tj ET
-BT 1 0 0 1 70.69 383.89 Tm /F1 10.50 Tf (`'brand'`, is the ZIA Lens look. Case-insensitive; anything else is `'brand'`, not) Tj ET
-BT 1 0 0 1 70.69 369.89 Tm /F1 10.50 Tf (an error. iOS sets the SDK theme before any SDK screen appears and otherwise leaves) Tj ET
-BT 1 0 0 1 70.69 355.89 Tm /F1 10.50 Tf (it alone, so a re-init without the key does not undo `'neutral'` within the same) Tj ET
-BT 1 0 0 1 70.69 341.89 Tm /F1 10.50 Tf (process. Android applies it the same way from native 1.7.30 \(plugin 1.7.30\); before) Tj ET
-BT 1 0 0 1 70.69 327.89 Tm /F1 10.50 Tf (that its screens did not change.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 309.89 Tm (AR overlay style \(native SDK 1.7.16\)) Tj ET
-BT 1 0 0 1 56.69 291.89 Tm /F1 10.50 Tf (Opt-in looks for demos and partners; the rep defaults are unchanged. The values are) Tj ET
-BT 1 0 0 1 56.69 277.89 Tm /F1 10.50 Tf (the native SDKs' wire values, case-insensitive. An unknown value is ignored and the) Tj ET
-BT 1 0 0 1 56.69 263.89 Tm /F1 10.50 Tf (default applies \(it is never rejected\), as the native SDKs decode it. They apply on) Tj ET
-BT 1 0 0 1 56.69 249.89 Tm /F1 10.50 Tf (the AR camera, with or without the preset.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 229.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 229.89 Tm /F1 10.50 Tf (`arBoxStyle`: `'quiet'` \(default; alias `'standard'`\), `'identity'` \(a colour per) Tj ET
-BT 1 0 0 1 70.69 215.89 Tm /F1 10.50 Tf (product\) or `'highlight'` \(every box a solid frame in `arBoxHighlightColor`, default) Tj ET
-BT 1 0 0 1 70.69 201.89 Tm /F1 10.50 Tf (`#22C55E`, slightly thicker, no fill\).) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 183.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 183.89 Tm /F1 10.50 Tf (`arBoxUnmatchedColor` \(native SDK 1.7.17\): under `'highlight'`, a box that has had a) Tj ET
-BT 1 0 0 1 70.69 169.89 Tm /F1 10.50 Tf (completed look and no match is drawn in this colour instead, default `#FACC15`. It) Tj ET
-BT 1 0 0 1 70.69 155.89 Tm /F1 10.50 Tf (applies only with `arLiveLabels` on and the recognition provider ready; a box not) Tj ET
-BT 1 0 0 1 70.69 141.89 Tm /F1 10.50 Tf (looked at yet keeps `arBoxHighlightColor`.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 123.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 123.89 Tm /F1 10.50 Tf (`arCoverageStyle`: `'tint'` \(default\), `'outline'` \(a thin line in) Tj ET
-BT 1 0 0 1 70.69 109.89 Tm /F1 10.50 Tf (`arCoverageOutlineColor`, default `#FACC15`, drawn on the shelf plane around the) Tj ET
-BT 1 0 0 1 70.69 95.89 Tm /F1 10.50 Tf (captured bays\) or `'tintAndOutline'` \(alias `'tint_and_outline'`\). With no) Tj ET
-BT 1 0 0 1 70.69 81.89 Tm /F1 10.50 Tf (shelf-plane fit yet every style shows the tint.) Tj ET
-endstream
-endobj
-61 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 60 0 R >>
-endobj
-62 0 obj
-<< /Length 6337 >>
-stream
+BT /F2 11.50 Tf 1 0 0 1 56.69 475.89 Tm (Dot capture \(native SDK 1.7.36, Experimental, iOS and Android\)) Tj ET
+BT 1 0 0 1 56.69 457.89 Tm /F1 10.50 Tf (`captureMode: 'dot'` opens the dot camera: the rep photographs the shelf a part at a) Tj ET
+BT 1 0 0 1 56.69 443.89 Tm /F1 10.50 Tf (time, and dots on the shelf mark what each photo captured.) Tj ET
+BT 1 0 0 1 56.69 423.89 Tm /F1 10.50 Tf (Dot needs the AR camera; with no `cameraMode` the plugin opens it. On the AR camera) Tj ET
+BT 1 0 0 1 56.69 409.89 Tm /F1 10.50 Tf (Done always shows, whatever `allowManualFinish` says, and a request with no `multiBay`) Tj ET
+BT 1 0 0 1 56.69 395.89 Tm /F1 10.50 Tf (gets `{ minBays: 1, maxBays: 20 }`. If the AR camera cannot start, the session runs as) Tj ET
+BT 1 0 0 1 56.69 381.89 Tm /F1 10.50 Tf (Guided with that plan: on Android Done is still shown; on iOS your `allowManualFinish`) Tj ET
+BT 1 0 0 1 56.69 367.89 Tm /F1 10.50 Tf (applies, and for a dot request the plugin sets it to `true` unless you pass it. With) Tj ET
+BT 1 0 0 1 56.69 353.89 Tm /F1 10.50 Tf (an explicit `cameraMode: "default"` there is no dot session: the request runs as) Tj ET
+BT 1 0 0 1 56.69 339.89 Tm /F1 10.50 Tf (Guided, with no added plan and under your own Done rule. `photosUsedInVisit` and) Tj ET
+BT 1 0 0 1 56.69 325.89 Tm /F1 10.50 Tf (`captureBrands` are checked on every request and read only by a dot session.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 305.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 305.89 Tm /F1 10.50 Tf (Limits: 20 photos per shelf and 50 per visit; `multiBay.maxBays` stays within) Tj ET
+BT 1 0 0 1 70.69 291.89 Tm /F1 10.50 Tf (`2..20`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 273.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 273.89 Tm /F1 10.50 Tf (`photosUsedInVisit` \(a whole number, 0 or more\) and `captureBrands` \(an array of) Tj ET
+BT 1 0 0 1 70.69 259.89 Tm /F1 10.50 Tf (strings, named on the top line\) are optional and forward nothing when left out.) Tj ET
+BT 1 0 0 1 70.69 245.89 Tm /F1 10.50 Tf (Anything else rejects with `INVALID_ARGUMENT`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 227.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 227.89 Tm /F1 10.50 Tf (The dot camera's "?" help button is not offered in a Cordova app.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 209.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 209.89 Tm /F1 10.50 Tf (The result's `multiBay` still says `layout: 'puzzle'`, with `tiles`, and adds) Tj ET
+BT 1 0 0 1 70.69 195.89 Tm /F1 10.50 Tf (`retakeMarkedCaptureIds`: the photos kept with a retake mark, present and possibly) Tj ET
+BT 1 0 0 1 70.69 181.89 Tm /F1 10.50 Tf (empty for a dot result only. A walk's and a puzzle's `multiBay` are unchanged.) Tj ET
 0.929412 0.333333 0.000000 RG
-56.69 43.94 m 538.58 43.94 l S
-BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 30) Tj ET
-0.000000 0.000000 0.000000 rg
-BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`arBoxPersistence`: `'standard'` \(default: a box fades about 18 s after it leaves) Tj ET
-BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (view\) or `'session'` \(a settled box stays, dimmed, for the rest of the session; at) Tj ET
-BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (most 300\). Presentation only: counts are unchanged.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 725.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 725.89 Tm /F1 10.50 Tf (Colours are `#RRGGBB` strings, forwarded as given; a malformed value draws the) Tj ET
-BT 1 0 0 1 70.69 711.89 Tm /F1 10.50 Tf (default colour.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 693.89 Tm (AR box identity with recognition off \(`arAppearanceWithoutRecognition`, native SDK 1.7.18\)) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 675.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 675.89 Tm /F1 10.50 Tf (With on-device recognition off \(`init\({ recognition: false }\)`, no provider, or the) Tj ET
-BT 1 0 0 1 70.69 661.89 Tm /F1 10.50 Tf (remote kill switch\), the AR boxes used to keep their identity from position alone,) Tj ET
-BT 1 0 0 1 70.69 647.89 Tm /F1 10.50 Tf (and touching facings of one product swapped identities. From native 1.7.18 they also) Tj ET
-BT 1 0 0 1 70.69 633.89 Tm /F1 10.50 Tf (use appearance: the ConvNeXt model the recognition stack uses, downloaded for) Tj ET
-BT 1 0 0 1 70.69 619.89 Tm /F1 10.50 Tf (appearance only for an organisation Operations grants it to, and a colour histogram) Tj ET
-BT 1 0 0 1 70.69 605.89 Tm /F1 10.50 Tf (until it is on the device or when it is not granted.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 587.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 587.89 Tm /F1 10.50 Tf (`arAppearanceWithoutRecognition` \(default `true`\) turns this on; `false` keeps) Tj ET
-BT 1 0 0 1 70.69 573.89 Tm /F1 10.50 Tf (position-only identity. Forwarded on both platforms, plain and under the) Tj ET
-BT 1 0 0 1 70.69 559.89 Tm /F1 10.50 Tf (`multiBayAR` preset. Presentation only: counts and uploads are unchanged.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 541.89 Tm (High-resolution AR stills \(Android, experimental, native SDK 1.7.18\)) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 523.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 523.89 Tm /F1 10.50 Tf (`arHighResolutionStills: true` \(default `false`\) runs ARCore on a Shared Camera) Tj ET
-BT 1 0 0 1 70.69 509.89 Tm /F1 10.50 Tf (session and takes each AR photo as a JPEG still of up to 4032 px \(the 12 MP class\)) Tj ET
-BT 1 0 0 1 70.69 495.89 Tm /F1 10.50 Tf (instead of ARCore's CPU image \(about 2.1 MP\), then sizes it by `maxImageDimension` /) Tj ET
-BT 1 0 0 1 70.69 481.89 Tm /F1 10.50 Tf (`imageCompressionQuality` like every other photo. Forwarded plain and under the) Tj ET
-BT 1 0 0 1 70.69 467.89 Tm /F1 10.50 Tf (`multiBayAR` preset.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 449.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 449.89 Tm /F1 10.50 Tf (The device decides whether a phone gets it: Android 10 \(API 29\) or later, a Shared) Tj ET
-BT 1 0 0 1 70.69 435.89 Tm /F1 10.50 Tf (Camera session ARCore accepts, a JPEG size larger than the CPU image, and the) Tj ET
-BT 1 0 0 1 70.69 421.89 Tm /F1 10.50 Tf (organisation's remote switch \(which can veto it\). Any failure takes the CPU image) Tj ET
-BT 1 0 0 1 70.69 407.89 Tm /F1 10.50 Tf (for that capture, so a capture never fails because of it; two failed stills in a row) Tj ET
-BT 1 0 0 1 70.69 393.89 Tm /F1 10.50 Tf (switch it off for the session.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 375.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 375.89 Tm /F2 10.50 Tf (iOS accepts the key and ignores it. ) Tj /F1 10.50 Tf (iOS takes a full-resolution still on every AR) Tj ET
-BT 1 0 0 1 70.69 361.89 Tm /F1 10.50 Tf (capture already, so there is nothing to switch on.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 343.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 343.89 Tm /F1 10.50 Tf (It stays off by default until the device checks on more Android phones pass. Try it) Tj ET
-BT 1 0 0 1 70.69 329.89 Tm /F1 10.50 Tf (on your target devices before turning it on for reps.) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 311.89 Tm (AR session recording \(experimental, native SDK 1.7.22\)) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 293.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 293.89 Tm /F1 10.50 Tf (`arSessionRecording: true` records every AR frame the session's AR camera fuses,) Tj ET
-BT 1 0 0 1 70.69 279.89 Tm /F1 10.50 Tf (from when it opens to when it closes, to an `.nlrec` file: the format the Neurolabs) Tj ET
-BT 1 0 0 1 70.69 265.89 Tm /F1 10.50 Tf (replay and calibration tools read. An object `{ surface, notes, maximumFrames }`) Tj ET
-BT 1 0 0 1 70.69 251.89 Tm /F1 10.50 Tf (names the surface under test \(in the file name and header\), adds header notes and) Tj ET
-BT 1 0 0 1 70.69 237.89 Tm /F1 10.50 Tf (caps the frames \(default 6000, about 20 minutes\). Forwarded on both platforms, plain) Tj ET
-BT 1 0 0 1 70.69 223.89 Tm /F1 10.50 Tf (and under the `multiBayAR` preset.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 205.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 205.89 Tm /F1 10.50 Tf (Each AR camera the session opened reports once, after it closed, through the) Tj ET
-BT 1 0 0 1 70.69 191.89 Tm /F1 10.50 Tf (`arSessionRecording` event: `{ sessionId, status: "saved", fileUri }`, or `{) Tj ET
-BT 1 0 0 1 70.69 177.89 Tm /F1 10.50 Tf (sessionId, status: "failed", reason, message }` with `reason` `no_frames` \(the) Tj ET
-BT 1 0 0 1 70.69 163.89 Tm /F1 10.50 Tf (camera fused no AR frame\) or `write_failed`.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 145.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 145.89 Tm /F1 10.50 Tf (The file is in the app's cache \(Android `cache/NLARRecordings/`, iOS) Tj ET
-BT 1 0 0 1 70.69 131.89 Tm /F1 10.50 Tf (`tmp/NLARRecordings/`\), which the system may reclaim. Copy it \(e.g. with) Tj ET
-BT 1 0 0 1 70.69 117.89 Tm /F1 10.50 Tf (cordova-plugin-file\) to keep it. It is never uploaded.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 99.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 99.89 Tm /F1 10.50 Tf (Nothing is recorded on the default camera, nor on Android's CameraX fallback when) Tj ET
-BT 1 0 0 1 70.69 85.89 Tm /F1 10.50 Tf (ARCore is missing.) Tj ET
+56.69 133.89 481.89 40.00 re S
+BT /F3 8.20 Tf 1 0 0 1 66.69 151.89 Tm (await Neurolabs.openCamera\({ captureMode: 'dot', photosUsedInVisit: 12, captureBrands: ['Red ) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 140.89 Tm (Bull'] }\);) Tj ET
+BT 1 0 0 1 56.69 121.89 Tm /F1 10.50 Tf (#### Dot is the default for a walk \(plugin 1.7.37\)) Tj ET
 endstream
 endobj
 63 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 62 0 R >>
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 62 0 R >>
 endobj
 64 0 obj
-<< /Length 4553 >>
+<< /Length 5565 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
 BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 31) Tj ET
 0.000000 0.000000 0.000000 rg
-BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (AR live labels and count \(experimental, native SDK 1.7.16\)) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 753.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 753.89 Tm /F1 10.50 Tf (`arLiveLabels: true` shows the top-1 product name on each stable box, at a match) Tj ET
-BT 1 0 0 1 70.69 739.89 Tm /F1 10.50 Tf (score of 0.6 or more, from the on-device recognition provider.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 721.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 721.89 Tm /F1 10.50 Tf (Live labels need recognition on \(no `recognition: false` at `init`\), the org's) Tj ET
-BT 1 0 0 1 70.69 707.89 Tm /F1 10.50 Tf (catalog snapshot synced to the device \(`recognitionStatus` with `status: 'ready'`\)) Tj ET
-BT 1 0 0 1 70.69 693.89 Tm /F1 10.50 Tf (and an operations-capable API key, which the plugin uses to look up the names. With) Tj ET
-BT 1 0 0 1 70.69 679.89 Tm /F1 10.50 Tf (no provider \(recognition off or not ready\) there are no labels. When a requirement) Tj ET
-BT 1 0 0 1 70.69 665.89 Tm /F1 10.50 Tf (is missing, the plugin logs why at debug level.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 647.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 647.89 Tm /F2 10.50 Tf (Platforms: ) Tj /F1 10.50 Tf (Android shows the names. iOS shows them from native 1.7.17 on: native iOS) Tj ET
-BT 1 0 0 1 70.69 633.89 Tm /F1 10.50 Tf (1.7.16's SDK-managed camera takes no product-details source, so its boxes stay) Tj ET
-BT 1 0 0 1 70.69 619.89 Tm /F1 10.50 Tf (unnamed.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 601.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 601.89 Tm /F1 10.50 Tf (`arLiveCount: true` shows a "~ N products" chip: the distinct boxes seen stable this) Tj ET
-BT 1 0 0 1 70.69 587.89 Tm /F1 10.50 Tf (session. It is an estimate; the review keeps the exact count.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 569.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 569.89 Tm /F1 10.50 Tf (With recognition off \(`recognition: false`\) there are no names or unmatched colour,) Tj ET
-BT 1 0 0 1 70.69 555.89 Tm /F1 10.50 Tf (and a box is told apart from its neighbours by its position, not by which product it) Tj ET
-BT 1 0 0 1 70.69 541.89 Tm /F1 10.50 Tf (is: two identical facings that touch can be harder to keep apart. From native SDK) Tj ET
-BT 1 0 0 1 70.69 527.89 Tm /F1 10.50 Tf (1.7.18 the boxes also use appearance in that case \(on by default\): a colour) Tj ET
-BT 1 0 0 1 70.69 513.89 Tm /F1 10.50 Tf (histogram, or the ConvNeXt model for an organisation Operations grants it to.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 495.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 495.89 Tm /F1 10.50 Tf (The native `productDetailsSource` \(the catalogue resolver behind the names\) is an) Tj ET
-BT 1 0 0 1 70.69 481.89 Tm /F1 10.50 Tf (in-process object, so it is ) Tj /F2 10.50 Tf (not a Cordova option) Tj /F1 10.50 Tf (. The plugin passes its own) Tj ET
-BT 1 0 0 1 70.69 467.89 Tm /F1 10.50 Tf (resolver, the one behind `getProductDetails\(ids\)`.) Tj ET
+BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (A walk is `autoCloseAfterCapture: false` or a `multiBay` plan. A walk that names no) Tj ET
+BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (`captureMode` opens the dot camera, exactly as `captureMode: 'dot'` would, when the) Tj ET
+BT 1 0 0 1 56.69 743.89 Tm /F1 10.50 Tf (device can run the AR camera and either:) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 723.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 723.89 Tm /F1 10.50 Tf (the request says `cameraMode: 'ar'`, or) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 705.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 705.89 Tm /F1 10.50 Tf (it names no `cameraMode` and your organisation has `sdkCapture.arCapture` on.) Tj ET
+BT 1 0 0 1 56.69 687.89 Tm /F1 10.50 Tf (Nothing else changes. Any `captureMode` you pass wins, and so do `cameraMode:) Tj ET
+BT 1 0 0 1 56.69 673.89 Tm /F1 10.50 Tf ('default'` and the `multiBayAR` preset. A single photo stays a single photo. A device) Tj ET
+BT 1 0 0 1 56.69 659.89 Tm /F1 10.50 Tf (without AR stays on today's camera; on Android that includes one that still needs) Tj ET
+BT 1 0 0 1 56.69 645.89 Tm /F1 10.50 Tf (Google Play Services for AR, so the default never prompts an install. To keep guided,) Tj ET
+BT 1 0 0 1 56.69 631.89 Tm /F1 10.50 Tf (name it:) Tj ET
 0.929412 0.333333 0.000000 RG
-56.69 331.89 481.89 128.00 re S
-BT /F3 8.20 Tf 1 0 0 1 66.69 437.89 Tm (// Live labels need recognition on and the catalog synced \(see above\).) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 426.89 Tm (await Neurolabs.init\({ apiKey, recognition: true }\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 415.89 Tm (await Neurolabs.openCamera\({) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 404.89 Tm (  preset: 'multiBayAR',) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 393.89 Tm (  arBoxStyle: 'highlight',) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 382.89 Tm (  arCoverageStyle: 'tintAndOutline',) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 371.89 Tm (  arBoxPersistence: 'session',) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 360.89 Tm (  arLiveLabels: true,) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 349.89 Tm (  arLiveCount: true,) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 338.89 Tm (}\);) Tj ET
-BT /F2 11.50 Tf 1 0 0 1 56.69 319.89 Tm (Count source and live KPI rings \(experimental, native SDK 1.7.24\)) Tj ET
-BT 1 0 0 1 56.69 301.89 Tm /F1 10.50 Tf (Both options are off by default and work on both platforms, plain and under the) Tj ET
-BT 1 0 0 1 56.69 287.89 Tm /F1 10.50 Tf (`multiBayAR` preset. A value you set overrides the preset's; an omitted one keeps it.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 267.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 267.89 Tm /F1 10.50 Tf (`multiBayCountSource` picks which count the `multiBay` summary serves:) Tj ET
+56.69 570.89 481.89 51.00 re S
+BT /F3 8.20 Tf 1 0 0 1 66.69 599.89 Tm (await Neurolabs.openCamera\({ autoCloseAfterCapture: false, captureMode: 'guided' }\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 588.89 Tm (// or keep the standard camera) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 577.89 Tm (await Neurolabs.openCamera\({ autoCloseAfterCapture: false, cameraMode: 'default' }\);) Tj ET
+BT 1 0 0 1 56.69 558.89 Tm /F1 10.50 Tf (Requirements are those of `captureMode: 'dot'`: a device that runs the AR camera, and) Tj ET
+BT 1 0 0 1 56.69 544.89 Tm /F1 10.50 Tf (the detector, which the SDK downloads with the operations key \(`operationsApiKey`,) Tj ET
+BT 1 0 0 1 56.69 530.89 Tm /F1 10.50 Tf (else `apiKey`\).) Tj ET
+BT 1 0 0 1 56.69 510.89 Tm /F1 10.50 Tf (The plugin reads the flag with one extra `GET /v1/recognition-config` at `init\(\)`) Tj ET
+BT 1 0 0 1 56.69 496.89 Tm /F1 10.50 Tf (\(also with `recognition: false`\), and again when you open the camera and its answer is) Tj ET
+BT 1 0 0 1 56.69 482.89 Tm /F1 10.50 Tf (more than an hour old. It never waits for the answer: a refresh applies to the next) Tj ET
+BT 1 0 0 1 56.69 468.89 Tm /F1 10.50 Tf (open, and until a first answer arrives a walk with no camera named stays as it is. The) Tj ET
+BT 1 0 0 1 56.69 454.89 Tm /F1 10.50 Tf (last answer is kept on the device per credential fingerprint and operations base,) Tj ET
+BT 1 0 0 1 56.69 440.89 Tm /F1 10.50 Tf (never the key; a failed fetch keeps it and is not reported to Sentry. The flag is an) Tj ET
+BT 1 0 0 1 56.69 426.89 Tm /F1 10.50 Tf (organisation setting, and an organisation admin can turn it on or off.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 406.89 Tm (Product markers and theme \(native SDK 1.7.29\)) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 388.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 388.89 Tm /F1 10.50 Tf (`arProductMarkers: 'dots'` replaces the AR boxes with one small dot per product \(a) Tj ET
+BT 1 0 0 1 70.69 374.89 Tm /F1 10.50 Tf (settling product a faint dot, a settled one a larger dot\). `arBoxStyle` has no) Tj ET
+BT 1 0 0 1 70.69 360.89 Tm /F1 10.50 Tf (effect while dots are on. Applied on both platforms.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 342.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 342.89 Tm /F1 10.50 Tf (`init\({ theme: 'neutral' }\)` keeps the SDK's own screens \(entry chooser, review, AR) Tj ET
+BT 1 0 0 1 70.69 328.89 Tm /F1 10.50 Tf (chrome\) in the look they had before the ZIA Lens design system. The default,) Tj ET
+BT 1 0 0 1 70.69 314.89 Tm /F1 10.50 Tf (`'brand'`, is the ZIA Lens look. Case-insensitive; anything else is `'brand'`, not) Tj ET
+BT 1 0 0 1 70.69 300.89 Tm /F1 10.50 Tf (an error. iOS sets the SDK theme before any SDK screen appears and otherwise leaves) Tj ET
+BT 1 0 0 1 70.69 286.89 Tm /F1 10.50 Tf (it alone, so a re-init without the key does not undo `'neutral'` within the same) Tj ET
+BT 1 0 0 1 70.69 272.89 Tm /F1 10.50 Tf (process. Android applies it the same way from native 1.7.30 \(plugin 1.7.30\); before) Tj ET
+BT 1 0 0 1 70.69 258.89 Tm /F1 10.50 Tf (that its screens did not change.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 240.89 Tm (AR overlay style \(native SDK 1.7.16\)) Tj ET
+BT 1 0 0 1 56.69 222.89 Tm /F1 10.50 Tf (Opt-in looks for demos and partners; the rep defaults are unchanged. The values are) Tj ET
+BT 1 0 0 1 56.69 208.89 Tm /F1 10.50 Tf (the native SDKs' wire values, case-insensitive. An unknown value is ignored and the) Tj ET
+BT 1 0 0 1 56.69 194.89 Tm /F1 10.50 Tf (default applies \(it is never rejected\), as the native SDKs decode it. They apply on) Tj ET
+BT 1 0 0 1 56.69 180.89 Tm /F1 10.50 Tf (the AR camera, with or without the preset.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 160.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 160.89 Tm /F1 10.50 Tf (`arBoxStyle`: `'quiet'` \(default; alias `'standard'`\), `'identity'` \(a colour per) Tj ET
+BT 1 0 0 1 70.69 146.89 Tm /F1 10.50 Tf (product\) or `'highlight'` \(every box a solid frame in `arBoxHighlightColor`, default) Tj ET
+BT 1 0 0 1 70.69 132.89 Tm /F1 10.50 Tf (`#22C55E`, slightly thicker, no fill\).) Tj ET
 endstream
 endobj
 65 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 64 0 R >>
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 64 0 R >>
 endobj
 66 0 obj
-<< /Length 5713 >>
+<< /Length 6232 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
 BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 32) Tj ET
+0.000000 0.000000 0.000000 rg
+BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`arBoxUnmatchedColor` \(native SDK 1.7.17\): under `'highlight'`, a box that has had a) Tj ET
+BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (completed look and no match is drawn in this colour instead, default `#FACC15`. It) Tj ET
+BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (applies only with `arLiveLabels` on and the recognition provider ready; a box not) Tj ET
+BT 1 0 0 1 70.69 729.89 Tm /F1 10.50 Tf (looked at yet keeps `arBoxHighlightColor`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 711.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 711.89 Tm /F1 10.50 Tf (`arCoverageStyle`: `'tint'` \(default\), `'outline'` \(a thin line in) Tj ET
+BT 1 0 0 1 70.69 697.89 Tm /F1 10.50 Tf (`arCoverageOutlineColor`, default `#FACC15`, drawn on the shelf plane around the) Tj ET
+BT 1 0 0 1 70.69 683.89 Tm /F1 10.50 Tf (captured bays\) or `'tintAndOutline'` \(alias `'tint_and_outline'`\). With no) Tj ET
+BT 1 0 0 1 70.69 669.89 Tm /F1 10.50 Tf (shelf-plane fit yet every style shows the tint.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 651.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 651.89 Tm /F1 10.50 Tf (`arBoxPersistence`: `'standard'` \(default: a box fades about 18 s after it leaves) Tj ET
+BT 1 0 0 1 70.69 637.89 Tm /F1 10.50 Tf (view\) or `'session'` \(a settled box stays, dimmed, for the rest of the session; at) Tj ET
+BT 1 0 0 1 70.69 623.89 Tm /F1 10.50 Tf (most 300\). Presentation only: counts are unchanged.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 605.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 605.89 Tm /F1 10.50 Tf (Colours are `#RRGGBB` strings, forwarded as given; a malformed value draws the) Tj ET
+BT 1 0 0 1 70.69 591.89 Tm /F1 10.50 Tf (default colour.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 573.89 Tm (AR box identity with recognition off \(`arAppearanceWithoutRecognition`, native SDK 1.7.18\)) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 555.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 555.89 Tm /F1 10.50 Tf (With on-device recognition off \(`init\({ recognition: false }\)`, no provider, or the) Tj ET
+BT 1 0 0 1 70.69 541.89 Tm /F1 10.50 Tf (remote kill switch\), the AR boxes used to keep their identity from position alone,) Tj ET
+BT 1 0 0 1 70.69 527.89 Tm /F1 10.50 Tf (and touching facings of one product swapped identities. From native 1.7.18 they also) Tj ET
+BT 1 0 0 1 70.69 513.89 Tm /F1 10.50 Tf (use appearance: the ConvNeXt model the recognition stack uses, downloaded for) Tj ET
+BT 1 0 0 1 70.69 499.89 Tm /F1 10.50 Tf (appearance only for an organisation Operations grants it to, and a colour histogram) Tj ET
+BT 1 0 0 1 70.69 485.89 Tm /F1 10.50 Tf (until it is on the device or when it is not granted.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 467.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 467.89 Tm /F1 10.50 Tf (`arAppearanceWithoutRecognition` \(default `true`\) turns this on; `false` keeps) Tj ET
+BT 1 0 0 1 70.69 453.89 Tm /F1 10.50 Tf (position-only identity. Forwarded on both platforms, plain and under the) Tj ET
+BT 1 0 0 1 70.69 439.89 Tm /F1 10.50 Tf (`multiBayAR` preset. Presentation only: counts and uploads are unchanged.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 421.89 Tm (High-resolution AR stills \(Android, experimental, native SDK 1.7.18\)) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 403.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 403.89 Tm /F1 10.50 Tf (`arHighResolutionStills: true` \(default `false`\) runs ARCore on a Shared Camera) Tj ET
+BT 1 0 0 1 70.69 389.89 Tm /F1 10.50 Tf (session and takes each AR photo as a JPEG still of up to 4032 px \(the 12 MP class\)) Tj ET
+BT 1 0 0 1 70.69 375.89 Tm /F1 10.50 Tf (instead of ARCore's CPU image \(about 2.1 MP\), then sizes it by `maxImageDimension` /) Tj ET
+BT 1 0 0 1 70.69 361.89 Tm /F1 10.50 Tf (`imageCompressionQuality` like every other photo. Forwarded plain and under the) Tj ET
+BT 1 0 0 1 70.69 347.89 Tm /F1 10.50 Tf (`multiBayAR` preset.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 329.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 329.89 Tm /F1 10.50 Tf (The device decides whether a phone gets it: Android 10 \(API 29\) or later, a Shared) Tj ET
+BT 1 0 0 1 70.69 315.89 Tm /F1 10.50 Tf (Camera session ARCore accepts, a JPEG size larger than the CPU image, and the) Tj ET
+BT 1 0 0 1 70.69 301.89 Tm /F1 10.50 Tf (organisation's remote switch \(which can veto it\). Any failure takes the CPU image) Tj ET
+BT 1 0 0 1 70.69 287.89 Tm /F1 10.50 Tf (for that capture, so a capture never fails because of it; two failed stills in a row) Tj ET
+BT 1 0 0 1 70.69 273.89 Tm /F1 10.50 Tf (switch it off for the session.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 255.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 255.89 Tm /F2 10.50 Tf (iOS accepts the key and ignores it. ) Tj /F1 10.50 Tf (iOS takes a full-resolution still on every AR) Tj ET
+BT 1 0 0 1 70.69 241.89 Tm /F1 10.50 Tf (capture already, so there is nothing to switch on.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 223.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 223.89 Tm /F1 10.50 Tf (It stays off by default until the device checks on more Android phones pass. Try it) Tj ET
+BT 1 0 0 1 70.69 209.89 Tm /F1 10.50 Tf (on your target devices before turning it on for reps.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 191.89 Tm (AR session recording \(experimental, native SDK 1.7.22\)) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 173.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 173.89 Tm /F1 10.50 Tf (`arSessionRecording: true` records every AR frame the session's AR camera fuses,) Tj ET
+BT 1 0 0 1 70.69 159.89 Tm /F1 10.50 Tf (from when it opens to when it closes, to an `.nlrec` file: the format the Neurolabs) Tj ET
+BT 1 0 0 1 70.69 145.89 Tm /F1 10.50 Tf (replay and calibration tools read. An object `{ surface, notes, maximumFrames }`) Tj ET
+BT 1 0 0 1 70.69 131.89 Tm /F1 10.50 Tf (names the surface under test \(in the file name and header\), adds header notes and) Tj ET
+BT 1 0 0 1 70.69 117.89 Tm /F1 10.50 Tf (caps the frames \(default 6000, about 20 minutes\). Forwarded on both platforms, plain) Tj ET
+BT 1 0 0 1 70.69 103.89 Tm /F1 10.50 Tf (and under the `multiBayAR` preset.) Tj ET
+endstream
+endobj
+67 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 66 0 R >>
+endobj
+68 0 obj
+<< /Length 5717 >>
+stream
+0.929412 0.333333 0.000000 RG
+56.69 43.94 m 538.58 43.94 l S
+BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 33) Tj ET
+0.000000 0.000000 0.000000 rg
+BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (Each AR camera the session opened reports once, after it closed, through the) Tj ET
+BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (`arSessionRecording` event: `{ sessionId, status: "saved", fileUri }`, or `{) Tj ET
+BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (sessionId, status: "failed", reason, message }` with `reason` `no_frames` \(the) Tj ET
+BT 1 0 0 1 70.69 729.89 Tm /F1 10.50 Tf (camera fused no AR frame\) or `write_failed`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 711.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 711.89 Tm /F1 10.50 Tf (The file is in the app's cache \(Android `cache/NLARRecordings/`, iOS) Tj ET
+BT 1 0 0 1 70.69 697.89 Tm /F1 10.50 Tf (`tmp/NLARRecordings/`\), which the system may reclaim. Copy it \(e.g. with) Tj ET
+BT 1 0 0 1 70.69 683.89 Tm /F1 10.50 Tf (cordova-plugin-file\) to keep it. It is never uploaded.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 665.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 665.89 Tm /F1 10.50 Tf (Nothing is recorded on the default camera, nor on Android's CameraX fallback when) Tj ET
+BT 1 0 0 1 70.69 651.89 Tm /F1 10.50 Tf (ARCore is missing.) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 633.89 Tm (AR live labels and count \(experimental, native SDK 1.7.16\)) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 615.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 615.89 Tm /F1 10.50 Tf (`arLiveLabels: true` shows the top-1 product name on each stable box, at a match) Tj ET
+BT 1 0 0 1 70.69 601.89 Tm /F1 10.50 Tf (score of 0.6 or more, from the on-device recognition provider.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 583.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 583.89 Tm /F1 10.50 Tf (Live labels need recognition on \(no `recognition: false` at `init`\), the org's) Tj ET
+BT 1 0 0 1 70.69 569.89 Tm /F1 10.50 Tf (catalog snapshot synced to the device \(`recognitionStatus` with `status: 'ready'`\)) Tj ET
+BT 1 0 0 1 70.69 555.89 Tm /F1 10.50 Tf (and an operations-capable API key, which the plugin uses to look up the names. With) Tj ET
+BT 1 0 0 1 70.69 541.89 Tm /F1 10.50 Tf (no provider \(recognition off or not ready\) there are no labels. When a requirement) Tj ET
+BT 1 0 0 1 70.69 527.89 Tm /F1 10.50 Tf (is missing, the plugin logs why at debug level.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 509.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 509.89 Tm /F2 10.50 Tf (Platforms: ) Tj /F1 10.50 Tf (Android shows the names. iOS shows them from native 1.7.17 on: native iOS) Tj ET
+BT 1 0 0 1 70.69 495.89 Tm /F1 10.50 Tf (1.7.16's SDK-managed camera takes no product-details source, so its boxes stay) Tj ET
+BT 1 0 0 1 70.69 481.89 Tm /F1 10.50 Tf (unnamed.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 463.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 463.89 Tm /F1 10.50 Tf (`arLiveCount: true` shows a "~ N products" chip: the distinct boxes seen stable this) Tj ET
+BT 1 0 0 1 70.69 449.89 Tm /F1 10.50 Tf (session. It is an estimate; the review keeps the exact count.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 431.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 431.89 Tm /F1 10.50 Tf (With recognition off \(`recognition: false`\) there are no names or unmatched colour,) Tj ET
+BT 1 0 0 1 70.69 417.89 Tm /F1 10.50 Tf (and a box is told apart from its neighbours by its position, not by which product it) Tj ET
+BT 1 0 0 1 70.69 403.89 Tm /F1 10.50 Tf (is: two identical facings that touch can be harder to keep apart. From native SDK) Tj ET
+BT 1 0 0 1 70.69 389.89 Tm /F1 10.50 Tf (1.7.18 the boxes also use appearance in that case \(on by default\): a colour) Tj ET
+BT 1 0 0 1 70.69 375.89 Tm /F1 10.50 Tf (histogram, or the ConvNeXt model for an organisation Operations grants it to.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 357.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 357.89 Tm /F1 10.50 Tf (The native `productDetailsSource` \(the catalogue resolver behind the names\) is an) Tj ET
+BT 1 0 0 1 70.69 343.89 Tm /F1 10.50 Tf (in-process object, so it is ) Tj /F2 10.50 Tf (not a Cordova option) Tj /F1 10.50 Tf (. The plugin passes its own) Tj ET
+BT 1 0 0 1 70.69 329.89 Tm /F1 10.50 Tf (resolver, the one behind `getProductDetails\(ids\)`.) Tj ET
+0.929412 0.333333 0.000000 RG
+56.69 193.89 481.89 128.00 re S
+BT /F3 8.20 Tf 1 0 0 1 66.69 299.89 Tm (// Live labels need recognition on and the catalog synced \(see above\).) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 288.89 Tm (await Neurolabs.init\({ apiKey, recognition: true }\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 277.89 Tm (await Neurolabs.openCamera\({) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 266.89 Tm (  preset: 'multiBayAR',) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 255.89 Tm (  arBoxStyle: 'highlight',) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 244.89 Tm (  arCoverageStyle: 'tintAndOutline',) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 233.89 Tm (  arBoxPersistence: 'session',) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 222.89 Tm (  arLiveLabels: true,) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 211.89 Tm (  arLiveCount: true,) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 200.89 Tm (}\);) Tj ET
+BT /F2 11.50 Tf 1 0 0 1 56.69 181.89 Tm (Count source and live KPI rings \(experimental, native SDK 1.7.24\)) Tj ET
+BT 1 0 0 1 56.69 163.89 Tm /F1 10.50 Tf (Both options are off by default and work on both platforms, plain and under the) Tj ET
+BT 1 0 0 1 56.69 149.89 Tm /F1 10.50 Tf (`multiBayAR` preset. A value you set overrides the preset's; an omitted one keeps it.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 129.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 129.89 Tm /F1 10.50 Tf (`multiBayCountSource` picks which count the `multiBay` summary serves:) Tj ET
+endstream
+endobj
+69 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 68 0 R >>
+endobj
+70 0 obj
+<< /Length 5713 >>
+stream
+0.929412 0.333333 0.000000 RG
+56.69 43.94 m 538.58 43.94 l S
+BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 34) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (- `'aggregator'` \(the default\) is today's behaviour: the Vision aggregator's cross-bay) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (dedup. - `'ar_tracklets'` serves the AR camera's tracklet count: every facing the walk) Tj ET
@@ -2109,16 +2243,16 @@ BT 1 0 0 1 56.69 101.89 Tm /F1 10.50 Tf (reproduce it, because the plain `openCa
 BT 1 0 0 1 56.69 87.89 Tm /F1 10.50 Tf (still apply.) Tj ET
 endstream
 endobj
-67 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 66 0 R >>
+71 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 70 0 R >>
 endobj
-68 0 obj
+72 0 obj
 << /Length 5833 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 33) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 35) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (How the AR multi-bay flow reviews bays \(native SDK 1.7.15+\):) Tj ET
 BT /F1 10.50 Tf 1 0 0 1 56.69 751.89 Tm (-) Tj ET
@@ -2179,16 +2313,16 @@ BT 1 0 0 1 56.69 117.89 Tm /F1 10.50 Tf (downloads on Wi-Fi or Ethernet.) Tj ET
 BT 1 0 0 1 56.69 97.89 Tm /F2 10.50 Tf (Config.) Tj ET
 endstream
 endobj
-69 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 68 0 R >>
+73 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 72 0 R >>
 endobj
-70 0 obj
+74 0 obj
 << /Length 5592 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 34) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 36) Tj ET
 0.000000 0.000000 0.000000 rg
 0.929412 0.333333 0.000000 RG
 56.69 389.89 481.89 392.00 re S
@@ -2251,16 +2385,16 @@ BT 1 0 0 1 70.69 117.89 Tm /F1 10.50 Tf (on the AR camera \(`cameraMode: 'ar'`\)
 BT 1 0 0 1 70.69 103.89 Tm /F1 10.50 Tf (world-locked boxes.) Tj ET
 endstream
 endobj
-71 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 70 0 R >>
+75 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 74 0 R >>
 endobj
-72 0 obj
+76 0 obj
 << /Length 3917 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 35) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 37) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (With both overlays off and no `validationPreset`, both platforms use their lenient) Tj ET
@@ -2295,16 +2429,16 @@ BT 1 0 0 1 56.69 361.89 Tm /F1 10.50 Tf (a capture, quality, review, queue and p
 BT 1 0 0 1 56.69 347.89 Tm /F1 10.50 Tf (that brought each one.) Tj ET
 endstream
 endobj
-73 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 72 0 R >>
+77 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 76 0 R >>
 endobj
-74 0 obj
+78 0 obj
 << /Length 14392 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 36) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 38) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (1. ) Tj /F2 10.50 Tf (No bundled detector \(1.7.13\). ) Tj /F1 10.50 Tf (The detector downloads at runtime, so the first) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (launch needs a network for detection. Capture and uploads work without it. With) Tj ET
@@ -2410,16 +2544,16 @@ BT 1 0 0 1 56.69 -628.11 Tm /F1 10.50 Tf (default to `true`. Pass `false` to tur
 BT 1 0 0 1 56.69 -642.11 Tm /F1 10.50 Tf (native SDK version.) Tj ET
 endstream
 endobj
-75 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 74 0 R >>
+79 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 78 0 R >>
 endobj
-76 0 obj
+80 0 obj
 << /Length 5446 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 37) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 39) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F2 10.50 Tf (Up to plugin 1.7.18 \(native 1.7.18\): ) Tj /F1 10.50 Tf (- ) Tj /F2 10.50 Tf (Android. ) Tj /F1 10.50 Tf (The SDK never starts Sentry globally,) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (and the plugin turns off `io.sentry.auto-init`. Only errors the SDK captures itself) Tj ET
@@ -2460,16 +2594,16 @@ BT 1 0 0 1 56.69 269.89 Tm /F1 10.50 Tf (`config.xml`:) Tj ET
 BT 1 0 0 1 56.69 249.89 Tm /F1 10.50 Tf (```xml <preference name="NeurolabsSentryEnabled" value="false" /> ```) Tj ET
 endstream
 endobj
-77 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 76 0 R >>
+81 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 80 0 R >>
 endobj
-78 0 obj
+82 0 obj
 << /Length 6333 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 38) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 40) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (- ) Tj /F2 10.50 Tf (Default: on. ) Tj /F1 10.50 Tf (Without the preference, Sentry behaves as described above. Only a clear) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (false \(`false`, `0` or `no`, in any case\) turns it off. Any other value leaves it on.) Tj ET
@@ -2521,16 +2655,16 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 126.89 Tm (;) Tj ET
 BT /F3 8.20 Tf 1 0 0 1 66.69 115.89 Tm (}) Tj ET
 endstream
 endobj
-79 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 78 0 R >>
+83 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 82 0 R >>
 endobj
-80 0 obj
+84 0 obj
 << /Length 5505 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 39) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 41) Tj ET
 0.000000 0.000000 0.000000 rg
 BT 1 0 0 1 56.69 771.89 Tm /F1 10.50 Tf (It never rejects on network or state. `refreshFailure` \(absent when every fetch was) Tj ET
 BT 1 0 0 1 56.69 757.89 Tm /F1 10.50 Tf (applied\) is `no_credentials`, `no_offline_identity`, `no_valid_outlet_ids`, `denied`,) Tj ET
@@ -2588,134 +2722,148 @@ BT 1 0 0 1 70.69 140.89 Tm /F1 10.50 Tf (store context and a payload that passes
 BT 1 0 0 1 70.69 126.89 Tm /F1 10.50 Tf (stays on the device.) Tj ET
 endstream
 endobj
-81 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 80 0 R >>
-endobj
-82 0 obj
-<< /Length 5687 >>
-stream
-0.929412 0.333333 0.000000 RG
-56.69 43.94 m 538.58 43.94 l S
-BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 40) Tj ET
-0.000000 0.000000 0.000000 rg
-BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (One event per session that finished with photos, not cancelled, while visit KPIs are) Tj ET
-BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (on. It is buffered while the camera is open and replayed after that session's) Tj ET
-BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (`cameraClosed`. It never fires when the computation fails; the SDK reports that) Tj ET
-BT 1 0 0 1 70.69 729.89 Tm /F1 10.50 Tf (failure itself.) Tj ET
-BT 1 0 0 1 56.69 711.89 Tm /F2 10.50 Tf (Status of one outlet. ) Tj /F1 10.50 Tf (`getStoreContextStatus\(outletId\)` reads the cache only:) Tj ET
-BT 1 0 0 1 56.69 691.89 Tm /F1 10.50 Tf (| Field | Meaning | |---|---| | `state` | `ready` \(the next visit uses it\), `expired`) Tj ET
-BT 1 0 0 1 56.69 677.89 Tm /F1 10.50 Tf (or `missing` | | `reason` | Absent when `ready`. `expired`: `ttl`, `valid_until`,) Tj ET
-BT 1 0 0 1 56.69 663.89 Tm /F1 10.50 Tf (`clock_skew`. `missing`: `no_outlet`, `not_assigned` \(the outlet is not your org's:) Tj ET
-BT 1 0 0 1 56.69 649.89 Tm /F1 10.50 Tf (check the id\), `no_context` \(no live mission or nothing published\), `not_cached`,) Tj ET
-BT 1 0 0 1 56.69 635.89 Tm /F1 10.50 Tf (`org_part_unavailable`, `no_credentials`, `no_offline_identity`, or a refused body's) Tj ET
-BT 1 0 0 1 56.69 621.89 Tm /F1 10.50 Tf (code \(`hash_mismatch`, `invalid_signature`, ...\). Treat an unknown code as missing. |) Tj ET
-BT 1 0 0 1 56.69 607.89 Tm /F1 10.50 Tf (| `offline` | `ready` but not confirmed online within the last hour | |) Tj ET
-BT 1 0 0 1 56.69 593.89 Tm /F1 10.50 Tf (`signatureVerified` | `ready` and signature-checked against a pinned key: the only) Tj ET
-BT 1 0 0 1 56.69 579.89 Tm /F1 10.50 Tf (state whose KPIs are submitted | | `confirmedAt`, `validUntil`, `usableUntil` |) Tj ET
-BT 1 0 0 1 56.69 565.89 Tm /F1 10.50 Tf (ISO-8601 UTC in whole seconds. `usableUntil` \(ready only\) is when it stops being) Tj ET
-BT 1 0 0 1 56.69 551.89 Tm /F1 10.50 Tf (usable offline. |) Tj ET
-BT 1 0 0 1 56.69 531.89 Tm /F2 10.50 Tf (Other calls.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 511.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 511.89 Tm /F1 10.50 Tf (`setVisitKpisEnabled\(false\)` turns visit KPIs off: no computation, no `visitKpis`,) Tj ET
-BT 1 0 0 1 70.69 497.89 Tm /F1 10.50 Tf (nothing added to the submit, no background refresh. On by default.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 479.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 479.89 Tm /F1 10.50 Tf (`clearStoreContextCache\(\)` deletes every cached store context on the device) Tj ET
-BT 1 0 0 1 70.69 465.89 Tm /F1 10.50 Tf (\(sign-out\).) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 447.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 447.89 Tm /F1 10.50 Tf (`setStoreContextIdentity\(identity\)` names the cache after the signed-in rep. It only) Tj ET
-BT 1 0 0 1 70.69 433.89 Tm /F1 10.50 Tf (matters when the operations credential comes from a host auth provider; with the API) Tj ET
-BT 1 0 0 1 70.69 419.89 Tm /F1 10.50 Tf (key this plugin uses, the key names the cache and the SDK ignores the identity.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 401.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 401.89 Tm /F1 10.50 Tf (The store-context calls and `setVisitKpisEnabled` work before `init\(\)`: the reads) Tj ET
-BT 1 0 0 1 70.69 387.89 Tm /F1 10.50 Tf (resolve `missing` / `no_credentials`, a clear runs when `init\(\)` installs the SDK,) Tj ET
-BT 1 0 0 1 70.69 373.89 Tm /F1 10.50 Tf (and the switch and the identity hold across re-inits.) Tj ET
-BT 1 0 0 1 56.69 355.89 Tm /F2 10.50 Tf (Compute a session again with your own store context \(native SDK 1.7.25\).) Tj ET
-BT 1 0 0 1 56.69 341.89 Tm /F1 10.50 Tf (`computeVisitKpis\(sessionId, storeContext, context?\)` computes the KPIs of a session) Tj ET
-BT 1 0 0 1 56.69 327.89 Tm /F1 10.50 Tf (the SDK's camera finished, by its session id, against a store context you hand it) Tj ET
-BT 1 0 0 1 56.69 313.89 Tm /F1 10.50 Tf (instead of the one cached for the outlet. Use it for a preview, a demo or a test) Tj ET
-BT 1 0 0 1 56.69 299.89 Tm /F1 10.50 Tf (without Operations, or to see a visit against other targets.) Tj ET
-0.929412 0.333333 0.000000 RG
-56.69 117.89 481.89 172.00 re S
-BT /F3 8.20 Tf 1 0 0 1 66.69 267.89 Tm (const { sessionId } = await Neurolabs.openCamera\({ type: 'shelf' }\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 256.89 Tm (// ... after cameraClosed:) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 245.89 Tm (try {) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 234.89 Tm (  const kpis = await Neurolabs.computeVisitKpis\(sessionId, {) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 223.89 Tm (    storePart: JSON.stringify\(storeContextPart\), // nl.store_context v1 \(targets, assortment,) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 212.89 Tm ( planograms\)) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 201.89 Tm (    orgPart: JSON.stringify\(storeContextOrgPart\), // nl.store_context_org v1, the same org) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 190.89 Tm (  }\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 179.89 Tm (  showKpis\(kpis.payload, { label: 'Preview', score: kpis.perfectStoreScoreBp }\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 168.89 Tm (} catch \(e\) {) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 157.89 Tm (  if \(e.code === 'VISIT_KPIS_SESSION_UNKNOWN'\) showMessage\('That visit is no longer on this d) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 146.89 Tm (evice.'\);) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 135.89 Tm (  else throw e;) Tj ET
-BT /F3 8.20 Tf 1 0 0 1 66.69 124.89 Tm (}) Tj ET
-endstream
-endobj
-83 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 82 0 R >>
-endobj
-84 0 obj
-<< /Length 2936 >>
-stream
-0.929412 0.333333 0.000000 RG
-56.69 43.94 m 538.58 43.94 l S
-BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 41) Tj ET
-0.000000 0.000000 0.000000 rg
-BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (It resolves the `visitKpis` event's shape, `payload` included. The result is) Tj ET
-BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (read-only: `willSubmit` is always `false`, nothing rides the mission submit, and no) Tj ET
-BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (`visitKpis` event fires for it.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 725.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 725.89 Tm /F1 10.50 Tf (The SDK checks only the parts' shape \(each part's `schema` and `version`, and that) Tj ET
-BT 1 0 0 1 70.69 711.89 Tm /F1 10.50 Tf (both name the same org\), never a signature. A store part past its `valid_until`) Tj ET
-BT 1 0 0 1 70.69 697.89 Tm /F1 10.50 Tf (gives `storeContext: 'expired'` and no Perfect Store score.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 679.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 679.89 Tm /F1 10.50 Tf (`context` is the object `setVisitKpiContext` takes. Leave it out \(or pass `null`\) to) Tj ET
-BT 1 0 0 1 70.69 665.89 Tm /F1 10.50 Tf (use the context set for the session, which still applies after the session ended.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 647.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 647.89 Tm /F1 10.50 Tf (The SDK keeps the newest 8 sessions its camera finished with at least one photo,) Tj ET
-BT 1 0 0 1 70.69 633.89 Tm /F1 10.50 Tf (cancelled or not, in memory for the app's lifetime. It keeps no pixels and nothing) Tj ET
-BT 1 0 0 1 70.69 619.89 Tm /F1 10.50 Tf (on disk, so a session from an earlier app run is unknown.) Tj ET
-BT /F1 10.50 Tf 1 0 0 1 56.69 601.89 Tm (-) Tj ET
-BT 1 0 0 1 70.69 601.89 Tm /F1 10.50 Tf (Errors: `INVALID_ARGUMENT` for malformed arguments \(same rules and messages as) Tj ET
-BT 1 0 0 1 70.69 587.89 Tm /F1 10.50 Tf (`setVisitKpiContext`, plus `storeContext must be an object` and) Tj ET
-BT 1 0 0 1 70.69 573.89 Tm /F1 10.50 Tf (`storeContext.storePart` / `storeContext.orgPart must be a non-blank string`\),) Tj ET
-BT 1 0 0 1 70.69 559.89 Tm /F1 10.50 Tf (`NOT_INITIALIZED` before `init\(\)`, and the SDK's own codes, unchanged:) Tj ET
-BT 1 0 0 1 70.69 545.89 Tm /F1 10.50 Tf (`VISIT_KPIS_DISABLED` \(visit KPIs are off\), `VISIT_KPIS_STORE_CONTEXT_INVALID` \(a) Tj ET
-BT 1 0 0 1 70.69 531.89 Tm /F1 10.50 Tf (part is not the v1 shape, or the two name different orgs\),) Tj ET
-BT 1 0 0 1 70.69 517.89 Tm /F1 10.50 Tf (`VISIT_KPIS_SESSION_UNKNOWN` \(no such session on this device: another app run, a) Tj ET
-BT 1 0 0 1 70.69 503.89 Tm /F1 10.50 Tf (session without photos, or one that newer sessions pushed out\),) Tj ET
-BT 1 0 0 1 70.69 489.89 Tm /F1 10.50 Tf (`VISIT_KPIS_NO_CAPTURES`, `VISIT_KPIS_FAILED` \(the computation failed\).) Tj ET
-endstream
-endobj
 85 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 84 0 R >>
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 84 0 R >>
 endobj
 86 0 obj
-<< /Length 340 >>
+<< /Length 6045 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
 BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 42) Tj ET
 0.000000 0.000000 0.000000 rg
-BT /F2 13.00 Tf 1 0 0 1 56.69 771.89 Tm (7. Post-Processing + Lifecycle Events) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (A payload over 32,768 bytes is trimmed, not dropped \(native 1.7.37\): first the) Tj ET
+BT 1 0 0 1 70.69 757.89 Tm /F1 10.50 Tf (planogram fill rows lose their `detail` keys `scored_bays`, `item_diffs`,) Tj ET
+BT 1 0 0 1 70.69 743.89 Tm /F1 10.50 Tf (`item_diffs_total` and `bay_match`, then the per-item rows \(`sku_rows`, then the) Tj ET
+BT 1 0 0 1 70.69 729.89 Tm /F1 10.50 Tf (item-level KPI rows that no Perfect Store entry joins\), and `truncated` is `true`.) Tj ET
+BT 1 0 0 1 70.69 715.89 Tm /F1 10.50 Tf (Store, brand, category and section rows, `perfect_store` and `actions` stay. A host) Tj ET
+BT 1 0 0 1 70.69 701.89 Tm /F1 10.50 Tf (that reads per-item rows may find fewer of them when `truncated` is `true`; the flag) Tj ET
+BT 1 0 0 1 70.69 687.89 Tm /F1 10.50 Tf (alone does not say so, because it is also set when only the `detail` keys were) Tj ET
+BT 1 0 0 1 70.69 673.89 Tm /F1 10.50 Tf (dropped or when only the 50-action cap was hit. The 400-row `kpis` cap and the) Tj ET
+BT 1 0 0 1 70.69 659.89 Tm /F1 10.50 Tf (500-row `sku_rows` cap do remove rows, whatever the byte size. If the payload is) Tj ET
+BT 1 0 0 1 70.69 645.89 Tm /F1 10.50 Tf (still over the cap after every step, the event still carries it with no row removed) Tj ET
+BT 1 0 0 1 70.69 631.89 Tm /F1 10.50 Tf (by the size fit beyond the `detail` keys \(the row count caps run first, so it is) Tj ET
+BT 1 0 0 1 70.69 617.89 Tm /F1 10.50 Tf (over 32,768 bytes\), `truncated` `true` and `willSubmit` `false`, and the visit) Tj ET
+BT 1 0 0 1 70.69 603.89 Tm /F1 10.50 Tf (submits without `device_kpis`.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 585.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 585.89 Tm /F1 10.50 Tf (One event per session that finished with photos, not cancelled, while visit KPIs are) Tj ET
+BT 1 0 0 1 70.69 571.89 Tm /F1 10.50 Tf (on. It is buffered while the camera is open and replayed after that session's) Tj ET
+BT 1 0 0 1 70.69 557.89 Tm /F1 10.50 Tf (`cameraClosed`. It never fires when the computation fails; the SDK reports that) Tj ET
+BT 1 0 0 1 70.69 543.89 Tm /F1 10.50 Tf (failure itself.) Tj ET
+BT 1 0 0 1 56.69 525.89 Tm /F2 10.50 Tf (Status of one outlet. ) Tj /F1 10.50 Tf (`getStoreContextStatus\(outletId\)` reads the cache only:) Tj ET
+BT 1 0 0 1 56.69 505.89 Tm /F1 10.50 Tf (| Field | Meaning | |---|---| | `state` | `ready` \(the next visit uses it\), `expired`) Tj ET
+BT 1 0 0 1 56.69 491.89 Tm /F1 10.50 Tf (or `missing` | | `reason` | Absent when `ready`. `expired`: `ttl`, `valid_until`,) Tj ET
+BT 1 0 0 1 56.69 477.89 Tm /F1 10.50 Tf (`clock_skew`. `missing`: `no_outlet`, `not_assigned` \(the outlet is not your org's:) Tj ET
+BT 1 0 0 1 56.69 463.89 Tm /F1 10.50 Tf (check the id\), `no_context` \(no live mission or nothing published\), `not_cached`,) Tj ET
+BT 1 0 0 1 56.69 449.89 Tm /F1 10.50 Tf (`org_part_unavailable`, `no_credentials`, `no_offline_identity`, or a refused body's) Tj ET
+BT 1 0 0 1 56.69 435.89 Tm /F1 10.50 Tf (code \(`hash_mismatch`, `invalid_signature`, ...\). Treat an unknown code as missing. |) Tj ET
+BT 1 0 0 1 56.69 421.89 Tm /F1 10.50 Tf (| `offline` | `ready` but not confirmed online within the last hour | |) Tj ET
+BT 1 0 0 1 56.69 407.89 Tm /F1 10.50 Tf (`signatureVerified` | `ready` and signature-checked against a pinned key: the only) Tj ET
+BT 1 0 0 1 56.69 393.89 Tm /F1 10.50 Tf (state whose KPIs are submitted | | `confirmedAt`, `validUntil`, `usableUntil` |) Tj ET
+BT 1 0 0 1 56.69 379.89 Tm /F1 10.50 Tf (ISO-8601 UTC in whole seconds. `usableUntil` \(ready only\) is when it stops being) Tj ET
+BT 1 0 0 1 56.69 365.89 Tm /F1 10.50 Tf (usable offline. |) Tj ET
+BT 1 0 0 1 56.69 345.89 Tm /F2 10.50 Tf (Other calls.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 325.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 325.89 Tm /F1 10.50 Tf (`setVisitKpisEnabled\(false\)` turns visit KPIs off: no computation, no `visitKpis`,) Tj ET
+BT 1 0 0 1 70.69 311.89 Tm /F1 10.50 Tf (nothing added to the submit, no background refresh. On by default.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 293.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 293.89 Tm /F1 10.50 Tf (`clearStoreContextCache\(\)` deletes every cached store context on the device) Tj ET
+BT 1 0 0 1 70.69 279.89 Tm /F1 10.50 Tf (\(sign-out\).) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 261.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 261.89 Tm /F1 10.50 Tf (`setStoreContextIdentity\(identity\)` names the cache after the signed-in rep. It only) Tj ET
+BT 1 0 0 1 70.69 247.89 Tm /F1 10.50 Tf (matters when the operations credential comes from a host auth provider; with the API) Tj ET
+BT 1 0 0 1 70.69 233.89 Tm /F1 10.50 Tf (key this plugin uses, the key names the cache and the SDK ignores the identity.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 215.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 215.89 Tm /F1 10.50 Tf (The store-context calls and `setVisitKpisEnabled` work before `init\(\)`: the reads) Tj ET
+BT 1 0 0 1 70.69 201.89 Tm /F1 10.50 Tf (resolve `missing` / `no_credentials`, a clear runs when `init\(\)` installs the SDK,) Tj ET
+BT 1 0 0 1 70.69 187.89 Tm /F1 10.50 Tf (and the switch and the identity hold across re-inits.) Tj ET
+BT 1 0 0 1 56.69 169.89 Tm /F2 10.50 Tf (Compute a session again with your own store context \(native SDK 1.7.25\).) Tj ET
+BT 1 0 0 1 56.69 155.89 Tm /F1 10.50 Tf (`computeVisitKpis\(sessionId, storeContext, context?\)` computes the KPIs of a session) Tj ET
+BT 1 0 0 1 56.69 141.89 Tm /F1 10.50 Tf (the SDK's camera finished, by its session id, against a store context you hand it) Tj ET
+BT 1 0 0 1 56.69 127.89 Tm /F1 10.50 Tf (instead of the one cached for the outlet. Use it for a preview, a demo or a test) Tj ET
+BT 1 0 0 1 56.69 113.89 Tm /F1 10.50 Tf (without Operations, or to see a visit against other targets.) Tj ET
 endstream
 endobj
 87 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 86 0 R >>
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 86 0 R >>
 endobj
 88 0 obj
-<< /Length 6792 >>
+<< /Length 4258 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
 BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 43) Tj ET
+0.000000 0.000000 0.000000 rg
+0.929412 0.333333 0.000000 RG
+56.69 609.89 481.89 172.00 re S
+BT /F3 8.20 Tf 1 0 0 1 66.69 759.89 Tm (const { sessionId } = await Neurolabs.openCamera\({ type: 'shelf' }\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 748.89 Tm (// ... after cameraClosed:) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 737.89 Tm (try {) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 726.89 Tm (  const kpis = await Neurolabs.computeVisitKpis\(sessionId, {) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 715.89 Tm (    storePart: JSON.stringify\(storeContextPart\), // nl.store_context v1 \(targets, assortment,) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 704.89 Tm ( planograms\)) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 693.89 Tm (    orgPart: JSON.stringify\(storeContextOrgPart\), // nl.store_context_org v1, the same org) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 682.89 Tm (  }\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 671.89 Tm (  showKpis\(kpis.payload, { label: 'Preview', score: kpis.perfectStoreScoreBp }\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 660.89 Tm (} catch \(e\) {) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 649.89 Tm (  if \(e.code === 'VISIT_KPIS_SESSION_UNKNOWN'\) showMessage\('That visit is no longer on this d) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 638.89 Tm (evice.'\);) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 627.89 Tm (  else throw e;) Tj ET
+BT /F3 8.20 Tf 1 0 0 1 66.69 616.89 Tm (}) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 597.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 597.89 Tm /F1 10.50 Tf (It resolves the `visitKpis` event's shape, `payload` included. The result is) Tj ET
+BT 1 0 0 1 70.69 583.89 Tm /F1 10.50 Tf (read-only: `willSubmit` is always `false`, nothing rides the mission submit, and no) Tj ET
+BT 1 0 0 1 70.69 569.89 Tm /F1 10.50 Tf (`visitKpis` event fires for it.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 551.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 551.89 Tm /F1 10.50 Tf (The SDK checks only the parts' shape \(each part's `schema` and `version`, and that) Tj ET
+BT 1 0 0 1 70.69 537.89 Tm /F1 10.50 Tf (both name the same org\), never a signature. A store part past its `valid_until`) Tj ET
+BT 1 0 0 1 70.69 523.89 Tm /F1 10.50 Tf (gives `storeContext: 'expired'` and no Perfect Store score.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 505.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 505.89 Tm /F1 10.50 Tf (`context` is the object `setVisitKpiContext` takes. Leave it out \(or pass `null`\) to) Tj ET
+BT 1 0 0 1 70.69 491.89 Tm /F1 10.50 Tf (use the context set for the session, which still applies after the session ended.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 473.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 473.89 Tm /F1 10.50 Tf (The SDK keeps the newest 8 sessions its camera finished with at least one photo,) Tj ET
+BT 1 0 0 1 70.69 459.89 Tm /F1 10.50 Tf (cancelled or not, in memory for the app's lifetime. It keeps no pixels and nothing) Tj ET
+BT 1 0 0 1 70.69 445.89 Tm /F1 10.50 Tf (on disk, so a session from an earlier app run is unknown.) Tj ET
+BT /F1 10.50 Tf 1 0 0 1 56.69 427.89 Tm (-) Tj ET
+BT 1 0 0 1 70.69 427.89 Tm /F1 10.50 Tf (Errors: `INVALID_ARGUMENT` for malformed arguments \(same rules and messages as) Tj ET
+BT 1 0 0 1 70.69 413.89 Tm /F1 10.50 Tf (`setVisitKpiContext`, plus `storeContext must be an object` and) Tj ET
+BT 1 0 0 1 70.69 399.89 Tm /F1 10.50 Tf (`storeContext.storePart` / `storeContext.orgPart must be a non-blank string`\),) Tj ET
+BT 1 0 0 1 70.69 385.89 Tm /F1 10.50 Tf (`NOT_INITIALIZED` before `init\(\)`, and the SDK's own codes, unchanged:) Tj ET
+BT 1 0 0 1 70.69 371.89 Tm /F1 10.50 Tf (`VISIT_KPIS_DISABLED` \(visit KPIs are off\), `VISIT_KPIS_STORE_CONTEXT_INVALID` \(a) Tj ET
+BT 1 0 0 1 70.69 357.89 Tm /F1 10.50 Tf (part is not the v1 shape, or the two name different orgs\),) Tj ET
+BT 1 0 0 1 70.69 343.89 Tm /F1 10.50 Tf (`VISIT_KPIS_SESSION_UNKNOWN` \(no such session on this device: another app run, a) Tj ET
+BT 1 0 0 1 70.69 329.89 Tm /F1 10.50 Tf (session without photos, or one that newer sessions pushed out\),) Tj ET
+BT 1 0 0 1 70.69 315.89 Tm /F1 10.50 Tf (`VISIT_KPIS_NO_CAPTURES`, `VISIT_KPIS_FAILED` \(the computation failed\).) Tj ET
+endstream
+endobj
+89 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 88 0 R >>
+endobj
+90 0 obj
+<< /Length 340 >>
+stream
+0.929412 0.333333 0.000000 RG
+56.69 43.94 m 538.58 43.94 l S
+BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 44) Tj ET
+0.000000 0.000000 0.000000 rg
+BT /F2 13.00 Tf 1 0 0 1 56.69 771.89 Tm (7. Post-Processing + Lifecycle Events) Tj ET
+endstream
+endobj
+91 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 90 0 R >>
+endobj
+92 0 obj
+<< /Length 6792 >>
+stream
+0.929412 0.333333 0.000000 RG
+56.69 43.94 m 538.58 43.94 l S
+BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 45) Tj ET
 0.000000 0.000000 0.000000 rg
 0.929412 0.333333 0.000000 RG
 56.69 92.89 481.89 689.00 re S
@@ -2782,16 +2930,16 @@ BT /F3 8.20 Tf 1 0 0 1 66.69 110.89 Tm (Neurolabs.addListener\('queueStatusChang
 BT /F3 8.20 Tf 1 0 0 1 66.69 99.89 Tm (tus\)\);) Tj ET
 endstream
 endobj
-89 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 88 0 R >>
+93 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 92 0 R >>
 endobj
-90 0 obj
+94 0 obj
 << /Length 5970 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 44) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 46) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 11.50 Tf 1 0 0 1 56.69 771.89 Tm (How a session ends \(native SDK 1.7.25\)) Tj ET
 BT 1 0 0 1 56.69 753.89 Tm /F1 10.50 Tf (Every session ends with exactly one `cameraClosed`. Its photos reach you through) Tj ET
@@ -2846,16 +2994,16 @@ BT 1 0 0 1 56.69 117.89 Tm /F1 10.50 Tf (`UNSUPPORTED_FORMAT` - base64 export is
 BT 1 0 0 1 56.69 103.89 Tm /F1 10.50 Tf (the > `imageFileUri` handed to you on `captureQueued` directly.) Tj ET
 endstream
 endobj
-91 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 90 0 R >>
+95 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 94 0 R >>
 endobj
-92 0 obj
+96 0 obj
 << /Length 5686 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 45) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 47) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F2 13.00 Tf 1 0 0 1 56.69 771.89 Tm (8.1 Capture File-URI Streaming \(v1.6.5, OOM fix\)) Tj ET
 BT 1 0 0 1 56.69 749.89 Tm /F1 10.50 Tf (Large multi-capture sessions \(wide shelves, dozens of full-resolution JPEGs\) could) Tj ET
@@ -2913,16 +3061,16 @@ BT 1 0 0 1 70.69 113.89 Tm /F1 10.50 Tf (Use the strict shelf payload above for 
 BT 1 0 0 1 70.69 99.89 Tm /F1 10.50 Tf (after a validated save.) Tj ET
 endstream
 endobj
-93 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 92 0 R >>
+97 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 96 0 R >>
 endobj
-94 0 obj
+98 0 obj
 << /Length 5588 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 46) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 48) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F1 10.50 Tf (`liveQualityChecksEnabled=true` is required for pill/rotation/warning/error guidance) Tj ET
@@ -2978,16 +3126,16 @@ BT 1 0 0 1 70.69 129.89 Tm /F1 10.50 Tf (the reconfigure-wipe - even sessions th
 BT 1 0 0 1 70.69 115.89 Tm /F1 10.50 Tf (this way. There is nothing to migrate.) Tj ET
 endstream
 endobj
-95 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 94 0 R >>
+99 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 98 0 R >>
 endobj
-96 0 obj
+100 0 obj
 << /Length 2705 >>
 stream
 0.929412 0.333333 0.000000 RG
 56.69 43.94 m 538.58 43.94 l S
 BT /F1 9.00 Tf 1 0 0 1 56.69 28.00 Tm (Neurolabs - Confidential Partner Documentation) Tj ET
-BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 47) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 423.58 28.00 Tm (Neurolabs SDK - Page 49) Tj ET
 0.000000 0.000000 0.000000 rg
 BT /F1 10.50 Tf 1 0 0 1 56.69 771.89 Tm (-) Tj ET
 BT 1 0 0 1 70.69 771.89 Tm /F2 10.50 Tf (Upgrading stops the loss going forward. ) Tj /F1 10.50 Tf (From native v1.6.1+ \(plugin bundling native) Tj ET
@@ -3014,119 +3162,123 @@ BT 1 0 0 1 56.69 490.89 Tm /F1 10.50 Tf (Results are cached natively for 24 h. i
 BT 1 0 0 1 56.69 476.89 Tm /F1 10.50 Tf (in a follow-up release; `getProductDetails` works on both platforms today.) Tj ET
 endstream
 endobj
-97 0 obj
-<< /Type /Page /Parent 98 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 96 0 R >>
+101 0 obj
+<< /Type /Page /Parent 102 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 100 0 R >>
 endobj
-98 0 obj
-<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R 91 0 R 93 0 R 95 0 R 97 0 R] /Count 47 >>
+102 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R 65 0 R 67 0 R 69 0 R 71 0 R 73 0 R 75 0 R 77 0 R 79 0 R 81 0 R 83 0 R 85 0 R 87 0 R 89 0 R 91 0 R 93 0 R 95 0 R 97 0 R 99 0 R 101 0 R] /Count 49 >>
 endobj
-99 0 obj
-<< /Type /Catalog /Pages 98 0 R >>
+103 0 obj
+<< /Type /Catalog /Pages 102 0 R >>
 endobj
 xref
-0 100
+0 104
 0000000000 65535 f 
 0000000015 00000 n 
 0000000085 00000 n 
 0000000160 00000 n 
 0000000228 00000 n 
-0000005739 00000 n 
-0000005892 00000 n 
-0000012214 00000 n 
-0000012367 00000 n 
-0000018299 00000 n 
-0000018452 00000 n 
-0000024578 00000 n 
-0000024733 00000 n 
-0000030732 00000 n 
-0000030887 00000 n 
-0000036933 00000 n 
-0000037088 00000 n 
-0000043472 00000 n 
-0000043627 00000 n 
-0000049542 00000 n 
-0000049697 00000 n 
-0000056048 00000 n 
-0000056203 00000 n 
-0000062334 00000 n 
-0000062489 00000 n 
-0000068879 00000 n 
-0000069034 00000 n 
-0000074895 00000 n 
-0000075050 00000 n 
-0000080611 00000 n 
-0000080766 00000 n 
-0000085729 00000 n 
-0000085884 00000 n 
-0000091592 00000 n 
-0000091747 00000 n 
-0000096204 00000 n 
-0000096359 00000 n 
-0000102936 00000 n 
-0000103091 00000 n 
-0000108525 00000 n 
-0000108680 00000 n 
-0000114271 00000 n 
-0000114426 00000 n 
-0000120547 00000 n 
-0000120702 00000 n 
-0000126890 00000 n 
-0000127045 00000 n 
-0000129370 00000 n 
-0000129525 00000 n 
-0000134224 00000 n 
-0000134379 00000 n 
-0000139996 00000 n 
-0000140151 00000 n 
-0000145225 00000 n 
-0000145380 00000 n 
-0000150589 00000 n 
-0000150744 00000 n 
-0000156580 00000 n 
-0000156735 00000 n 
-0000162783 00000 n 
-0000162938 00000 n 
-0000169184 00000 n 
-0000169339 00000 n 
-0000175729 00000 n 
-0000175884 00000 n 
-0000180490 00000 n 
-0000180645 00000 n 
-0000186411 00000 n 
-0000186566 00000 n 
-0000192452 00000 n 
-0000192607 00000 n 
-0000198252 00000 n 
-0000198407 00000 n 
-0000202377 00000 n 
-0000202532 00000 n 
-0000216978 00000 n 
-0000217133 00000 n 
-0000222632 00000 n 
-0000222787 00000 n 
-0000229173 00000 n 
-0000229328 00000 n 
-0000234886 00000 n 
-0000235041 00000 n 
-0000240781 00000 n 
-0000240936 00000 n 
-0000243925 00000 n 
-0000244080 00000 n 
-0000244472 00000 n 
-0000244627 00000 n 
-0000251472 00000 n 
-0000251627 00000 n 
-0000257650 00000 n 
-0000257805 00000 n 
-0000263544 00000 n 
-0000263699 00000 n 
-0000269340 00000 n 
-0000269495 00000 n 
-0000272253 00000 n 
-0000272408 00000 n 
-0000272787 00000 n 
+0000005282 00000 n 
+0000005436 00000 n 
+0000011925 00000 n 
+0000012079 00000 n 
+0000018401 00000 n 
+0000018555 00000 n 
+0000024488 00000 n 
+0000024644 00000 n 
+0000030770 00000 n 
+0000030926 00000 n 
+0000036925 00000 n 
+0000037081 00000 n 
+0000043127 00000 n 
+0000043283 00000 n 
+0000049667 00000 n 
+0000049823 00000 n 
+0000055738 00000 n 
+0000055894 00000 n 
+0000062246 00000 n 
+0000062402 00000 n 
+0000068533 00000 n 
+0000068689 00000 n 
+0000075079 00000 n 
+0000075235 00000 n 
+0000081096 00000 n 
+0000081252 00000 n 
+0000086813 00000 n 
+0000086969 00000 n 
+0000091932 00000 n 
+0000092088 00000 n 
+0000097796 00000 n 
+0000097952 00000 n 
+0000102409 00000 n 
+0000102565 00000 n 
+0000109142 00000 n 
+0000109298 00000 n 
+0000114732 00000 n 
+0000114888 00000 n 
+0000120479 00000 n 
+0000120635 00000 n 
+0000126756 00000 n 
+0000126912 00000 n 
+0000133100 00000 n 
+0000133256 00000 n 
+0000135581 00000 n 
+0000135737 00000 n 
+0000140436 00000 n 
+0000140592 00000 n 
+0000146209 00000 n 
+0000146365 00000 n 
+0000151439 00000 n 
+0000151595 00000 n 
+0000156804 00000 n 
+0000156960 00000 n 
+0000162937 00000 n 
+0000163093 00000 n 
+0000168988 00000 n 
+0000169144 00000 n 
+0000174935 00000 n 
+0000175091 00000 n 
+0000180709 00000 n 
+0000180865 00000 n 
+0000187150 00000 n 
+0000187306 00000 n 
+0000193076 00000 n 
+0000193232 00000 n 
+0000198998 00000 n 
+0000199154 00000 n 
+0000205040 00000 n 
+0000205196 00000 n 
+0000210841 00000 n 
+0000210997 00000 n 
+0000214967 00000 n 
+0000215123 00000 n 
+0000229569 00000 n 
+0000229725 00000 n 
+0000235224 00000 n 
+0000235380 00000 n 
+0000241766 00000 n 
+0000241922 00000 n 
+0000247480 00000 n 
+0000247636 00000 n 
+0000253734 00000 n 
+0000253890 00000 n 
+0000258201 00000 n 
+0000258357 00000 n 
+0000258749 00000 n 
+0000258905 00000 n 
+0000265750 00000 n 
+0000265906 00000 n 
+0000271929 00000 n 
+0000272085 00000 n 
+0000277824 00000 n 
+0000277980 00000 n 
+0000283621 00000 n 
+0000283777 00000 n 
+0000286536 00000 n 
+0000286694 00000 n 
+0000287089 00000 n 
 trailer
-<< /Size 100 /Root 99 0 R >>
+<< /Size 104 /Root 103 0 R >>
 startxref
-272838
+287142
 %%EOF

@@ -14,6 +14,45 @@ custom-camera flows that need a minimum capture count and a higher
 maximum cap. `showsCapturedCountLabel` hides the `N captured` chip in
 custom camera and multi-capture flow UIs.
 
+### v1.7.37
+No initialiser changes, no removals and no new public API.
+
+Behaviour changes, with no opt-in:
+- The visit KPIs payload's `formula_set` is `kpi-p1.2` (v1.7.36 sent
+  `kpi-p1.1`). On a Dot or Puzzle session the planogram fill (K13) and its
+  add-facings, reduce and move actions are scored against the whole planogram
+  along the stitched shelf, not by matching photo numbers to planned bays; a
+  session without a trusted layout reports the row as not evaluable.
+- The K13 row of an `ok` or `partial` result carries four more `detail` keys:
+  `scored_bays`, `item_diffs` (each product whose planned and observed facings
+  differ, the largest gap first, at most 100), `item_diffs_total` and, on a
+  bay-per-capture session, `bay_match`. A payload over 32,768 bytes drops these
+  keys from every K13 row and sets `truncated: true`; if that is not enough, the
+  SDK also removes per-item rows, first `sku_rows` and then item-level `kpis`
+  rows that no Perfect Store entry joins, and stops at the first size that fits.
+  Store, brand, category and section rows, the Perfect Store score and `actions`
+  are never removed for size. A host that reads `sku_rows` or item-level rows
+  may find fewer of them when `truncated` is `true`; the flag alone does not
+  say so, since it is also set when only the four K13 keys were dropped, or when
+  only the 50-action cap was hit. The 400-row `kpis` cap and the 500-row `sku_rows` cap do remove rows, whatever the byte size. A
+  payload still over the cap after every step is not submitted, as before, and
+  the visit still submits without `device_kpis`; the host still receives that
+  payload in `didComputeVisitKPIs` (over 32,768 bytes, `truncated: true`, no row
+  removed by the size fit beyond the four K13 keys; the count caps run first) with `NLVisitKPIResult.willSubmit` false.
+- Before its first photo the dot camera (experimental) asks the rep to tilt the
+  phone up or down while the camera points more than 33 degrees below or above
+  the horizon, and goes back to "Stand in front of the shelf" at 28 degrees or
+  less. The line only warns; the shutter stays on.
+
+Fixed: a capture session's dump records the model readiness rings even when the
+models were already loaded when the camera opened.
+
+Fixed: ProductAuditKit's `NLOperationsCatalogClient.lookupByCanonicalUuids` sends
+`limit` (the larger of 50 and the batch size) and follows `next_cursor` while the
+server says there is more, at most 10 pages per batch of up to 100 ids. A call
+can now make up to 10 requests per batch and returns rows that a full first page
+used to hide; the first row per canonical id is still the newest.
+
 ### v1.7.36
 No initialiser changes and no removals. New APIs are additive.
 

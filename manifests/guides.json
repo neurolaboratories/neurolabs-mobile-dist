@@ -1,8 +1,8 @@
 {
-  "version": "v1.7.36",
-  "generated_on": "2026-11-26",
+  "version": "v1.7.37",
+  "generated_on": "2026-12-08",
   "latest_root": "docs/integration-guides/latest",
-  "release_root": "docs/integration-guides/releases/v1.7.36",
+  "release_root": "docs/integration-guides/releases/v1.7.37",
   "guides": {
     "cordova": {
       "title": "Neurolabs Cordova SDK Integration Guide",
@@ -11,13 +11,13 @@
         "markdown": "docs/integration-guides/latest/cordova/Neurolabs-Cordova-Integration-Guide.md",
         "pdf_rules": "docs/integration-guides/latest/cordova/Neurolabs-Cordova-Integration-Guide-PDF-Rules.md",
         "pdf": "docs/integration-guides/latest/cordova/Neurolabs-Cordova-Integration-Guide.pdf",
-        "checksum_sha256": "36922f85e316fd218e271fd7f3d23f9b8c6969c2d1e0029473f3fa0577c251e3"
+        "checksum_sha256": "f3a42aa83b07f414d7175fe6a0cbccb8926af839709a9d51357334004d674af5"
       },
       "release": {
-        "markdown": "docs/integration-guides/releases/v1.7.36/cordova/Neurolabs-Cordova-Integration-Guide.md",
-        "pdf_rules": "docs/integration-guides/releases/v1.7.36/cordova/Neurolabs-Cordova-Integration-Guide-PDF-Rules.md",
-        "pdf": "docs/integration-guides/releases/v1.7.36/cordova/Neurolabs-Cordova-Integration-Guide.pdf",
-        "checksum_sha256": "36922f85e316fd218e271fd7f3d23f9b8c6969c2d1e0029473f3fa0577c251e3"
+        "markdown": "docs/integration-guides/releases/v1.7.37/cordova/Neurolabs-Cordova-Integration-Guide.md",
+        "pdf_rules": "docs/integration-guides/releases/v1.7.37/cordova/Neurolabs-Cordova-Integration-Guide-PDF-Rules.md",
+        "pdf": "docs/integration-guides/releases/v1.7.37/cordova/Neurolabs-Cordova-Integration-Guide.pdf",
+        "checksum_sha256": "f3a42aa83b07f414d7175fe6a0cbccb8926af839709a9d51357334004d674af5"
       }
     },
     "android": {
@@ -27,13 +27,13 @@
         "markdown": "docs/integration-guides/latest/android/Neurolabs-Android-Integration-Guide.md",
         "pdf_rules": "docs/integration-guides/latest/android/Neurolabs-Android-Integration-Guide-PDF-Rules.md",
         "pdf": "docs/integration-guides/latest/android/Neurolabs-Android-Integration-Guide.pdf",
-        "checksum_sha256": "6508a6d2bf6c51d21ed8520d82d16a5f404fd2fcf8385b031cd90b505aed0af3"
+        "checksum_sha256": "8140d6d699f4a703491f3548263cd95268e8edcce7a012a843c121b0c1eb7336"
       },
       "release": {
-        "markdown": "docs/integration-guides/releases/v1.7.36/android/Neurolabs-Android-Integration-Guide.md",
-        "pdf_rules": "docs/integration-guides/releases/v1.7.36/android/Neurolabs-Android-Integration-Guide-PDF-Rules.md",
-        "pdf": "docs/integration-guides/releases/v1.7.36/android/Neurolabs-Android-Integration-Guide.pdf",
-        "checksum_sha256": "6508a6d2bf6c51d21ed8520d82d16a5f404fd2fcf8385b031cd90b505aed0af3"
+        "markdown": "docs/integration-guides/releases/v1.7.37/android/Neurolabs-Android-Integration-Guide.md",
+        "pdf_rules": "docs/integration-guides/releases/v1.7.37/android/Neurolabs-Android-Integration-Guide-PDF-Rules.md",
+        "pdf": "docs/integration-guides/releases/v1.7.37/android/Neurolabs-Android-Integration-Guide.pdf",
+        "checksum_sha256": "8140d6d699f4a703491f3548263cd95268e8edcce7a012a843c121b0c1eb7336"
       }
     },
     "ios": {
@@ -43,13 +43,13 @@
         "markdown": "docs/integration-guides/latest/ios/Neurolabs-IOS-Integration-Guide.md",
         "pdf_rules": "docs/integration-guides/latest/ios/Neurolabs-IOS-Integration-Guide-PDF-Rules.md",
         "pdf": "docs/integration-guides/latest/ios/Neurolabs-IOS-Integration-Guide.pdf",
-        "checksum_sha256": "3b6db58c9a92b9b6275429f36dd60a67c54176ddc6766ef758f2dfd324b0e4c2"
+        "checksum_sha256": "7ef7e4889331a81095084f65a2b61b3c671074235a302dd0f31c3cb5813d4f59"
       },
       "release": {
-        "markdown": "docs/integration-guides/releases/v1.7.36/ios/Neurolabs-IOS-Integration-Guide.md",
-        "pdf_rules": "docs/integration-guides/releases/v1.7.36/ios/Neurolabs-IOS-Integration-Guide-PDF-Rules.md",
-        "pdf": "docs/integration-guides/releases/v1.7.36/ios/Neurolabs-IOS-Integration-Guide.pdf",
-        "checksum_sha256": "3b6db58c9a92b9b6275429f36dd60a67c54176ddc6766ef758f2dfd324b0e4c2"
+        "markdown": "docs/integration-guides/releases/v1.7.37/ios/Neurolabs-IOS-Integration-Guide.md",
+        "pdf_rules": "docs/integration-guides/releases/v1.7.37/ios/Neurolabs-IOS-Integration-Guide-PDF-Rules.md",
+        "pdf": "docs/integration-guides/releases/v1.7.37/ios/Neurolabs-IOS-Integration-Guide.pdf",
+        "checksum_sha256": "7ef7e4889331a81095084f65a2b61b3c671074235a302dd0f31c3cb5813d4f59"
       }
     }
   }

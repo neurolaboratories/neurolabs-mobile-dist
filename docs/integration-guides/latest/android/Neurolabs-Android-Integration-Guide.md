@@ -11,6 +11,98 @@ working as is. Recommended defaults: strict shelf guidance with
 `validationPreset = IOS_PARITY`, `liveQualityChecksEnabled = true`,
 `autoCloseAfterCapture = true` for single-capture parity flows.
 
+### v1.7.37
+No new API, and one removal: the temporary `NLDotCamera` property rollback
+(see the first behaviour change below). The previous signatures are unchanged
+and `apiCheck` passes; `sdk.api` is the same as in v1.7.36.
+
+The visit KPIs payload's `formula_set` moves from `kpi-p1.1` (1.7.36) to
+`kpi-p1.2`. K13 on a Dot or Puzzle walk scores along the stitched shelf, and
+reads not evaluable when the walk has no trusted layout. A host or backend that
+reads the visit KPIs payload (`formula_set`, K13 `detail`, `sku_rows`, `kpis`)
+should expect `formula_set` `kpi-p1.2`, the optional `detail` keys
+`scored_bays`, `item_diffs`, `item_diffs_total` and `bay_match`, and
+`truncated: true` when the payload was too big (over 32,768 bytes) to carry
+them. Ignore keys you do not know.
+
+Behaviour changes:
+
+- The temporary `System.setProperty("NLDotCamera", "false")` rollback of v1.7.36
+  is removed: the SDK no longer reads the property. A host that sets it now gets the dot camera for a `DOT` request
+  on the AR camera, with no per-photo review preview, and should ask for
+  `GUIDED` instead. The fallback to the plain camera when AR fails is unchanged.
+- `detect` (all four overloads) throws `NLErrorException` where it threw a raw
+  exception, as `detectWithMasks` and iOS do. A detector released or not loaded
+  under the call (a concurrent `initialize`) is `MODEL_NOT_LOADED`, retryable
+  (it was `IllegalStateException`); bytes that do not decode are `IMAGE_ERROR`,
+  not retryable (they were `IllegalArgumentException`). After the SDK's own
+  detector model failed to load, `detect`, `detectWithMasks` and `detectForAR`
+  throw the retryable `DETECTOR_UNAVAILABLE` (they threw the non-retryable
+  `MODEL_NOT_LOADED`), and `isDetectorReady` is false (it read true); read
+  `modelPreparationState` for the state (`FAILED`). Until `initialize` returns, Android
+  answers the non-retryable `MODEL_NOT_LOADED` where iOS answers a retryable
+  one, so wait for `initialize` or for `isDetectorReady` before calling
+  `detect`. A host that caught the two raw exceptions should catch
+  `NLErrorException`. See "Errors from `detect`" for the full table.
+- The Kotlin requirement reads "2.2 or later" (it said 2.x): the library is built
+  with Kotlin 2.3 and its class metadata needs a Kotlin compiler of 2.2 or later
+  to read. This is documentation only; nothing changed in the library.
+- In the dot camera, before the first photo, the line says "Tilt the phone up"
+  or "Tilt the phone down" while the camera points more than 33 degrees below or above
+  the horizon, and goes back to "Stand in front of the shelf" at 28 degrees or less.
+  The line only warns: the shutter stays on.
+- An `ok` or `partial` K13 planogram row says which products break compliance.
+  Its `detail` carries `scored_bays`, `item_diffs` (each product whose planned
+  and observed facings differ, largest gap first, at most 100),
+  `item_diffs_total` and, on a bay-per-capture session, `bay_match`. A payload
+  over 32,768 bytes drops those four keys from every K13 row and sets
+  `truncated: true`; if that is not enough, the SDK also removes per-item rows,
+  first `sku_rows` and then item-level `kpis` rows that no Perfect Store entry
+  joins, and stops at the first size that fits. Store, brand, category and
+  section rows, the Perfect Store score and `actions` are never removed for
+  size. A host that reads `sku_rows` or item-level rows may find fewer of them
+  when `truncated` is `true`; the flag alone does not say so, since it is also
+  set when only the four K13 keys were dropped, or when only the 50-action cap
+  was hit. The 400-row `kpis` cap and the 500-row `sku_rows` cap do remove
+  rows, whatever the byte size. A payload still over the cap
+  after every step is not submitted, as before, and the visit still submits
+  without `device_kpis`; your `onVisitKpis` callback still receives that payload
+  (over 32,768 bytes, `truncated: true`, no row removed by the size fit beyond
+  the four K13 keys; the count caps run first) with
+  `NLVisitKpiResult.willSubmit` false. `willSubmit` is also false when KPIs are
+  off, the SDK does not submit to Operations, or the store context is not ready
+  and verified. Ignore detail keys you do not know.
+- K13 and its add-facings, reduce and move actions on a Dot or Puzzle walk are
+  scored along the stitched shelf, not by matching photo numbers to planned
+  bays. A session without a trusted layout reports the row as not evaluable.
+  `formula_set` is `kpi-p1.2`.
+- System back on the capture Activity (`NLCaptureActivity`, also from Cordova and
+  `openNativeCaptureUI`) does what the ✕ does. You still get
+  `NLCaptureActivityResult.Cancelled`, and the result `Intent` now carries the
+  `cancelled` extra set to true. A session
+  opened as dot asks "Discard N photos?" first while it holds photos, also on
+  the plain camera after an AR failure. An embedded camera (`NLCustomCameraView`,
+  `NLCaptureScreen`) leaves back to your app, except in a session opened as dot
+  that holds photos, has a photo being taken or has the discard question
+  waiting.
+- A second ✕ or back while a close is on its way no longer calls `onClose`
+  twice. A ✕ after your app has heard `onClose` still closes and asks again, as
+  on iOS.
+- A capture dump records the model readiness rings in every session, not only
+  after a poll changed them.
+- After a start under 300 MB of available memory, the cached detector now loads
+  at the next prefetch (a capture session opening, `NLDetectorModels.prefetch`)
+  instead of waiting for a restart; until then `detect` throws the retryable
+  `DETECTOR_UNAVAILABLE`.
+- The AAR no longer carries `libnl_qdrant_ffi.so`, which nothing loaded: it is
+  about 14 MB smaller (39.4 MB to 25.6 MB) and your APK carries about 35 MB less
+  native code. Recognition is unchanged.
+- `NLOperationsCatalogClient.lookupByCanonicalUuids` sends `limit` (the larger of
+  50 and the batch size) and follows `next_cursor` while the server says there is
+  more, at most 10 pages per batch of up to 100 ids. A call can now make up to 10
+  requests per batch and returns rows that a full first page used to hide; the
+  first row per canonical id is still the newest.
+
 ### v1.7.36
 No removals. New APIs are additive and binary-compatible; the previous
 signatures are unchanged and `apiCheck` passes.
@@ -35,7 +127,7 @@ Behaviour changes:
   `NLMultiBayLayout` needs a branch for `DOT`. If the dot camera gives you
   trouble, `System.setProperty("NLDotCamera", "false")` in
   `Application.onCreate` brings Guided back for a `DOT` request (temporary;
-  see "Dot mode" under Multi-Bay Capture).
+  removed in v1.7.37).
 - Price, promo and poster detections are no longer embedded and have no entry
   in `recognitionMatches`; row, strip, shelf and gap boxes are no longer sent
   to the recogniser. See "On-Device Recognition".
@@ -569,7 +661,7 @@ New APIs (section 12):
 ## 3. Requirements
 - `minSdk 26`
 - JDK 17
-- Kotlin 2.x
+- Kotlin 2.2 or later (the library is built with Kotlin 2.3; its class metadata needs a Kotlin compiler of 2.2 or later to read)
 
 ## 4. Install
 
@@ -1114,7 +1206,6 @@ Host fields on `NLCameraConfiguration`: `photosUsedInVisit` (default 0), `captur
 
 Where it does not run as dot: on the default camera it runs as Guided under your own Done rule, and when the AR camera falls back to CameraX (a phone without ARCore, or ARCore failing to start) it runs as Guided with Done still shown. Neither case emits an event: v1.7.35 ran every `DOT` request as Guided and emitted `capture_mode_fallback` once, and that event is removed.
 
-**Temporary rollback.** To get Guided back for a `DOT` request on every camera, call `System.setProperty("NLDotCamera", "false")` once, in `Application.onCreate`, before any camera opens. The dot camera is on unless the property is exactly `"false"`; any other value, or none, leaves it on. A camera reads the property when it opens and keeps that value until it closes, including after the system restores the screen, so changing it while a camera is open does nothing to that session. With it set, a `DOT` request gets the config a Guided pick gets: the per-photo review preview on, even when the host turned it off, and the bay limit stays 20. The property is not public API and is temporary: it will be removed in a later release.
 
 ### "Review shelf" for long sweeps and "On this shelf" (1.7.17)
 
@@ -1469,7 +1560,7 @@ val preview = sdk.computeVisitKpis(sessionId, context = null,  // null: the cont
 - A null `context` uses the one you set with `setVisitKpiContext`, even after `stopSession`.
 - An id the SDK holds nothing for (another process, no photo, or 8 newer sessions since) throws `VISIT_KPIS_SESSION_UNKNOWN`. `VISIT_KPIS_DISABLED` and `VISIT_KPIS_STORE_CONTEXT_INVALID` come first.
 
-`NLVisitKpiResult` carries the canonical `nl.visit_kpis` v1 JSON (`payloadJson`), `isProvisional` (always true on the device: label it "Provisional"), `storeContext` (`Used(offline)`, `Missing`, `Expired`), `perfectStoreScoreBp`, `actionCount` and `willSubmit`. Without a store context, show gaps and price-tag presence only, as "Needs store targets". The payload rides the mission submit as `client_metadata.device_kpis` only when the store context was ready and signature-verified and the payload passes the backend's checks; a `400 invalid_device_kpis` makes the SDK resubmit once without it. Details are in the README ("Visit KPIs").
+`NLVisitKpiResult` carries the canonical `nl.visit_kpis` v1 JSON (`payloadJson`), `isProvisional` (always true on the device: label it "Provisional"), `storeContext` (`Used(offline)`, `Missing`, `Expired`), `perfectStoreScoreBp`, `actionCount` and `willSubmit`. Without a store context, show gaps and price-tag presence only, as "Needs store targets". The payload rides the mission submit as `client_metadata.device_kpis` only when the store context was ready and signature-verified and the payload passes the backend's checks; a `400 invalid_device_kpis` makes the SDK resubmit once without it. A payload over 32,768 bytes is trimmed first (see v1.7.37 in the release history); one still over the cap after every step reaches your callback with `willSubmit` false and is not submitted. Details are in the README ("Visit KPIs").
 
 ### KPI rules (1.7.24)
 
@@ -1537,9 +1628,9 @@ Errors are thrown as `NLErrorException`; read `error.errorCode`:
 |---|---|---|
 | `MASKS_NOT_SUPPORTED` | The running model has no mask head, on every call | No |
 | `INSUFFICIENT_MEMORY` | The masks would take more than half the free heap (the message gives the arithmetic: send a smaller image; when free memory is unknown, 0 or less, the check passes), or the detector dropped the frame for lack of memory (try again) | Yes |
-| `DETECTOR_UNAVAILABLE` | The downloaded detector is not on the device yet, including while the SDK downloads it again after it would not load | Yes |
+| `DETECTOR_UNAVAILABLE` | The downloaded detector is not on the device yet, including while the SDK downloads it again after it would not load, and after the SDK's own model failed to load (as on iOS) | Yes |
 | `MODEL_NOT_LOADED` | During a concurrent `initialize`, while the old detector is released and the new one is not in yet | Yes |
-| `MODEL_NOT_LOADED` | Before `initialize`, or after the detector failed to load for good ("The detector failed to load") | No |
+| `MODEL_NOT_LOADED` | Before `initialize`, or after a model you bundle in your app failed to load ("The detector failed to load") | No |
 | `IMAGE_ERROR` | The bytes do not decode as an image | No |
 | `INVALID_ARGUMENT` | `width` or `height` is negative, or `width * height` is over `Int.MAX_VALUE` | No |
 
@@ -1549,7 +1640,7 @@ After `release()` on this instance, `detectWithMasks` throws
 `IllegalStateException`, as the SDK's other calls do on a released instance; a
 retry cannot succeed, so call `NeurolabsSDK.configure(...)` for a fresh instance.
 
-After the detector failed to load during `initialize`, `detect` and `detectWithMasks` both throw the non-retryable `MODEL_NOT_LOADED` ("The detector failed to load"); neither returns placeholder results. `isDetectorReady` can still read true in that state, so read `modelPreparationState` (`FAILED`) or catch the error.
+After the detector failed to load during `initialize`, `detect` and `detectWithMasks` both say whose model failed, as iOS does: the SDK's own model throws the retryable `DETECTOR_UNAVAILABLE`, and a model you bundle in your app throws the non-retryable `MODEL_NOT_LOADED` ("The detector failed to load"); neither returns placeholder results. `isDetectorReady` reads false in that state, as on iOS; read `modelPreparationState` (`FAILED`) for the state.
 
 `MASKS_NOT_SUPPORTED` is not a client-configuration code
 (`isClientConfiguration` is false), as on iOS.
@@ -1565,18 +1656,26 @@ means the frame ran and found nothing. Anything else is an error, thrown as
 
 | Code | When | Retryable |
 |---|---|---|
-| `DETECTOR_UNAVAILABLE` | The downloaded detector is not on the device yet, including while the SDK downloads it again after it would not load | Yes |
-| `MODEL_NOT_LOADED` | Before `initialize` ("Detector not initialized") | No |
-| `MODEL_NOT_LOADED` | The detector failed to load during `initialize` ("The detector failed to load"). It is checked before the image is decoded | No |
+| `DETECTOR_UNAVAILABLE` | The downloaded detector is not on the device yet, including while the SDK downloads it again after it would not load, and after the SDK's own model failed to load (as on iOS) | Yes |
+| `MODEL_NOT_LOADED` | Until `initialize` returns: before any `initialize`, and while it loads a model already on the device or one you bundle ("Detector not initialized"). While the SDK's model is not on the device yet, the answer is `DETECTOR_UNAVAILABLE` instead. iOS answers a retryable `MODEL_NOT_LOADED` while its model loads; on Android, wait for `initialize` to return or for `isDetectorReady` before calling `detect`, and do not treat this answer as a failed load | No |
+| `DETECTOR_UNAVAILABLE` | The warm-up gate held back the load of the SDK's model, already on the device, because memory was low at start-up. The model loads at the next prefetch, for example when a capture session opens | Yes |
+| `MODEL_NOT_LOADED` | The warm-up gate skipped the load because the app crashed while loading the model shortly before, or skipped the load of a model you bundle ("Detector not initialized"). The detector stays unloaded until the next `initialize` | No |
+| `MODEL_NOT_LOADED` | A model you bundle in your app failed to load during `initialize` ("The detector failed to load"). It is checked before the image is decoded | No |
+| `MODEL_NOT_LOADED` | During a concurrent `initialize`, while the old detector is released ("Detector released") or the new one is not loaded yet ("Detector not initialized") | Yes |
 | `INSUFFICIENT_MEMORY` | The detector dropped the frame for lack of memory ("The detector dropped the frame for lack of memory; try again."). A frame that ran is never reported this way | Yes |
+| `IMAGE_ERROR` | The bytes do not decode as an image ("Failed to prepare image"), as on iOS | No |
 
-Two failures are still not an `NLErrorException`: bytes that do not decode
-throw `IllegalArgumentException` ("Failed to decode image data"), and a
-detector released under the call (a concurrent `initialize`) throws
-`IllegalStateException`. Running out of memory while the image is decoded is
-not caught either: the `OutOfMemoryError` reaches your code, so a smaller image
-is still the first defence. `INSUFFICIENT_MEMORY` is a client-configuration
-code (`isClientConfiguration` is true); `MODEL_NOT_LOADED` is not.
+The detector's state is reported before the image: bytes that do not decode,
+sent while the detector cannot run, throw the state's error, not `IMAGE_ERROR`.
+Before 1.7.37 (DET-ERR) two of these were raw exceptions: bytes that did not
+decode threw `IllegalArgumentException`, and a detector released under the call
+threw `IllegalStateException`. After `release()` on this instance, `detect`
+throws `IllegalStateException`, as the SDK's other calls do on a released
+instance, and a cancellation passes through unchanged. Running out of memory
+while the image is decoded is not caught: the `OutOfMemoryError` reaches your
+code, so a smaller image is still the first defence. `INSUFFICIENT_MEMORY` is a
+client-configuration code (`isClientConfiguration` is true); `MODEL_NOT_LOADED`
+and `IMAGE_ERROR` are not.
 
 What to do (since 1.7.34, `detect` used to return an empty list for a dropped
 frame and two placeholder detections after a failed load):
@@ -1585,10 +1684,11 @@ frame and two placeholder detections after a failed load):
 - When `error.retryable` is true, skip the frame and carry on with a later
   frame or a smaller image. Never retry in a tight loop.
 - On the non-retryable `MODEL_NOT_LOADED`, stop calling `detect` and show the
-  load failure.
+  load failure. While `initialize` has not returned yet, wait for it (or for
+  `isDetectorReady`) instead: that answer is not a failed load.
 
-`detectForAR` (experimental) throws the same non-retryable `MODEL_NOT_LOADED`
-after a failed load. A frame it drops for lack of memory is an empty output, as
+`detectForAR` (experimental) throws the same error after a failed load
+(`DETECTOR_UNAVAILABLE` for the SDK's model, `MODEL_NOT_LOADED` for yours). A frame it drops for lack of memory is an empty output, as
 in the live camera loop; it does not throw.
 
 The live camera loop, capture, `detectShelf`, a detector you build yourself and

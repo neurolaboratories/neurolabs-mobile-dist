@@ -11,6 +11,54 @@ listed here come from the underlying `neurolabs-android-sdk` and
 `scripts/prepare-sdk.js` at install time. No public JS API has been broken
 since v1.1.9.
 
+### v1.7.37
+- Plugin pins the native SDKs' 1.7.37 on both platforms. Nothing is removed
+  from the plugin's API. The plugin's own new options in this release are
+  `captureMode: 'dot'`, `photosUsedInVisit` and `captureBrands` (see "Dot
+  capture"); they are optional and Experimental.
+- The dot camera is the default for a walk that names no `captureMode` (see
+  "Dot is the default for a walk"). A host that already runs AR walks with
+  `cameraMode: 'ar'` and no `captureMode` now gets the dot camera. To keep
+  a camera you use today, name it: `captureMode: 'guided'`, `'continuous'`
+  or `'puzzle'`. To keep the standard camera, pass `cameraMode: 'default'`.
+  A choice you make is never overridden. `init()` now makes one extra `GET /v1/recognition-config` in
+  the background, also with `recognition: false`, and the plugin keeps the
+  last answer per credential on the device.
+- The visit KPIs payload that `visitKpis` carries now has `formula_set`
+  `kpi-p1.2` (1.7.36 sent `kpi-p1.1`), and the planogram fill rows gain
+  optional `detail` keys. On a dot or puzzle session, planogram fill and its
+  actions are scored along the stitched shelf. A payload over 32,768 bytes is
+  trimmed, with `truncated: true`, instead of dropped: first those `detail`
+  keys, then the per-item rows. A host that reads the per-item rows may find
+  fewer of them when `truncated` is true; the flag alone does not say so, but
+  the 400-row `kpis` cap and the 500-row `sku_rows` cap do remove rows,
+  whatever the byte size. If the payload is still over the cap after every
+  step, the event still carries it with no row removed by the size fit beyond
+  those `detail` keys, with `truncated: true` and `willSubmit: false`, and the
+  visit submits without `device_kpis`. See
+  "Visit KPIs and store context".
+- The dot camera's line before the first photo now says "Tilt the phone up"
+  or "Tilt the phone down" when the phone points at the floor or the ceiling.
+  It only warns; the shutter stays on.
+- On Android, the system back button in the camera now does what the close
+  button does: a session opened as dot asks "Discard N photos?" first while it
+  holds photos, and every other session closes at once. You still get
+  `cameraClosed` with `cancelled: true`. The Android library is also smaller,
+  with less native code in your APK; recognition is unchanged.
+- On Android, the SDK's temporary internal switch for the dot camera (the
+  JVM property `NLDotCamera`) is removed: a dot request on the AR camera
+  always opens the dot camera. The plugin never set or read it, so there is
+  nothing to change; to get the Guided camera, ask for `captureMode: 'guided'`.
+- On Android, after the SDK's own detector failed to load, `isDetectorReady`
+  now reads false (it read true in 1.7.36). `init()` then runs the detector
+  warm-up again in the background, so `loadingProgress` events arrive again,
+  and `openCamera` first runs one more load attempt before the camera opens
+  (it still opens if the attempt fails). Nothing changes on iOS, and the
+  plugin's error codes are unchanged.
+- iOS `getProductDetails` and the AR live labels now read every page of a
+  lookup by id, so rows past the first page of a large lookup are no longer
+  dropped. Android gets the same fix from the native SDK. Nothing to do.
+
 ### v1.7.36
 - Plugin pins the native SDKs' 1.7.36 on both platforms. Nothing is removed
   from the plugin's API and nothing is required of a host. The plugin's own
@@ -1106,7 +1154,7 @@ each one in this order:
 3. the SDK default: a **4032 px long edge at JPEG quality 0.9** (native SDK
    1.7.16).
 
-The plugin pins native 1.7.36 (the default dates from 1.7.16), so on both platforms an omitted value means
+The plugin pins native 1.7.37 (the default dates from 1.7.16), so on both platforms an omitted value means
 4032 px at 0.9 unless your organisation overrides it. Invalid values (`<= 0`, or a
 quality outside `0..1`) reject with `INVALID_ARGUMENT` on both platforms.
 
@@ -1220,7 +1268,8 @@ Neurolabs.addListener('cameraClosed', ({ sessionId, cancelled, captureCount, mes
     countSource,          // native 1.7.24: 'ar_tracklets' when the AR count served countsByLabel (optional)
     aggregatorCountsByLabel, // native 1.7.24: the aggregator's counts beside it (optional)
     layout,               // native 1.7.29: 'puzzle' for a puzzle session; absent for a walk (optional)
-    tiles                 // native 1.7.29: [{ captureId, rect, trusted }] with layout (optional)
+    tiles,                // native 1.7.29: [{ captureId, rect, trusted }] with layout (optional)
+    retakeMarkedCaptureIds // native 1.7.36: a dot result's retake-marked photos (optional)
   } = multiBay;
   console.log('multi-bay summary', baysCount, dedupTrusted, countsByLabel);
 });
@@ -1277,10 +1326,8 @@ On the AR camera (`cameraMode: 'ar'`) one more option applies:
   see "Puzzle capture" below) lets the rep photograph any part of the
   fixture in any order. Without a pose (a non-AR camera, or Android without
   Google Play Services for AR) the camera keeps the shutter and behaves as
-  guided.
-  The native SDKs also have an experimental `dot` mode (native 1.7.35 on
-  iOS, 1.7.36 on Android), which the plugin does not accept yet:
-  `captureMode: 'dot'` is rejected with `INVALID_ARGUMENT`.
+  guided. `'dot'` (native SDK 1.7.36, Experimental) is the dot camera, see
+  "Dot capture" below.
 - `arProductMarkers: 'boxes' | 'dots'` (case-insensitive, default `'boxes'`;
   both platforms from native SDK 1.7.29): how the AR camera marks the
   products it found, the world-locked boxes or one small dot per product. An
@@ -1328,6 +1375,63 @@ Neurolabs.addListener('cameraClosed', ({ multiBay }) => {
   once each instead of deduplicated on the plane.
 - Same JSON on both platforms. A whole number prints as `1` on iOS and `1.0`
   on Android in the raw message; parsed, they are the same value.
+
+### Dot capture (native SDK 1.7.36, Experimental, iOS and Android)
+
+`captureMode: 'dot'` opens the dot camera: the rep photographs the shelf a
+part at a time, and dots on the shelf mark what each photo captured.
+
+Dot needs the AR camera; with no `cameraMode` the plugin opens it. On the AR camera Done always shows, whatever `allowManualFinish` says, and a request with no `multiBay` gets `{ minBays: 1, maxBays: 20 }`. If the AR camera cannot start, the session runs as Guided with that plan: on Android Done is still shown; on iOS your `allowManualFinish` applies, and for a dot request the plugin sets it to `true` unless you pass it. With an explicit `cameraMode: "default"` there is no dot session: the request runs as Guided, with no added plan and under your own Done rule. `photosUsedInVisit` and `captureBrands` are checked on every request and read only by a dot session.
+
+- Limits: 20 photos per shelf and 50 per visit; `multiBay.maxBays` stays
+  within `2..20`.
+- `photosUsedInVisit` (a whole number, 0 or more) and `captureBrands` (an
+  array of strings, named on the top line) are optional and forward nothing
+  when left out. Anything else rejects with `INVALID_ARGUMENT`.
+- The dot camera's "?" help button is not offered in a Cordova app.
+- The result's `multiBay` still says `layout: 'puzzle'`, with `tiles`, and
+  adds `retakeMarkedCaptureIds`: the photos kept with a retake mark, present
+  and possibly empty for a dot result only. A walk's and a puzzle's
+  `multiBay` are unchanged.
+
+```js
+await Neurolabs.openCamera({ captureMode: 'dot', photosUsedInVisit: 12, captureBrands: ['Red Bull'] });
+```
+
+#### Dot is the default for a walk (plugin 1.7.37)
+
+A walk is `autoCloseAfterCapture: false` or a `multiBay` plan. A walk that
+names no `captureMode` opens the dot camera, exactly as `captureMode: 'dot'`
+would, when the device can run the AR camera and either:
+
+- the request says `cameraMode: 'ar'`, or
+- it names no `cameraMode` and your organisation has `sdkCapture.arCapture`
+  on.
+
+Nothing else changes. Any `captureMode` you pass wins, and so do
+`cameraMode: 'default'` and the `multiBayAR` preset. A single photo stays a
+single photo. A device without AR stays on today's camera; on Android that
+includes one that still needs Google Play Services for AR, so the default
+never prompts an install. To keep guided, name it:
+
+```js
+await Neurolabs.openCamera({ autoCloseAfterCapture: false, captureMode: 'guided' });
+// or keep the standard camera
+await Neurolabs.openCamera({ autoCloseAfterCapture: false, cameraMode: 'default' });
+```
+
+Requirements are those of `captureMode: 'dot'`: a device that runs the AR
+camera, and the detector, which the SDK downloads with the operations key
+(`operationsApiKey`, else `apiKey`).
+
+The plugin reads the flag with one extra `GET /v1/recognition-config` at
+`init()` (also with `recognition: false`), and again when you open the camera
+and its answer is more than an hour old. It never waits for the answer: a
+refresh applies to the next open, and until a first answer arrives a walk
+with no camera named stays as it is. The last answer is kept on the device
+per credential fingerprint and operations base, never the key; a failed
+fetch keeps it and is not reported to Sentry. The flag is an organisation
+setting, and an organisation admin can turn it on or off.
 
 ### Product markers and theme (native SDK 1.7.29)
 
@@ -1727,6 +1831,7 @@ Neurolabs.addListener('visitKpis', (event) => {
 - `storeContext`: `used` (the outlet's targets applied; `offline` is `true` when the cache was not confirmed online within the hour), `missing` or `expired`. Without a store context the payload has gaps and price-tag presence only, and no Perfect Store score: show "Needs store targets", and ask `getStoreContextStatus(outletId)` why. Treat a value you do not know as `missing`.
 - `perfectStoreScoreBp`: the Perfect Store score in basis points (0–10000); absent when none was computed.
 - `willSubmit`: these exact bytes ride the session's mission submit as `client_metadata.device_kpis`. That happens only with a ready, signature-verified store context and a payload that passes the backend's checks. Otherwise the result stays on the device.
+- A payload over 32,768 bytes is trimmed, not dropped (native 1.7.37): first the planogram fill rows lose their `detail` keys `scored_bays`, `item_diffs`, `item_diffs_total` and `bay_match`, then the per-item rows (`sku_rows`, then the item-level KPI rows that no Perfect Store entry joins), and `truncated` is `true`. Store, brand, category and section rows, `perfect_store` and `actions` stay. A host that reads per-item rows may find fewer of them when `truncated` is `true`; the flag alone does not say so, because it is also set when only the `detail` keys were dropped or when only the 50-action cap was hit. The 400-row `kpis` cap and the 500-row `sku_rows` cap do remove rows, whatever the byte size. If the payload is still over the cap after every step, the event still carries it with no row removed by the size fit beyond the `detail` keys (the row count caps run first, so it is over 32,768 bytes), `truncated` `true` and `willSubmit` `false`, and the visit submits without `device_kpis`.
 - One event per session that finished with photos, not cancelled, while visit KPIs are on. It is buffered while the camera is open and replayed after that session's `cameraClosed`. It never fires when the computation fails; the SDK reports that failure itself.
 
 **Status of one outlet.** `getStoreContextStatus(outletId)` reads the cache only:
