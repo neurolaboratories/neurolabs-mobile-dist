@@ -45,6 +45,10 @@
         "version": "1.7.37",
         "packaging": "aar"
       }
+    },
+    "cordova": {
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/neurolabs-cordova-sdk-v1.7.37.tgz",
+      "checksum_sha256": "21e05623a3306250ed7a8cde5d1d49eda70ca4dae19d2d0bb8e598608441b108"
     }
   }
 }
