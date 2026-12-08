@@ -5,17 +5,17 @@
   "spm_package_manifest": "Package.swift",
   "minimum_ios_version": "17.0",
   "latest": {
-    "version": "v1.7.36",
-    "asset_name": "NeurolabsSDK.xcframework-v1.7.36.zip",
-    "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.36/NeurolabsSDK.xcframework-v1.7.36.zip",
-    "checksum_sha256": "85d313ed9c249ce4582e1c21c26fc2100168d3eff95e4d6aa9df23ca5c7341e2"
+    "version": "v1.7.37",
+    "asset_name": "NeurolabsSDK.xcframework-v1.7.37.zip",
+    "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/NeurolabsSDK.xcframework-v1.7.37.zip",
+    "checksum_sha256": "d4a5f4f76447c5ed4d112a31b4166a6ecf2ce14d3097707a1add4221e98dc1ad"
   },
   "lines": {
     "1.7": {
-      "version": "v1.7.36",
-      "asset_name": "NeurolabsSDK.xcframework-v1.7.36.zip",
-      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.36/NeurolabsSDK.xcframework-v1.7.36.zip",
-      "checksum_sha256": "85d313ed9c249ce4582e1c21c26fc2100168d3eff95e4d6aa9df23ca5c7341e2"
+      "version": "v1.7.37",
+      "asset_name": "NeurolabsSDK.xcframework-v1.7.37.zip",
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/NeurolabsSDK.xcframework-v1.7.37.zip",
+      "checksum_sha256": "d4a5f4f76447c5ed4d112a31b4166a6ecf2ce14d3097707a1add4221e98dc1ad"
     },
     "1.6": {
       "version": "v1.6.12",
