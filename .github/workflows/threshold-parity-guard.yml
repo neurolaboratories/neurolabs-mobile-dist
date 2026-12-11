@@ -8,11 +8,17 @@ name: Threshold Parity Guard
 # re-drift).
 #
 # On a pull request only the script's own self-test runs: it needs no other
-# repository and no secret. The cross-repository comparison runs on manual
-# dispatch and on the nightly schedule.
+# repository and no secret. The cross-repository comparison runs on a push to
+# main that changes the script or this workflow, on manual dispatch and on the
+# nightly schedule.
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/check_threshold_parity.py"
+      - ".github/workflows/threshold-parity-guard.yml"
   pull_request:
     paths:
       - "scripts/check_threshold_parity.py"

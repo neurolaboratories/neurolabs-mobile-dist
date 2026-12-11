@@ -36,19 +36,22 @@ def write(root: Path, relative: str, body: str) -> None:
     path.write_text(body, encoding="utf-8")
 
 
-def build_trees(base: Path, overrides: dict[str, tuple[str, str]] | None = None, *, drop_ios: str | None = None) -> tuple[Path, Path]:
+def build_trees(base: Path, overrides: dict[str, tuple[str, str]] | None = None, *, drop_ios: str | None = None, drop_android: str | None = None) -> tuple[Path, Path]:
     values = {**DEFAULTS, **(overrides or {})}
     android, ios = base / "android", base / "ios"
     a = {k: v[0] for k, v in values.items()}
     i = {k: v[1] for k, v in values.items()}
 
-    write(android, "sdk/src/main/kotlin/ai/neurolabs/sdk/ui/NLCustomGuidanceEngineAndroid.kt", "\n".join([
+    android_engine_lines = [
         f"    private val noShelfGracePeriod = {a['noShelfGracePeriod']}",
         f"    val angleOffWarningThresholdDegrees = {a['angleOffWarningThresholdDegrees']}",
         f"    val directionalPerspectiveThreshold = {a['directionalPerspectiveThreshold']}",
         f"    val guidanceDebounceInterval = {a['guidanceDebounceInterval']}",
         f"    val guidanceMessageCooldown = {a['guidanceMessageCooldown']}",
-    ]))
+    ]
+    if drop_android:
+        android_engine_lines = [line for line in android_engine_lines if drop_android not in line]
+    write(android, "sdk/src/main/kotlin/ai/neurolabs/sdk/ui/NLCustomGuidanceEngineAndroid.kt", "\n".join(android_engine_lines))
     write(android, "sdk/src/main/kotlin/ai/neurolabs/sdk/ui/NLCustomGuidanceEvaluator.kt", "\n".join([
         f"    const val LIVE_BLUR_SCORE_THRESHOLD = {a['blurScoreThreshold']}",
         f"    const val LIVE_MOTION_BLUR_RATIO_THRESHOLD = {a['motionBlurRatioThreshold']}",
@@ -106,6 +109,20 @@ class ThresholdParityTests(unittest.TestCase):
     def test_tiny_difference_within_tolerance_passes(self):
         result = self.check({"blurScoreThreshold": ("0.25", "0.2500001")})
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_difference_just_above_tolerance_fails_and_names_the_key(self):
+        result = self.check({"blurScoreThreshold": ("0.25", "0.250002")})
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("[drift] `blurScoreThreshold`", result.stderr)
+
+    def test_platform_only_key_absent_on_android_passes(self):
+        result = self.check(drop_android="directionalPerspectiveThreshold")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_key_not_on_allow_list_absent_on_android_fails(self):
+        result = self.check(drop_android="guidanceDebounceInterval")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Could not locate `guidanceDebounceInterval`", result.stderr)
 
     def test_missing_value_on_one_platform_fails(self):
         result = self.check(drop_ios="guidanceDebounceInterval")
