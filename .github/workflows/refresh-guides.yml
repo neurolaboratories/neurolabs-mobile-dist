@@ -23,6 +23,7 @@ jobs:
           repository: neurolaboratories/neurolabs-cordova-sdk
           path: external/neurolabs-cordova-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Checkout Android SDK repo
         uses: actions/checkout@v4
@@ -30,6 +31,7 @@ jobs:
           repository: neurolaboratories/neurolabs-android-sdk
           path: external/neurolabs-android-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Checkout iOS SDK repo
         uses: actions/checkout@v4
@@ -37,6 +39,7 @@ jobs:
           repository: neurolaboratories/neurolabs-ios-sdk
           path: external/neurolabs-ios-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Generate latest and versioned guide PDFs
         run: |
