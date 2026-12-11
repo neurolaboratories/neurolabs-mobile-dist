@@ -276,6 +276,7 @@ jobs:
           repository: neurolaboratories/neurolabs-cordova-sdk
           path: external/neurolabs-cordova-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Checkout Android SDK repo
         if: steps.ready.outputs.ready == 'true'
@@ -284,6 +285,7 @@ jobs:
           repository: neurolaboratories/neurolabs-android-sdk
           path: external/neurolabs-android-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Checkout iOS SDK repo
         if: steps.ready.outputs.ready == 'true'
@@ -292,6 +294,7 @@ jobs:
           repository: neurolaboratories/neurolabs-ios-sdk
           path: external/neurolabs-ios-sdk
           token: ${{ secrets.DIST_REPO_PAT }}
+          persist-credentials: false
 
       - name: Refresh integration guides
         if: steps.ready.outputs.ready == 'true'
