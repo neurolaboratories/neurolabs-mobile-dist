@@ -11,6 +11,35 @@ listed here come from the underlying `neurolabs-android-sdk` and
 `scripts/prepare-sdk.js` at install time. No public JS API has been broken
 since v1.1.9.
 
+### v1.7.38
+- Plugin pins the native SDKs' 1.7.38 on both platforms. Nothing is removed
+  from the plugin's API and this release adds no method, option, event or
+  error code.
+- The install now checks every native SDK file it downloads against a sha256
+  the plugin ships, before it is unzipped or moved into place. The iOS
+  install, which extracts the zips in Node.js, needs Node.js 20.17.0 or later
+  (the Android install runs no such check). You need no token and no other change. A failed
+  or tampered download leaves a working install as it was. See the README for
+  the details and for the override variables.
+- On iOS, an organisation whose remote configuration selects `yolo26n_r4`
+  (`sdkCapture.detectorModel`) runs a second detector, YOLO26n-OBB round 4,
+  instead of `all_in_one`. The plugin has no setting for it and the backend
+  must serve its model first. For such an organisation, `captureResult.detections`
+  can carry two new labels, `srp` and `fixture`, and `captureResult.captureMetadata.detections[].detectorClass`
+  can carry `srp` and a fixture's own class (`roi_cooler`, ...): treat a value you do not
+  know as opaque. The maps keyed by detector class (`countsByLabel` and the realogram's
+  `detectorClass`) hold product labels only and do not change. Row lips and mask-based guidance are absent (the SDK uses boxes),
+  each detection is held to its own class's confidence threshold, and the
+  detector status (`getDetectorModelStatus()`, `detectorModelStatusChanged`)
+  follows the detector that is running, so while a fallback stays ready the
+  failure reasons of the selected one, such as `insufficient_storage`, are not
+  in it. Android 1.7.38 does not offer this detector and keeps `all_in_one`.
+- The iOS SDK's experimental stock estimate for the dot camera and its
+  catalogue dimensions are not available from Cordova.
+- `VISIT_FULL` (`uploadFailed`) is described under "Kept uploaded photos" below, but
+  native 1.7.38 never raises it: a native SDK release later than 1.7.38 refuses
+  a session's 101st photo with it.
+
 ### v1.7.37
 - Plugin pins the native SDKs' 1.7.37 on both platforms. Nothing is removed
   from the plugin's API. The plugin's own new options in this release are
@@ -212,7 +241,7 @@ since v1.1.9.
   from the plugin's API, and nothing is required of a host.
 - Look of the SDK's own screens: from 1.7.29 every iOS host gets the ZIA
   Lens design-system look by default. `init({ theme: 'neutral' })` keeps the
-  previous look (LNS-102). On Android the option is accepted and applied
+  previous look. On Android the option is accepted and applied
   from the Android SDK release that carries the theme object.
 - New `captureMode: 'puzzle'` on the AR camera, on both platforms: the rep
   photographs any part of the fixture in any order and each photo is a tile
@@ -376,7 +405,7 @@ since v1.1.9.
 - Plugin pins the native SDKs' 1.7.23 on both platforms. No plugin API
   change.
 - iOS: a signed `cordova build ios` (build.json `automaticProvisioning` or
-  `provisioningProfile`) no longer drops the Sentry Swift package (SDK-10).
+  `provisioningProfile`) no longer drops the Sentry Swift package.
 - Native: snapshot manifests must be signed. A manifest that is unsigned,
   signed by another key or altered fails to load, so on-device recognition
   stays off for that build. Every live manifest has been signed since 18 Oct
@@ -429,7 +458,7 @@ since v1.1.9.
 - Native: the image-quality checks behave the same on iOS and Android, and capture no longer waits 5 s on "Processing capture..." while the detector warms.
 
 ### v1.7.20
-- Plugin pins the native SDKs' 1.7.20 on both platforms. It ships the REX/Smollan audit fixes; 1.7.19 is unchanged, so upgrade to 1.7.20 to get them.
+- Plugin pins the native SDKs' 1.7.20 on both platforms. It ships fixes found in a review of a partner build; 1.7.19 is unchanged, so upgrade to 1.7.20 to get them.
 - iOS: the plugin adds the background-upload wake method to `CDVAppDelegate` at launch, only if none is there and never replacing one. Plugin 1.7.19 declared it at compile time, which clashed with another plugin declaring the same method (see 5, item 23).
 - Android: the plugin stops early, with one clear message, when cordova-android is older than 15, the Android Gradle Plugin older than 8.9.1 or the JDK older than 17 (see 3, item 24). cordova-android 14 is no longer accepted.
 - Subscribing with `addListener` no longer delivers a fake event at once (for example a `cameraClosed` the moment you subscribe), on both platforms. A host that filtered it out (`status === "listening"`) can drop that check.
@@ -502,7 +531,7 @@ since v1.1.9.
 - Plugin pins the native SDKs' 1.7.12 on both platforms.
 - iOS: distance guidance ("move closer / back off") works on the AR camera.
 - Android: failed uploads retry on foreground and network return; the shelf overlay follows the camera.
-- Bridge: argument checks are the same on both platforms (stricter rule); see the CHANGELOG for the behaviour changes.
+- Bridge: argument checks are the same on both platforms (stricter rule); see `RELEASE-NOTES.md` for the behaviour changes.
 
 ### v1.7.11
 - Plugin pins the native SDKs' 1.7.11 on both platforms.
@@ -720,7 +749,7 @@ const Neurolabs = cordova.require('ai.neurolabs.cordova.Neurolabs');
 await Neurolabs.init({
   apiKey: '<API_KEY>',
   operationsApiKey: '<OPERATIONS_API_KEY>', // REQUIRED for uploads (see note below)
-  // operationsBaseUrl: 'https://api.operations.staging.neurolabs.ai/v1', // optional override (staging / self-hosted)
+  // operationsBaseUrl: 'https://<operations-host>/v1', // optional override (staging / self-hosted)
   taskUUID: '<DEFAULT_TASK_UUID>',
   allowBase64PhotoExport: false,
   returnCaptureFileUris: false,    // v1.6.5 opt-in file-URI streaming (see §8.1)
@@ -936,7 +965,7 @@ so a refusal you will not re-send is best deleted.
   SDK learns of them the next time the app runs.
 - On both, queued photos survive a kill. Not every photo reaches the
   backend: a full queue or low storage refuses a new capture
-  (`QUEUE_FULL` / `STORAGE_LOW`, reported as `uploadFailed`), a terminal
+  (`QUEUE_FULL` / `STORAGE_LOW`, and `VISIT_FULL` from a native SDK release later than 1.7.38, reported as `uploadFailed`), a terminal
   refusal or `clearUploadQueue()` removes a queued photo, and an
   already-uploaded photo kept on the device is deleted by
   `retainedPhotoExpiryDays` (see below).
@@ -986,6 +1015,16 @@ every new capture into `QUEUE_FULL`.
   1.7.21 the camera asks the queue before the shutter, so the photo is never
   taken. Both arrive through `uploadFailed` without a `captureId`, the same
   way on iOS and Android (see 7).
+- A native SDK release later than 1.7.38 also refuses a new photo with
+  `VISIT_FULL` (not retryable) when the session already holds the 100 photos one submit takes,
+  queued or uploaded and not yet submitted. It is checked first, before
+  `STORAGE_LOW` and `QUEUE_FULL`, and reaches `uploadFailed` the same way.
+  Submit the visit before taking more; it then starts again from zero. Only a
+  photo that has not uploaded yet frees its place when removed; uploaded ones
+  stay counted until the visit is submitted (`clearUploadQueue()` drops them
+  and abandons the visit). In continuous capture the first one that automatic
+  shooting meets in a camera session is reported once and stops that shooting,
+  even if room frees up; a manual press always asks. The next camera session is fresh.
 
 ```js
 await Neurolabs.init({ apiKey: '<API_KEY>', deletePhotosOnUploadSuccess: false, maxRetainedPhotos: 300 });
@@ -1154,7 +1193,7 @@ each one in this order:
 3. the SDK default: a **4032 px long edge at JPEG quality 0.9** (native SDK
    1.7.16).
 
-The plugin pins native 1.7.37 (the default dates from 1.7.16), so on both platforms an omitted value means
+The plugin pins native 1.7.38 (the default dates from 1.7.16), so on both platforms an omitted value means
 4032 px at 0.9 unless your organisation overrides it. Invalid values (`<= 0`, or a
 quality outside `0..1`) reject with `INVALID_ARGUMENT` on both platforms.
 
@@ -1751,7 +1790,7 @@ While the detector is missing, the camera shows "Detector unavailable. You can s
 14. **Portrait only (1.7.10).** Every capture reaches the server in portrait.
 15. **Android ARCore (1.7.9).** The AAR is built against ARCore 1.56.0.
 16. **Recognition at `init` (1.7.1 / 1.7.2).** Since 1.7.1, `init` builds the on-device recognition bootstrap whenever it has an operations key, which is always (the key falls back to `apiKey`). The bootstrap asks the operations API whether the org has device recognition and, if it does, downloads the catalog snapshot and the embedder. Pass `recognition: false` to keep the 1.6.6 behaviour: no recognition at all.
-17. **Queue capacity with kept photos (changed in 1.7.16).** Only pending, uploading and failed items take a `maxQueueSize` slot (default 100). With `deletePhotosOnUploadSuccess: false`, an uploaded photo stays on the device as `completed` until you `deletePhoto` it, but it no longer counts toward `maxQueueSize` (it did up to 1.7.15). Kept photos are bounded by `maxRetainedPhotos` (default 500) instead: from 80% of it the `retainedPhotosHigh` event fires, as a warning that never refuses a capture. Two codes refuse a new capture, both reported as `uploadFailed`: `QUEUE_FULL` when the pending, uploading and failed items reach `maxQueueSize`, and `STORAGE_LOW` (retryable) when the device has under 500 MB free. Delete each photo once you have it (`getPhoto`, then `deletePhoto`) or set `retainedPhotoExpiryDays`, and watch `uploadFailed` for both codes.
+17. **Queue capacity with kept photos (changed in 1.7.16).** Only pending, uploading and failed items take a `maxQueueSize` slot (default 100). With `deletePhotosOnUploadSuccess: false`, an uploaded photo stays on the device as `completed` until you `deletePhoto` it, but it no longer counts toward `maxQueueSize` (it did up to 1.7.15). Kept photos are bounded by `maxRetainedPhotos` (default 500) instead: from 80% of it the `retainedPhotosHigh` event fires, as a warning that never refuses a capture. Three codes refuse a new capture, all reported as `uploadFailed`: `VISIT_FULL` (raised only by a native SDK release later than 1.7.38, so never by native 1.7.38; not retryable) when the session already holds the 100 photos one submit takes, `QUEUE_FULL` when the pending, uploading and failed items reach `maxQueueSize`, and `STORAGE_LOW` (retryable) when the device has under 500 MB free. Delete each photo once you have it (`getPhoto`, then `deletePhoto`) or set `retainedPhotoExpiryDays`, and watch `uploadFailed` for all three codes.
 18. **Review and crop (1.6.6; `finalReview` from 1.7.16).** With `autoCloseAfterCapture: false`, `showCapturePreview: false` is honoured. There is no per-capture review screen, and so no per-capture crop editor ("Crop to region of interest"), on either platform. A rep can crop each shot only with `showCapturePreview: true`. From native 1.7.16, `finalReview: true` (off by default) adds an end-of-session review with tap-to-crop on the default (non-AR) camera with no multi-bay plan, so a host that keeps `showCapturePreview: false` can still let the rep crop or drop photos before **Confirm**. `enablePreviewCropping: true` is not the crop editor: it trims each capture's thumbnail to the area the detections cover, so it does nothing until the detector is ready. It is display only: the uploaded photo is the full frame on iOS, and on Android from native 1.7.18 (native Android up to 1.7.17 queued and uploaded the trimmed photo, so with this option on, Android uploads from native 1.7.18 carry the whole frame: more shelf context per photo, somewhat larger files).
 19. **Detection metadata and per-capture metadata (changed in native 1.7.18).** `sendDetectionsMetadata: true` keeps each capture's detections in its queue record and in the `captureResult` event (on iOS, `captureResult` carries them even with `false`). Up to native 1.7.17 they are **not uploaded**: the operations upload is the photo only, plus a multi-bay session's `device_dedup` summary at submit. From native SDK 1.7.18 each capture's metadata record goes up after its image (section 4a), with the detections only when `sendDetectionsMetadata` is true, and Android's `captureResult.detections` is no longer emptied when it is false. With no detector yet, the capture is queued with an empty detection list, exactly as with `false`; the upload does not fail or wait for the detector.
 20. **`taskUUID` per session (unchanged since 1.6.6).** `openCamera({ taskUUID })` is stored on each queued capture and sent as that image's `task_uuid` on the operations upload (`upload/complete`), on both platforms. The mission submit carries the request-level `operationsTaskUuid` instead. Since 1.7.13, a re-init with an equal configuration keeps the camera's task, and the next `openCamera` sends the task it needs.
@@ -1917,13 +1956,17 @@ Neurolabs.addListener('captureResult', ({ captureId, success, detectionCount }) 
 Neurolabs.addListener('uploadSucceeded', (item) => console.log('uploaded', item));
 Neurolabs.addListener('uploadFailed', (payload) => console.warn('uploadFailed', payload));
 
-// QUEUE_FULL and STORAGE_LOW (native SDK 1.7.16: under 500 MB free) refuse a
+// QUEUE_FULL, STORAGE_LOW (native SDK 1.7.16: under 500 MB free) and
+// VISIT_FULL (raised only by a native SDK release later than 1.7.38: the session holds its 100 photos) refuse a
 // NEW photo. From native 1.7.21 the camera asks the queue before the shutter,
 // so the photo is never taken: this event has no captureId, and there is no
 // captureResult or captureQueued for it. The camera shows the reason until a
-// press finds room. STORAGE_LOW is retryable once space is freed.
+// press finds room. STORAGE_LOW is retryable once space is freed; VISIT_FULL
+// is not: ask the rep to submit the visit. Automatic shooting stops at the
+// first one it meets in that camera session.
 Neurolabs.addListener('uploadFailed', ({ errorCode }) => {
-  if (errorCode === 'STORAGE_LOW') askRepToFreeSpace();
+  if (errorCode === 'VISIT_FULL') askRepToSubmitTheVisit();
+  else if (errorCode === 'STORAGE_LOW') askRepToFreeSpace();
   else if (errorCode === 'QUEUE_FULL') Neurolabs.flushQueue();
 });
 

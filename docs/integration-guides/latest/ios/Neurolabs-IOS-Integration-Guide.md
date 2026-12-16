@@ -5,7 +5,10 @@ This guide is for partner iOS apps integrating `NeurolabsSDK` through Swift Pack
 
 ## 2. Release History
 
-No public API contract has been broken since v1.1.9. New options have been
+v1.7.38 is source-breaking in one way: it adds two cases to the public
+`NLDetectionLabel` enum, which breaks a `switch` over it that lists every case
+and has no `default` (see v1.7.38). For earlier releases, see each release's
+entry below and in `CHANGELOG.md`. New options have been
 added with backwards-compatible defaults. Recommended defaults: strict
 shelf guidance with overlays disabled, `liveQualityEnabled: true`,
 `autoCloseAfterCapture: true` for single-capture parity flows.
@@ -13,6 +16,86 @@ shelf guidance with overlays disabled, `liveQualityEnabled: true`,
 custom-camera flows that need a minimum capture count and a higher
 maximum cap. `showsCapturedCountLabel` hides the `N captured` chip in
 custom camera and multi-capture flow UIs.
+
+### v1.7.38
+Existing initialisers are unchanged and nothing is removed. One source-breaking
+addition, and new APIs that are otherwise additive.
+
+Source-breaking: `NLDetectionLabel` gains two cases, `srp` (an open
+shelf-ready tray, crate or opened case holding loose units) and `fixture` (a
+fixture region: main fixture, cooler, endcap, floor stack, FSDU, gridwall, clip
+strip, free-standing bin, checkout, back bar). A `switch` over it that lists every
+case and has no `default` no longer compiles, because of the two new cases. Two
+ways out: handle `.srp` and `.fixture`, or add `@unknown default` (the enum is
+not frozen, so that is the right tool): it compiles and leaves a compiler
+warning that names the switch until both cases are handled. A plain `default`
+also compiles, without the warning. Neither label is a product, a SKU facing or
+a KPI facing, and the default detector (`all_in_one`) never produces them; the
+detector below does.
+
+New APIs, none of them a parameter of an existing initialiser:
+- `NLCameraConfiguration.arInventoryEstimate` (experimental, iOS only,
+  default `false`; a defaulted stored property, not bridged to Cordova or the
+  native configuration). It switches on the dot camera's on-device stock
+  estimate: a chip per lane on the Dot view and `estimate.json` in the capture
+  dump. It needs the capture dump on, a LiDAR phone held upright and the r4
+  detector. The estimate also downloads the caps detector
+  (`caps-r4-ios-mlpackage-v1`, 5,311,460 bytes) through `GET /v1/device-models`,
+  so the backend must serve it; it is not downloaded while the estimate is off.
+  The estimate is off by default and nothing changes for an app that does not
+  set it.
+- `NLProductDimensions` (`widthM`, `heightM`, `depthM`, metres, each optional),
+  `NLProductDetails.dimensions`, `NLCatalogItem.widthM`, `heightM` and `depthM`,
+  and `NLResolvedProduct.widthM`, `heightM` and `depthM` (ProductAuditKit). Each
+  of the three types has a new initialiser that takes the dimensions; the
+  existing initialiser stays and leaves them nil. A value is nil unless the
+  server sent a finite number above 0. The inventory estimate reads the depth;
+  nothing in the SDK reads the width or the height yet, and with the estimate off
+  nothing reads any of them.
+- `NLDetection.modelClassName`: the detector's own class name (for a `fixture`,
+  which fixture), set only by the r4 detector, `nil` otherwise.
+
+Behaviour changes with an opt-in on the server: `sdkCapture.detectorModel:
+"yolo26n_r4"` on `GET /v1/recognition-config` makes the organisation's devices
+run the YOLO26n-OBB round 4 detector once it is downloaded and verified;
+without it, and for any other value, nothing changes. Once r4 runs,
+`detectWithMasks` throws `MASKS_NOT_SUPPORTED` (the model has no mask head),
+confidence floors you set apply together with r4's per-class thresholds (a floor
+equal to its own parameter's documented default counts as not chosen, so the
+class threshold applies alone; the CHANGELOG has the detail), the
+capture metadata's `detector_class` values are r4's, and the "not enough free
+space" copy names about 50 MB. The backend must serve
+`yolo26n_r4-ios-mlpackage-v1` first; until it does, a device that already has
+`all_in_one` keeps running it, and a device with no detector on disk whose
+saved choice is r4 downloads r4 alone and has no detection until r4 is served.
+The CHANGELOG entry for 1.7.38 has the detail.
+
+Detector failure notifications now report the status of the pin that is
+running: while a fallback pin stays ready, the selected pin's failure reasons,
+such as `insufficient_storage`, are not in the public status notification.
+
+Fixed: reading `NLConstants.sdkVersion`, `NLDetectorModels.status(for:)` or the
+SDK's Sentry environment no longer crashes a host that links the SDK without its
+resource bundle. Fixed: a device whose organisation selected r4, with r4
+downloaded and verified, now runs r4 at launch; it started `all_in_one` every
+time before.
+
+What a host sees when the detector is re-pointed (only for an organisation whose
+setting selects a detector other than the one running): when the choice becomes
+known after the SDK was created (a credential call, or a `GET
+/v1/recognition-config` answer) and the selected model is verified on the
+device, the SDK re-points its detector at it, if no capture session is running.
+While that model loads (about a second for r4, several for `all_in_one`),
+`isDetectorReady` is false, `modelPreparationState` is `.loading` again, and
+`detect` and `detectWithMasks` throw the retryable `MODEL_NOT_LOADED`. A host
+that detects right after setting a credential should `await
+waitForFullyLoaded()` first. A re-pointed model that will not load is reported
+(`modelPreparationState == .failed`), the installed model takes over meanwhile,
+and a host should treat `.failed` as recoverable until `.ready`, or until
+`NLDetectorModels.status(for:)` is `.failed(reason: "load_failed")`, which is
+not retried before the app restarts (one fresh download per process).
+
+Apart from what is described in this entry, nothing needs action.
 
 ### v1.7.37
 No initialiser changes, no removals and no new public API.
@@ -845,6 +928,37 @@ print("kept=\(status.retainedCount) bytes=\(status.retainedBytes)")
   reported to the SDK's Sentry. Since 1.7.20 the SDK's default camera
   (`openNativeCaptureUI`) also tells the rep why it refused the photo, for
   `STORAGE_LOW` and `QUEUE_FULL`.
+- One visit (session) submits at most 100 photos, the server's limit. The
+  capture that would be the 101st is refused before it is queued, with
+  `VISIT_FULL` (not retryable) and the message "This visit already has 100
+  photos. Submit it before taking more." It reaches you as `QUEUE_FULL`
+  does. The SDK camera refuses it before the shutter and shows that
+  message (in Spanish on a Spanish phone); in continuous capture it tells
+  you once per camera session and stops capturing automatically.
+  `VISIT_FULL` is a limit the rep reached, not an SDK error, so it is not
+  reported to the SDK's error reporting. The count covers the
+  session's queued photos and its uploaded ones not yet submitted, survives
+  a relaunch, and drops when you remove a queued photo. When a capture is
+  refused with `VISIT_FULL`, submit the visit before taking more, or remove
+  photos from it to free places. The 100 photos already taken are kept and
+  submit normally. `enqueueSessionPayload` queues its
+  photos in order and throws `VISIT_FULL` at the first one over the limit;
+  that photo and every one after it are not queued. Notes passed to the
+  submit that are longer than 5,000 characters are left out of the submit
+  rather than cut. Notes are counted in UTF-16 code units. Whether notes
+  are sent is decided once, when the submit body is built; a retry carries
+  the same notes. The multi-bay summary still reaches the server in
+  `client_metadata`.
+  Known limit: when that summary is itself too large for `client_metadata`
+  and is dropped there, a visit whose notes are over 5,000 characters is
+  submitted with its photos but without the summary.
+- A submit you build yourself (`NLSubmitMissionRequest` through
+  `sdk.operationsClient`) is sent as you built it: the SDK does not check it.
+  The server refuses the whole submit when `notes` is over 5,000 characters
+  (UTF-16 code units) or `image_ids` holds more than 100 ids.
+  `submitOperationsMission(imageIds:missionId:)` is sent as given: the
+  server refuses more than 100 image ids in one submit, so a host that
+  passes its own list must keep it at 100 or fewer.
 - A capture taken under an injected `NLCameraConfiguration.frameSource` (a
   testing seam) is synthetic (`isSynthetic`, id prefix `nlsynth-`). The queue
   refuses it with `SYNTHETIC_CAPTURE_REFUSED` (not retryable, a client

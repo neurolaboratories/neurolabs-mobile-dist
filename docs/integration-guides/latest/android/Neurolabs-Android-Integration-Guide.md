@@ -11,6 +11,29 @@ working as is. Recommended defaults: strict shelf guidance with
 `validationPreset = IOS_PARITY`, `liveQualityChecksEnabled = true`,
 `autoCloseAfterCapture = true` for single-capture parity flows.
 
+### v1.7.38
+No removals. The public API adds `NLDetection.getModelClassName()` (a read-only
+property) and the `NLDetectionLabel` constants `SRP` and `FIXTURE`; the previous
+signatures, including the 7-argument `NLDetection` constructor and `copy`, are
+unchanged: against v1.7.37, `sdk/api/sdk.api` gains these three lines and loses
+none.
+
+Which detector an organisation runs does not change, and r4 is never selected,
+downloaded or loaded. Internally, the `all_in_one` load path now goes through the
+selection seam and the detector's reload runs under its inference lock. The SDK now reads
+`sdkCapture.detectorModel` from the recognition config and remembers the choice
+per credential, and it carries the YOLO26n-OBB round 4 detector (`yolo26n_r4`) as
+a second pin in code. `all_in_one` is still the only selectable detector and the
+only one the SDK downloads and loads; a served `yolo26n_r4` or any other value
+the SDK does not offer keeps `all_in_one`. iOS 1.7.38 lets an organisation select
+r4; Android 1.7.38 does not yet.
+
+Source change for Kotlin hosts: a `when` over `NLDetectionLabel` with no `else`
+branch must now handle `SRP` and `FIXTURE`, or add an `else`, when you build
+against 1.7.38. An app compiled against an earlier version and not rebuilt keeps
+running, and the SDK in this release produces neither constant. A Java `switch`
+over the enum compiles unchanged.
+
 ### v1.7.37
 No new API, and one removal: the temporary `NLDotCamera` property rollback
 (see the first behaviour change below). The previous signatures are unchanged
@@ -835,6 +858,11 @@ NLConfiguration.retainedPhotoExpiryDays = 14   // default null (off); photos kep
 - From 80% of `maxRetainedPhotos` the SDK calls `NeurolabsSDKDelegate.onRetainedPhotosHigh(retained, limit)` once per crossing. `NLQueueStatus.retainedCount` / `retainedBytes` report the kept photos.
 - A new capture is refused with `NLCaptureErrorCodes.STORAGE_LOW` (retryable) when the queue's storage has under 500 MB free. It reaches the host through `onError` and the failed `onCaptureResult`, as `QUEUE_FULL` does.
 - Since 1.7.20 the SDK's own camera asks the queue before it takes a photo: a photo that would be refused for `STORAGE_LOW` or `QUEUE_FULL` is not taken, the camera tells the rep why, and the host gets `onError` with no capture id (no failed `onCaptureResult`, since there is no photo).
+- One session submits at most 100 photos, the server's limit. The capture that would be a session's 101st is refused before it is queued, with error code `VISIT_FULL` and the message "This visit already has 100 photos. Submit it before taking more." It reaches the host through `onError` and the failed `onCaptureResult`, as `QUEUE_FULL` does. The count covers the captures still in the queue and the photos uploaded but not yet submitted, so it survives a relaunch; a removed photo frees its place, and a submitted session starts again from zero. When a capture is refused with `VISIT_FULL`, submit the visit before taking more, or remove photos from it to free places. The 100 photos already taken are kept and submit normally. `VISIT_FULL` is a limit the rep reached, not an SDK error, so it is not reported to the SDK's error reporting.
+- The SDK's own camera asks before the shutter: at 100 photos (queued, uploaded and not submitted, and the ones it still holds) the photo is not taken, the camera shows the same message (in Spanish: "Esta visita ya tiene 100 fotos. Envíala antes de tomar más."), and the host gets `onError` with `VISIT_FULL`. Automatic capture reports it once per camera session and then stops trying. After a relaunch the camera waits for the queue to load before it asks. Known limit: an enqueue on a queue manager that the SDK replaced (a re-init) before it finished loading counts only what that manager loaded, so a session already at 100 can take a 101st in that window.
+- `NLQueueManager.enqueueSessionPayload` queues its captures in order and stops at the first refused one: that capture and every one after it are not queued, and the call throws (`VISIT_FULL` at the 101st).
+- A host that builds its own submit (`NLOperationsMissionsApi.submitMission` with an `NLSubmitMissionRequest`, or `NLOperationsUploadClient.submitMission`) is sent as built: the server refuses more than 100 image ids or notes over 5,000 characters, so keep the request within both. `submitOperationsMission` is sent as given: the server refuses more than 100 image ids in one submit, so a host that passes its own list must keep it at 100 or fewer.
+- Notes over 5,000 characters are left out of the SDK's own submit, never truncated. Notes are counted in UTF-16 code units. Whether notes are sent is decided once, when the submit body is built; a retry carries the same notes. Known limit: when the visit summary was also left out of `client_metadata` (over its size cap), the submit still goes with its photos, without the summary.
 
 ### Uploads after the app is backgrounded
 
