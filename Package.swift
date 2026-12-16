@@ -113,38 +113,38 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "NeurolabsSDK",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/NeurolabsSDK.xcframework-v1.7.37.zip",
-            checksum: "d4a5f4f76447c5ed4d112a31b4166a6ecf2ce14d3097707a1add4221e98dc1ad"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/NeurolabsSDK.xcframework-v1.7.38.zip",
+            checksum: "3b99ce234c83e4e465a261d4caa5632129ac02744a72282c764c876660115ab9"
         ),
         .binaryTarget(
             name: "ProductAuditKit",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/ProductAuditKit.xcframework-v1.7.37.zip",
-            checksum: "30814b276e11680680f1f27e74450540a8a18e7a09338ee06852112f8ff99f2d"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/ProductAuditKit.xcframework-v1.7.38.zip",
+            checksum: "fbec13733544f719cc293fc74b95192430bca05213aea51a1e467df38e1b24c8"
         ),
         .binaryTarget(
             name: "RecognitionInterface",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/RecognitionInterface.xcframework-v1.7.37.zip",
-            checksum: "665937bbe85398ce3a47c2aaa7b9d55145cc60e9908b2eac673a4624df98e598"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionInterface.xcframework-v1.7.38.zip",
+            checksum: "e6f9902a21baf7856f3ee45a168a33d01a5ba8dc31ea9138d09ad85548259671"
         ),
         .binaryTarget(
             name: "RecognitionEngine",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/RecognitionEngine.xcframework-v1.7.37.zip",
-            checksum: "28429a1d356a7265aa9c0ed0cbd04f13d4efe71098a09cae5cb25dd6b37811ff"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionEngine.xcframework-v1.7.38.zip",
+            checksum: "eedfbbb700a44c54a5caeecc58908d2215cb9347fa1e53d9e617c505d2eae345"
         ),
         .binaryTarget(
             name: "RecognitionEngineQdrant",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/RecognitionEngineQdrant.xcframework-v1.7.37.zip",
-            checksum: "86ea7a93d31195cdee5294abe4dc45b5f8f33c2046a2069ac141574a2e5c3550"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionEngineQdrant.xcframework-v1.7.38.zip",
+            checksum: "a4b65d7de4a5597e34191444fd84ece6a499e02f0e0bfa9496af92db1f965945"
         ),
         .binaryTarget(
             name: "RecognitionBootstrap",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/RecognitionBootstrap.xcframework-v1.7.37.zip",
-            checksum: "fe448b953262c97e4888ceb1a9c3055a11b9584a4ad6c07c34221c1f6279c1e6"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionBootstrap.xcframework-v1.7.38.zip",
+            checksum: "4f52d708f3d1e9a5dad0e20d08fd78c359fe9d37e287eb86c332d8950a978e0c"
         ),
         .binaryTarget(
             name: "NLQdrantEdgeFFI",
-            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.37/NLQdrantEdgeFFI.xcframework-v1.7.37.zip",
-            checksum: "fa9abc4db1d160400930855532e6bf250f4402277ef1803f0c38d8e76df13141"
+            url: "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/NLQdrantEdgeFFI.xcframework-v1.7.38.zip",
+            checksum: "fb4df918d74dee1dd6c7c406703f5f426a8cdfc96cd53841c19786885bc8bb89"
         ),
         .target(
             name: "NLSentryShim",
