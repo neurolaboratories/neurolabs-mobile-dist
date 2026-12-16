@@ -1,0 +1,39 @@
+{
+  "version": "v1.7.38",
+  "artifacts": {
+    "ios": {
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/NeurolabsSDK.xcframework-v1.7.38.zip",
+      "checksum_sha256": "3b99ce234c83e4e465a261d4caa5632129ac02744a72282c764c876660115ab9",
+      "spm_targets": {
+        "NeurolabsSDK": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/NeurolabsSDK.xcframework-v1.7.38.zip",
+          "checksum_sha256": "3b99ce234c83e4e465a261d4caa5632129ac02744a72282c764c876660115ab9"
+        },
+        "ProductAuditKit": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/ProductAuditKit.xcframework-v1.7.38.zip",
+          "checksum_sha256": "fbec13733544f719cc293fc74b95192430bca05213aea51a1e467df38e1b24c8"
+        },
+        "RecognitionInterface": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionInterface.xcframework-v1.7.38.zip",
+          "checksum_sha256": "e6f9902a21baf7856f3ee45a168a33d01a5ba8dc31ea9138d09ad85548259671"
+        },
+        "RecognitionEngine": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionEngine.xcframework-v1.7.38.zip",
+          "checksum_sha256": "eedfbbb700a44c54a5caeecc58908d2215cb9347fa1e53d9e617c505d2eae345"
+        },
+        "RecognitionEngineQdrant": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionEngineQdrant.xcframework-v1.7.38.zip",
+          "checksum_sha256": "a4b65d7de4a5597e34191444fd84ece6a499e02f0e0bfa9496af92db1f965945"
+        },
+        "RecognitionBootstrap": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/RecognitionBootstrap.xcframework-v1.7.38.zip",
+          "checksum_sha256": "4f52d708f3d1e9a5dad0e20d08fd78c359fe9d37e287eb86c332d8950a978e0c"
+        },
+        "NLQdrantEdgeFFI": {
+          "url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/NLQdrantEdgeFFI.xcframework-v1.7.38.zip",
+          "checksum_sha256": "fb4df918d74dee1dd6c7c406703f5f426a8cdfc96cd53841c19786885bc8bb89"
+        }
+      }
+    }
+  }
+}
