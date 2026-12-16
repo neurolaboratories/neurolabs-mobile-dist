@@ -3,37 +3,37 @@
   "product": "neurolabs-android-sdk",
   "distribution": "github_release_asset",
   "latest": {
-    "version": "v1.7.38",
-    "asset_name": "neurolabs-android-sdk-v1.7.38.aar",
-    "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/neurolabs-android-sdk-v1.7.38.aar",
-    "checksum_sha256": "fddbbe3bdc61777b695363d8fcaf73f9a7fdb32bacf32fb5a4df22fe6d3c429f",
-    "gradle_example": "implementation(files(\"libs/neurolabs-android-sdk-v1.7.38.aar\"))",
+    "version": "v1.7.39",
+    "asset_name": "neurolabs-android-sdk-v1.7.39.aar",
+    "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.39/neurolabs-android-sdk-v1.7.39.aar",
+    "checksum_sha256": "e5a832d22be6936a0a9040db709253f7d2bc052f1bca620bc79ab34557d383b7",
+    "gradle_example": "implementation(files(\"libs/neurolabs-android-sdk-v1.7.39.aar\"))",
     "maven": {
       "repository_url": "https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist",
       "group_id": "ai.neurolabs",
       "artifact_id": "neurolabs-android-sdk",
-      "version": "1.7.38",
+      "version": "1.7.39",
       "packaging": "aar"
     },
     "gradle_maven_repository_example": "maven { url = uri(\"https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist\") }",
-    "gradle_maven_dependency_example": "implementation(\"ai.neurolabs:neurolabs-android-sdk:1.7.38\")"
+    "gradle_maven_dependency_example": "implementation(\"ai.neurolabs:neurolabs-android-sdk:1.7.39\")"
   },
   "lines": {
     "1.7": {
-      "version": "v1.7.38",
-      "asset_name": "neurolabs-android-sdk-v1.7.38.aar",
-      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/neurolabs-android-sdk-v1.7.38.aar",
-      "checksum_sha256": "fddbbe3bdc61777b695363d8fcaf73f9a7fdb32bacf32fb5a4df22fe6d3c429f",
-      "gradle_example": "implementation(files(\"libs/neurolabs-android-sdk-v1.7.38.aar\"))",
+      "version": "v1.7.39",
+      "asset_name": "neurolabs-android-sdk-v1.7.39.aar",
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.39/neurolabs-android-sdk-v1.7.39.aar",
+      "checksum_sha256": "e5a832d22be6936a0a9040db709253f7d2bc052f1bca620bc79ab34557d383b7",
+      "gradle_example": "implementation(files(\"libs/neurolabs-android-sdk-v1.7.39.aar\"))",
       "maven": {
         "repository_url": "https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist",
         "group_id": "ai.neurolabs",
         "artifact_id": "neurolabs-android-sdk",
-        "version": "1.7.38",
+        "version": "1.7.39",
         "packaging": "aar"
       },
       "gradle_maven_repository_example": "maven { url = uri(\"https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist\") }",
-      "gradle_maven_dependency_example": "implementation(\"ai.neurolabs:neurolabs-android-sdk:1.7.38\")"
+      "gradle_maven_dependency_example": "implementation(\"ai.neurolabs:neurolabs-android-sdk:1.7.39\")"
     }
   }
 }
