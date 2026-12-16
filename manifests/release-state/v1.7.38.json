@@ -34,6 +34,17 @@
           "checksum_sha256": "fb4df918d74dee1dd6c7c406703f5f426a8cdfc96cd53841c19786885bc8bb89"
         }
       }
+    },
+    "android": {
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.38/neurolabs-android-sdk-v1.7.38.aar",
+      "checksum_sha256": "fddbbe3bdc61777b695363d8fcaf73f9a7fdb32bacf32fb5a4df22fe6d3c429f",
+      "maven": {
+        "repository_url": "https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist",
+        "group_id": "ai.neurolabs",
+        "artifact_id": "neurolabs-android-sdk",
+        "version": "1.7.38",
+        "packaging": "aar"
+      }
     }
   }
 }
