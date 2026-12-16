@@ -11,6 +11,86 @@ working as is. Recommended defaults: strict shelf guidance with
 `validationPreset = IOS_PARITY`, `liveQualityChecksEnabled = true`,
 `autoCloseAfterCapture = true` for single-capture parity flows.
 
+### v1.7.39
+No removals and no changed signature. The public API only gains: `NLCatalogItem`
+and `NLResolvedProduct` get `widthM`, `heightM` and `depthM` (read-only
+`Double?` properties, `getWidthM()`, `getHeightM()` and `getDepthM()` from Java)
+and a constructor that takes all three. The existing constructors and `copy` are
+unchanged: against v1.7.38, `sdk/api/sdk.api` gains eight lines and loses none.
+This release also changes what a visit may hold and how the SDK builds a submit.
+The CHANGELOG entry for 1.7.39 has the detail.
+
+Photos per visit. One session submits at most 100 photos, the server's limit (it
+was 50). The capture that would be the 101st is refused before it is queued, with
+the error code `VISIT_FULL` (not retryable) and the message "This visit already
+has 100 photos. Submit it before taking more.", through `onError` and the failed
+`onCaptureResult`, as `QUEUE_FULL` is. The SDK camera refuses it before the
+shutter and shows the message; on automatic capture the host is told once per
+camera session and the camera stops trying. `VISIT_FULL` is not reported to the
+SDK's Sentry. The 100 photos already taken are kept and submit normally; the SDK
+never drops image ids at submit. The count is what the session holds on the
+device (queued photos and uploaded ones not yet submitted), so it survives a
+relaunch, and a removed photo frees its place. A refused capture is reported in
+the order duplicate id (ignored), `VISIT_FULL`, `STORAGE_LOW`, `QUEUE_FULL`.
+`NLQueueManager.enqueueSessionPayload` queues its photos in order and throws at
+the first refused one; that photo and every one after it are not queued. A submit
+the host builds itself (`NLOperationsUploadClient.submitMission`) is sent as
+given. The upload queue default rises from 100 to 150 photos, so a host on the
+default can hold one full visit of 100 plus 50 of the next before `QUEUE_FULL`.
+The dot visit limit rises from 50 to 100 photos.
+
+Client metadata. The `device_dedup` homographies, segments, bay order, links and
+tiles caps rise from 50 to 100 (seams from 49 to 99). The `client_metadata`
+nominal cap rises from 64 KiB (65,536 bytes) to 98,304 bytes and the safety
+margin from 2,048 to 8,192 bytes, so the effective cap is 90,112 bytes (it was
+63,488). Over the effective cap, the SDK drops the tiles first, then
+`device_kpis`, then the summary (`device_dedup`). The stitched realogram cap
+stays 512 KiB (524,288 bytes), with the existing trimming.
+
+Notes. The server refuses notes over 5,000 characters (UTF-16 code units). The
+SDK's own submit now leaves such notes out instead of sending them; it never
+truncates them, and the visit summary still goes in `client_metadata`. The check
+runs once, when the submit body is built, so a retry sends the same notes. When
+the summary was also left out of `client_metadata`, the submit goes without it.
+
+Visit summary. A number that is not valid no longer reaches the submit through
+the visit summary. A summary the SDK builds is not recorded when any number in it
+is not finite: `NLMultiBayResult.submitNotesJSON()` returns `null`, and the submit
+carries no summary from that build, no `device_dedup` and no realogram. A
+homography, link or tile rect number that is not finite or has an absolute value
+of 10,000,000 or more rejects only the summary (`device_dedup` is left out; the
+submit still goes). A queued or host-set summary text is rejected as a whole when
+it holds an unquoted word that is not a JSON literal, a token that is not a JSON
+number, a number that is not finite or too large for a double, a bare number of
+more than 32 characters, or when it nests deeper than 64 levels; the submit then
+goes without `device_dedup`. A text that starts with a byte order mark is not a
+summary and goes unchanged. A valid summary encodes exactly as before.
+
+Catalogue dimensions. `widthM`, `heightM` and `depthM` are the product's width,
+height and depth in metres, read from the catalogue fields `width`, `height` and
+`depth`. A value is null unless it is a finite number above 0.
+`NLProductDetailsResolver` fills them and keeps them in its cache file; a cache
+file from an earlier version still loads, with null dimensions. `copy` does not
+carry the dimensions over, and equality includes them. The names, units and null
+rule are the same as on iOS.
+
+Detection. The default detector `all_in_one` is never deleted from the device,
+whichever detector an organisation selects. No detector is selectable but
+`all_in_one` yet, so nothing changes on a device today. The minimum confidence an
+organisation configures is now clamped before the on-device provider uses it: a
+negative value gives the 0.35 default and a value above 1 is treated as 1.
+
+Queue and KPI. The queue loader no longer tries to decode the SDK's own JSON
+files that sit next to the queue's item records, so each is no longer logged as
+"Failed to load queued item" on every start; item records still load.
+`NLKPIEngine.fittingByteCap` resets `sku_rows` to `[]` only when it is an array;
+no payload the SDK computes or submits changes.
+
+Sentry. The SDK reports to a new client key of the same project. A partner that
+passes its own `sentryDsn` or sets `sentryEnabled` to false is unaffected.
+
+Apart from what is described in this entry, nothing needs action.
+
 ### v1.7.38
 No removals. The public API adds `NLDetection.getModelClassName()` (a read-only
 property) and the `NLDetectionLabel` constants `SRP` and `FIXTURE`; the previous
@@ -846,7 +926,7 @@ lifecycleScope.launch {
 
 ### Kept photos and low storage (1.7.16)
 
-Uploaded photos no longer take a `maxQueueSize` slot, in any mode. A host that keeps photos after upload (`setDeletePhotosOnUploadSuccess(false)`) or for a submit can bound them (see the 1.7.16 changelog entry for the full rules):
+The upload queue defaults to 150 photos. A host on the default can hold one full visit of 100 plus 50 of the next before `QUEUE_FULL`. Uploaded photos no longer take a `maxQueueSize` slot, in any mode. A host that keeps photos after upload (`setDeletePhotosOnUploadSuccess(false)`) or for a submit can bound them (see the 1.7.16 changelog entry for the full rules):
 
 ```kotlin
 import ai.neurolabs.sdk.core.NLConfiguration
@@ -1228,7 +1308,15 @@ val options = NLMultiBayOptions(minBays = 2, maxBays = 20) // guided: up to 20
 
 ### Dot mode (`NLCaptureMode.DOT`, experimental; the mode from v1.7.35, on by default from v1.7.36)
 
-`NLCaptureMode.DOT` (wire name `"dot"`) is the dot camera, as on iOS. It is experimental: expect changes in any release. On `NLNativeCameraMode.AR` with ARCore running, a session that asks for `DOT` runs it. The first photo sets a shelf plane, and each photo's detections become dots on it, one per facing, counted once across photos. A session takes at most 20 photos, fewer when the visit has used most of its 50: set `photosUsedInVisit` to the photos it has already used. There is no SDK review screen: Done returns the result straight away, with `NLMultiBayResult.layout == NLMultiBayLayout.DOT` (the submit summary and the bridge payload still say `"puzzle"` until the backend reads the dot layout). A photo the detector judges "No shelf found" or "Too far" is dropped: the card and the warning haptic still show, and the photo leaves the session, its count, the thumbnail stack and Done's result, and its files are deleted from the phone. You hear its `onCapture` first and then one `onCaptureDeleted` with source `NLCaptureDeletionSource.RETAKE`; drop the photo from your own list, as for any retake. A photo taken while the detector is still warming up is kept, unmarked, so `NLMultiBayResult.retakeMarkedCaptureIds` is always empty in a dot session (the field is kept for compatibility). The dot camera draws no yellow or red edge glow, no starting sparkle and no plane grid, and its live preview covers the screen at the camera frame's aspect, centred, with its sides clipped (the photo is still the whole frame). On the AR camera, Done is always shown, whatever `allowManualFinish` and `showsSequenceCounterLabel` say, and the session never ends on its photo count. A dot session asks ARCore for its Shared Camera for the stills, even when `arHighResolutionStills` is off.
+`NLCaptureMode.DOT` (wire name `"dot"`) is the dot camera, as on iOS. It is experimental: expect changes in any release. On `NLNativeCameraMode.AR` with ARCore running, a session that asks for `DOT` runs it. The first photo sets a shelf plane, and each photo's detections become dots on it, one per facing, counted once across photos. A session takes at most 20 photos, fewer when the visit has used most of its 100: set `photosUsedInVisit` to the photos it has already used. There is no SDK review screen: Done returns the result straight away, with `NLMultiBayResult.layout == NLMultiBayLayout.DOT` (the submit summary and the bridge payload still say `"puzzle"` until the backend reads the dot layout). A photo the detector judges "No shelf found" or "Too far" is dropped: the card and the warning haptic still show, and the photo leaves the session, its count, the thumbnail stack and Done's result, and its files are deleted from the phone. You hear its `onCapture` first and then one `onCaptureDeleted` with source `NLCaptureDeletionSource.RETAKE`; drop the photo from your own list, as for any retake. A photo taken while the detector is still warming up is kept, unmarked, so `NLMultiBayResult.retakeMarkedCaptureIds` is always empty in a dot session (the field is kept for compatibility). The dot camera draws no yellow or red edge glow, no starting sparkle and no plane grid, and its live preview covers the screen at the camera frame's aspect, centred, with its sides clipped (the photo is still the whole frame). On the AR camera, Done is always shown, whatever `allowManualFinish` and `showsSequenceCounterLabel` say, and the session never ends on its photo count. A dot session asks ARCore for its Shared Camera for the stills, even when `arHighResolutionStills` is off.
+
+The submit supports 100 homographies, segments, bay-order entries, links and tiles, and 99 seams.
+`client_metadata` is capped at 98,304 bytes, with an 8,192-byte safety margin: the effective cap is
+90,112 bytes. Over it, the SDK drops the tiles first, then `device_kpis`, then the summary (`device_dedup`).
+A homography, link or tile rect number that is not finite or has an absolute value of 10,000,000 or more
+rejects only the summary: the submit still goes with the key and `device_kpis` if they fit, and
+the notes only when they are 5,000 characters or fewer (longer notes are left out, so a rejected summary over that size is sent nowhere and the submit still succeeds).
+The stitched realogram stays capped at 512 KiB (524,288 bytes) and trims slots to fit.
 
 Host fields on `NLCameraConfiguration`: `photosUsedInVisit` (default 0), `captureBrands` (the brand names shown at the top, empty by default) and `onCaptureHelpRequested` (set it and the camera shows a "?" button that calls it; present your own help; in-process only). On the WebView bridge, `NLNativeCaptureConfig` carries `photosUsedInVisit`, `captureBrands` and `captureHelpEnabled`, `NeurolabsSDKCore.onCaptureHelpRequested` is called with the session id when the rep taps "?", and `NLNativeMultiBayResultSummary.retakeMarkedCaptureIds` is present for a dot result only, and always empty today. The Cordova plugin does not send the keys yet. The entry chooser never offers `DOT` or replaces it. A host with an exhaustive `when` over `NLCaptureMode` or `NLMultiBayLayout` needs a branch for `DOT`.
 

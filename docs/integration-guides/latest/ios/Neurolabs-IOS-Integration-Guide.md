@@ -5,10 +5,11 @@ This guide is for partner iOS apps integrating `NeurolabsSDK` through Swift Pack
 
 ## 2. Release History
 
-v1.7.38 is source-breaking in one way: it adds two cases to the public
-`NLDetectionLabel` enum, which breaks a `switch` over it that lists every case
-and has no `default` (see v1.7.38). For earlier releases, see each release's
-entry below and in `CHANGELOG.md`. New options have been
+v1.7.39 changes no public API signature (see v1.7.39). v1.7.38 was
+source-breaking in one way: it added two cases to the public `NLDetectionLabel`
+enum, which breaks a `switch` over it that lists every case and has no
+`default` (see v1.7.38). For earlier releases, see each release's entry below
+and in `CHANGELOG.md`. New options have been
 added with backwards-compatible defaults. Recommended defaults: strict
 shelf guidance with overlays disabled, `liveQualityEnabled: true`,
 `autoCloseAfterCapture: true` for single-capture parity flows.
@@ -16,6 +17,115 @@ shelf guidance with overlays disabled, `liveQualityEnabled: true`,
 custom-camera flows that need a minimum capture count and a higher
 maximum cap. `showsCapturedCountLabel` hides the `N captured` chip in
 custom camera and multi-capture flow UIs.
+
+### v1.7.39
+No initialiser changes, no removals and no new public API. This release changes
+what a visit may hold and how the SDK builds a submit, and it fixes an abort
+in the recognition index. The CHANGELOG entry for 1.7.39 has the detail.
+
+Photos per visit. One session submits at most 100 photos, the server's limit
+(it was 50). The capture that would be the 101st is refused before it is
+queued, with the error code `VISIT_FULL` (not retryable) and the message "This
+visit already has 100 photos. Submit it before taking more.", through
+`didEncounterError` and the failed capture result, as `QUEUE_FULL` is. The SDK
+camera refuses it before the shutter, shows the message and records the funnel
+event `capture_rejected` with the reason `visit_full`; in continuous
+capture the host is told once per camera session and automatic capture stops.
+`VISIT_FULL` is not reported to the SDK's Sentry. The 100 photos already taken
+are kept and submit normally; the SDK never drops ids at submit. The count is
+read from what the session holds on the device (queued photos and uploaded
+ones not yet submitted), so it survives a relaunch, and a removed photo frees
+its place. `enqueueSessionPayload` queues its photos in order up to the limit
+and then throws `VISIT_FULL`; the refused photo and every one after it are not
+queued. A submit the host builds itself (`NLSubmitMissionRequest`) is sent
+unchanged. The upload queue default rises from 100 to 150, so a host on the
+default can hold one full visit of 100 plus 50 of the next before
+`QUEUE_FULL`.
+
+Client metadata. The `device_dedup` homographies, segments, bay order, links
+and tiles caps rise from 50 to 100 (seams from 49 to 99). The client metadata
+nominal cap rises from 64 KiB (65,536 bytes) to 98,304 bytes and the safety
+margin from 2,048 to 8,192 bytes, so the effective cap is 90,112 bytes (it was
+63,488). Over the effective cap, the SDK drops the tiles first, then
+`device_kpis`, then the summary (`device_dedup`). The stitched realogram stays
+at 512 KiB (524,288 bytes) with the existing slot trimming. Numbers inside
+`device_dedup` are written in their shortest round-trip form when
+`NLOperationsUploadClient` builds the request body, with values unchanged: a
+host that compares request bytes will see different text. The public builder
+`clientMetadata(fromNotesJSON:)` still returns doubles and takes its cap
+decisions on them, so it can drop the tiles earlier than the SDK's own path.
+
+Visit summary. A number that is not valid no longer reaches the submit through
+the visit summary. A summary the SDK builds is not recorded when any number in
+it is not finite: `NLMultiBayResult.submitNotesJSON()` returns `nil`, and the
+submit carries no summary from that build, no `device_dedup` and no realogram.
+A homography, link or tile rect number that is not finite or has magnitude
+10,000,000 or more rejects the summary. A queued or host-set summary text is
+rejected as a whole when it holds a bare token that is not `true`, `false`,
+`null` or a finite JSON number, a bare number of more than 32 characters, or
+when it nests deeper than 64 levels; the submit then goes without
+`device_dedup`. A text that does not start with an opening brace (after any
+space, tab, CR or LF) is not read as a summary and its notes go out unchanged.
+A valid summary encodes exactly as before. Submit notes over 5,000 characters,
+which the server refuses, are left out of the submit, never cut; the multi-bay
+summary still rides in `client_metadata`. When the summary is too large for
+`client_metadata` as well, the visit submits its photos without it.
+
+Errors. `DETECTOR_UNAVAILABLE` (the downloaded detector is not on the device
+yet) joins `NLError.clientConfigurationCodes`, as on Android. It is a waiting
+state, not an SDK fault, so it is never reported to the SDK's Sentry project,
+and `isClientConfiguration` is now true for it.
+
+Byte-cap fit. `NLKPIEngine.fittingByteCap`, which `NLVisitKPIComputer` calls,
+resets `sku_rows` to `[]` only when it is an array. A `null` or wrong-type
+`sku_rows` is left as given. The engine always writes an array, so no payload
+the SDK computes or submits changes; only a caller that passes
+`fittingByteCap` its own payload with such a value sees a difference.
+
+Recognition index. The app no longer aborts when a rebuilt catalogue index
+replaces the one in use (every build since 1.7.26; nothing stored was
+damaged). The index's shard directory is now a version (`<tenant>`,
+`<tenant>.v1`...), and a rebuild goes beside the serving index, which answers
+during the whole rebuild. The next launch reuses the newest complete version
+when it holds the same snapshot and keeps at most the two newest complete
+versions. The directory 1.7.38 and earlier left has no marker and is rebuilt
+once from the shards. A new snapshot id with the same content is a full
+rebuild, not a reuse. Disk use: up to two shards per tenant, more only while a
+host keeps older indexes open, never more than six per tenant and process.
+Past six, a fresh build reports `.unavailable("too many live indexes")` until
+the app releases an older index or relaunches, and the index being served
+keeps answering; a rebuild the SDK starts keeps serving and retries with
+backoff. A host should keep at most four replaced indexes per tenant. One
+process owns a cache directory (an app extension sharing it is not supported).
+
+Detector. The default detector `all_in_one` stays on the device when an
+organisation selects `yolo26n_r4`. It used to be deleted as soon as r4 had
+loaded, so a phone whose r4 then would not load deleted r4 and downloaded it
+again, and had no detector until that download had loaded. Now the installed
+`all_in_one` runs at once, with no download, when r4 fails to load or its
+compile is missing at a launch, when the organisation selects `all_in_one`
+again, or when its config no longer names a pin. r4 is still deleted once a
+selected `all_in_one` has loaded. A device that has run both keeps both models
+on disk: the `all_in_one` model (a 55,651,442-byte download) beside r4
+(5,230,544 bytes). The free space a download needs is unchanged.
+
+Dot camera stock estimate. `NLCameraConfiguration.arInventoryEstimate` (off by
+default) now works only while the r4 detector runs. With any other detector
+(`all_in_one`, none yet loaded, or a host's own model) it does nothing: no caps
+model download, no photo decode, no estimate files and no chips. A dot dump's
+`capture.json` records the new skip reason `detector_not_r4`. The SDK's internal
+notification about each stored recognition pass (capture id and match count) is
+now posted on a private centre, so a host app cannot observe it on the default
+centre; the separate pass-outcome notification (counts, a score and a date, no
+capture id) stays on the default centre for now.
+
+Price matching. `NLPriceMatcher` accepts the full circle of angles, as Android
+does: a price exactly level with a product and to its left is now paired with
+it (before, the product was sent without a price). The nearest price, the
+100-pixel range, the tenfold vertical weight and "the later of two equally near
+wins" are unchanged.
+
+Apart from what is described in this entry, nothing needs action.
 
 ### v1.7.38
 Existing initialisers are unchanged and nothing is removed. One source-breaking
@@ -898,6 +1008,9 @@ Task {
 
 ### Retained photos and low storage (v1.7.16)
 
+The upload queue defaults to 150 items (`NLConfiguration.maxQueueSize`).
+A host on the default can hold one full visit of 100 plus 50 of the next
+before `QUEUE_FULL`.
 Only pending, uploading and failed items take a `maxQueueSize` slot. Uploaded
 photos the queue keeps on the device (keep-photos mode,
 `setDeletePhotosOnUploadSuccess(false)`, or photos kept until their session's
@@ -1504,7 +1617,7 @@ Manual (`.guided`) stays the default capture mode.
 `cameraMode == .ar`; without AR it runs guided. The first photo sets a shelf
 plane, and each photo's detections become dots on it, one per facing, counted
 once across photos. A session takes at most 20 photos, fewer when the visit
-has used most of its 50: set `photosUsedInVisit` to the photos it has already
+has used most of its 100: set `photosUsedInVisit` to the photos it has already
 used. There is no SDK review screen: Done returns the result straight away,
 with `NLMultiBayResult.layout == .dot`, one bay and one tile per kept photo,
 and one merged product per dot. A photo a ready detector calls "no shelf"
@@ -1610,6 +1723,18 @@ Meaning of `dedupTrusted`:
   upper bound), not a deduped count.
 
 Upload semantics:
+- Client metadata has a nominal cap of 98,304 bytes, with an 8,192-byte
+  serialization safety margin: the effective cap is 90,112 bytes.
+  Homographies, segments, bay order, links and tiles are capped at 100;
+  seams are capped at 99. Over the effective cap, the SDK drops the tiles
+  first, then `device_kpis`, then the summary (`device_dedup`); excess
+  homographies are dropped from the end. A homography, link or tile rect
+  number that is not finite or has magnitude 10,000,000 or more rejects the
+  summary. The submit still sends the key and `device_kpis` if they fit, and
+  the notes only when they are 5,000 characters or fewer (longer notes are
+  left out, so a rejected summary over that size is sent nowhere and the
+  submit still succeeds).
+  The realogram trims slots to fit its 512 KiB (524,288-byte) cap.
 - Each bay photo uploads as a normal capture through the operations
   queue (resumable mission flow, one image per capture).
 - On `stopSession` the mission submit attaches a compact merge summary

@@ -11,6 +11,51 @@ listed here come from the underlying `neurolabs-android-sdk` and
 `scripts/prepare-sdk.js` at install time. No public JS API has been broken
 since v1.1.9.
 
+### v1.7.39
+- Plugin pins the native SDKs' 1.7.39 on both platforms. Nothing is removed
+  from the plugin's API and this release adds no new method or option, and no
+  new event or error code. `VISIT_FULL` was already documented and typed; native
+  1.7.39 is the first release that raises it.
+- A visit holds up to 100 photos (it was 50). One session submits at most 100
+  photos, the server's limit. A native SDK 1.7.39 camera session refuses the
+  photo that would be the 101st before the shutter and shows "This visit
+  already has 100 photos. Submit it before taking more.", and a capture the
+  host makes itself is refused before it is queued. Both reach the host as
+  `uploadFailed` with `errorCode: "VISIT_FULL"` (not retryable), as
+  `QUEUE_FULL` does. The 100 photos already taken are kept and submit normally.
+  The count is read from what the session holds on the device, so it survives
+  a relaunch, and a removed photo frees its place. Submit the visit before
+  taking more. See "Kept uploaded photos" below.
+- The plugin's default `maxQueueSize` is 150 (it was 100): a host that omits
+  `maxQueueSize` can hold one full visit of 100 photos plus 50 of the next
+  before `QUEUE_FULL`. A value you pass is used as given.
+- The submit's `client_metadata` has a higher cap: the nominal cap rises from
+  64 KiB (65,536 bytes) to 98,304 bytes and the safety margin from 2,048 to
+  8,192 bytes, so the effective cap is 90,112 bytes (it was 63,488). The
+  multi-bay summary's `device_dedup` lists (homographies, segments, bay order,
+  links and tiles) hold up to 100 entries each, seams up to 99 (they were 50
+  and 49). Over the effective cap the SDK drops the tiles first, then
+  `device_kpis`, then the summary (`device_dedup`). The stitched realogram
+  stays at 512 KiB (524,288 bytes).
+- A number that is not valid no longer reaches the submit through the multi-bay
+  summary. A summary the SDK builds is not recorded when any number in it is
+  not finite, and a summary text with an invalid number, or nested deeper than
+  64 levels, is rejected as a whole: the submit then goes without
+  `device_dedup` and the realogram, and still succeeds. A valid summary is
+  sent as before.
+- Submit notes over 5,000 characters, which the server refuses, are left out of
+  the submit instead of being sent (they are never cut). The multi-bay summary
+  still goes in `client_metadata`. A visit whose summary is also too large for
+  `client_metadata` submits its photos without it.
+- On iOS, an organisation switched to `yolo26n_r4` keeps the default detector
+  `all_in_one` on the device, so a phone whose r4 does not load, or whose
+  organisation goes back to `all_in_one`, runs it at once with no download.
+  Such a device holds both models. Android 1.7.39 also never deletes
+  `all_in_one`, and offers no other detector yet.
+- Not available from Cordova: the catalogue dimensions that the Android SDK
+  adds (`widthM`, `heightM`, `depthM`) and the iOS SDK's experimental stock
+  estimate for the dot camera.
+
 ### v1.7.38
 - Plugin pins the native SDKs' 1.7.38 on both platforms. Nothing is removed
   from the plugin's API and this release adds no method, option, event or
@@ -965,7 +1010,7 @@ so a refusal you will not re-send is best deleted.
   SDK learns of them the next time the app runs.
 - On both, queued photos survive a kill. Not every photo reaches the
   backend: a full queue or low storage refuses a new capture
-  (`QUEUE_FULL` / `STORAGE_LOW`, and `VISIT_FULL` from a native SDK release later than 1.7.38, reported as `uploadFailed`), a terminal
+  (`QUEUE_FULL` / `STORAGE_LOW`, and `VISIT_FULL` from native SDK 1.7.39, reported as `uploadFailed`), a terminal
   refusal or `clearUploadQueue()` removes a queued photo, and an
   already-uploaded photo kept on the device is deleted by
   `retainedPhotoExpiryDays` (see below).
@@ -1015,7 +1060,7 @@ every new capture into `QUEUE_FULL`.
   1.7.21 the camera asks the queue before the shutter, so the photo is never
   taken. Both arrive through `uploadFailed` without a `captureId`, the same
   way on iOS and Android (see 7).
-- A native SDK release later than 1.7.38 also refuses a new photo with
+- From native SDK 1.7.39 a new photo is also refused with
   `VISIT_FULL` (not retryable) when the session already holds the 100 photos one submit takes,
   queued or uploaded and not yet submitted. It is checked first, before
   `STORAGE_LOW` and `QUEUE_FULL`, and reaches `uploadFailed` the same way.
@@ -1193,7 +1238,7 @@ each one in this order:
 3. the SDK default: a **4032 px long edge at JPEG quality 0.9** (native SDK
    1.7.16).
 
-The plugin pins native 1.7.38 (the default dates from 1.7.16), so on both platforms an omitted value means
+The plugin pins native 1.7.39 (the default dates from 1.7.16), so on both platforms an omitted value means
 4032 px at 0.9 unless your organisation overrides it. Invalid values (`<= 0`, or a
 quality outside `0..1`) reject with `INVALID_ARGUMENT` on both platforms.
 
@@ -1422,7 +1467,8 @@ part at a time, and dots on the shelf mark what each photo captured.
 
 Dot needs the AR camera; with no `cameraMode` the plugin opens it. On the AR camera Done always shows, whatever `allowManualFinish` says, and a request with no `multiBay` gets `{ minBays: 1, maxBays: 20 }`. If the AR camera cannot start, the session runs as Guided with that plan: on Android Done is still shown; on iOS your `allowManualFinish` applies, and for a dot request the plugin sets it to `true` unless you pass it. With an explicit `cameraMode: "default"` there is no dot session: the request runs as Guided, with no added plan and under your own Done rule. `photosUsedInVisit` and `captureBrands` are checked on every request and read only by a dot session.
 
-- Limits: 20 photos per shelf and 50 per visit; `multiBay.maxBays` stays
+- Limits: 20 photos per shelf; 50 per visit up to native 1.7.38, 100 per visit
+  from native 1.7.39. `multiBay.maxBays` stays
   within `2..20`.
 - `photosUsedInVisit` (a whole number, 0 or more) and `captureBrands` (an
   array of strings, named on the top line) are optional and forward nothing
@@ -1790,7 +1836,7 @@ While the detector is missing, the camera shows "Detector unavailable. You can s
 14. **Portrait only (1.7.10).** Every capture reaches the server in portrait.
 15. **Android ARCore (1.7.9).** The AAR is built against ARCore 1.56.0.
 16. **Recognition at `init` (1.7.1 / 1.7.2).** Since 1.7.1, `init` builds the on-device recognition bootstrap whenever it has an operations key, which is always (the key falls back to `apiKey`). The bootstrap asks the operations API whether the org has device recognition and, if it does, downloads the catalog snapshot and the embedder. Pass `recognition: false` to keep the 1.6.6 behaviour: no recognition at all.
-17. **Queue capacity with kept photos (changed in 1.7.16).** Only pending, uploading and failed items take a `maxQueueSize` slot (default 100). With `deletePhotosOnUploadSuccess: false`, an uploaded photo stays on the device as `completed` until you `deletePhoto` it, but it no longer counts toward `maxQueueSize` (it did up to 1.7.15). Kept photos are bounded by `maxRetainedPhotos` (default 500) instead: from 80% of it the `retainedPhotosHigh` event fires, as a warning that never refuses a capture. Three codes refuse a new capture, all reported as `uploadFailed`: `VISIT_FULL` (raised only by a native SDK release later than 1.7.38, so never by native 1.7.38; not retryable) when the session already holds the 100 photos one submit takes, `QUEUE_FULL` when the pending, uploading and failed items reach `maxQueueSize`, and `STORAGE_LOW` (retryable) when the device has under 500 MB free. Delete each photo once you have it (`getPhoto`, then `deletePhoto`) or set `retainedPhotoExpiryDays`, and watch `uploadFailed` for all three codes.
+17. **Queue capacity with kept photos (changed in 1.7.16).** Only pending, uploading and failed items take a `maxQueueSize` slot (default 150). From plugin 1.7.39, omitting `maxQueueSize` makes the plugin pass 150; its default was 100 before. The native SDK's own default is 100 up to native 1.7.38 and 150 from native 1.7.39. With `deletePhotosOnUploadSuccess: false`, an uploaded photo stays on the device as `completed` until you `deletePhoto` it, but it no longer counts toward `maxQueueSize` (it did up to 1.7.15). Kept photos are bounded by `maxRetainedPhotos` (default 500) instead: from 80% of it the `retainedPhotosHigh` event fires, as a warning that never refuses a capture. Three codes refuse a new capture, all reported as `uploadFailed`: `VISIT_FULL` (native SDK >= 1.7.39, not retryable) when the session already holds the 100 photos one submit takes, `QUEUE_FULL` when the pending, uploading and failed items reach `maxQueueSize`, and `STORAGE_LOW` (retryable) when the device has under 500 MB free. Delete each photo once you have it (`getPhoto`, then `deletePhoto`) or set `retainedPhotoExpiryDays`, and watch `uploadFailed` for all three codes.
 18. **Review and crop (1.6.6; `finalReview` from 1.7.16).** With `autoCloseAfterCapture: false`, `showCapturePreview: false` is honoured. There is no per-capture review screen, and so no per-capture crop editor ("Crop to region of interest"), on either platform. A rep can crop each shot only with `showCapturePreview: true`. From native 1.7.16, `finalReview: true` (off by default) adds an end-of-session review with tap-to-crop on the default (non-AR) camera with no multi-bay plan, so a host that keeps `showCapturePreview: false` can still let the rep crop or drop photos before **Confirm**. `enablePreviewCropping: true` is not the crop editor: it trims each capture's thumbnail to the area the detections cover, so it does nothing until the detector is ready. It is display only: the uploaded photo is the full frame on iOS, and on Android from native 1.7.18 (native Android up to 1.7.17 queued and uploaded the trimmed photo, so with this option on, Android uploads from native 1.7.18 carry the whole frame: more shelf context per photo, somewhat larger files).
 19. **Detection metadata and per-capture metadata (changed in native 1.7.18).** `sendDetectionsMetadata: true` keeps each capture's detections in its queue record and in the `captureResult` event (on iOS, `captureResult` carries them even with `false`). Up to native 1.7.17 they are **not uploaded**: the operations upload is the photo only, plus a multi-bay session's `device_dedup` summary at submit. From native SDK 1.7.18 each capture's metadata record goes up after its image (section 4a), with the detections only when `sendDetectionsMetadata` is true, and Android's `captureResult.detections` is no longer emptied when it is false. With no detector yet, the capture is queued with an empty detection list, exactly as with `false`; the upload does not fail or wait for the detector.
 20. **`taskUUID` per session (unchanged since 1.6.6).** `openCamera({ taskUUID })` is stored on each queued capture and sent as that image's `task_uuid` on the operations upload (`upload/complete`), on both platforms. The mission submit carries the request-level `operationsTaskUuid` instead. Since 1.7.13, a re-init with an equal configuration keeps the camera's task, and the next `openCamera` sends the task it needs.
@@ -1957,7 +2003,7 @@ Neurolabs.addListener('uploadSucceeded', (item) => console.log('uploaded', item)
 Neurolabs.addListener('uploadFailed', (payload) => console.warn('uploadFailed', payload));
 
 // QUEUE_FULL, STORAGE_LOW (native SDK 1.7.16: under 500 MB free) and
-// VISIT_FULL (raised only by a native SDK release later than 1.7.38: the session holds its 100 photos) refuse a
+// VISIT_FULL (native SDK 1.7.39: the session holds its 100 photos) refuse a
 // NEW photo. From native 1.7.21 the camera asks the queue before the shutter,
 // so the photo is never taken: this event has no captureId, and there is no
 // captureResult or captureQueued for it. The camera shows the reason until a
