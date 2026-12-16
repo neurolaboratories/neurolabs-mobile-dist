@@ -1,0 +1,16 @@
+{
+  "version": "v1.7.39",
+  "artifacts": {
+    "android": {
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.39/neurolabs-android-sdk-v1.7.39.aar",
+      "checksum_sha256": "e5a832d22be6936a0a9040db709253f7d2bc052f1bca620bc79ab34557d383b7",
+      "maven": {
+        "repository_url": "https://maven.pkg.github.com/neurolaboratories/neurolabs-mobile-dist",
+        "group_id": "ai.neurolabs",
+        "artifact_id": "neurolabs-android-sdk",
+        "version": "1.7.39",
+        "packaging": "aar"
+      }
+    }
+  }
+}
