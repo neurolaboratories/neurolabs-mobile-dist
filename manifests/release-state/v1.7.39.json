@@ -45,6 +45,10 @@
           "checksum_sha256": "75ec9b5a2750087c6fb86787da1b1ff772318e991e6489c9ad769263062bde6d"
         }
       }
+    },
+    "cordova": {
+      "asset_url": "https://github.com/neurolaboratories/neurolabs-mobile-dist/releases/download/v1.7.39/neurolabs-cordova-sdk-v1.7.39.tgz",
+      "checksum_sha256": "9528a5360b7c0ec4385641b0b89e78a09536743dd8d01bffd2f2dc59c7ef04c3"
     }
   }
 }
